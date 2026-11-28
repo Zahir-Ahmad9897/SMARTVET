@@ -8,8 +8,12 @@ import pandas as pd
 from PIL import Image
 
 def _hashes(path):
+    """Returns (phash, dhash) bits or (None, None) if the file cannot be decoded."""
     import imagehash
-    im = Image.open(path).convert("RGB")
+    try:
+        im = Image.open(path).convert("RGB")
+    except Exception:
+        return None, None
     return imagehash.phash(im).hash.flatten(), imagehash.dhash(im).hash.flatten()
 
 class _UF:
@@ -21,7 +25,12 @@ class _UF:
     def union(self, a, b): self.p[self.find(a)] = self.find(b)
 
 def find_groups(df: pd.DataFrame, thr: int = 6, path_col: str = "path") -> pd.DataFrame:
-    ph, dh = zip(*[_hashes(p) for p in df[path_col]])
+    hs = [_hashes(p) for p in df[path_col]]
+    bad = [h[0] is None for h in hs]
+    if any(bad):
+        print(f"[dedup] dropped {sum(bad)} unreadable images")
+        df = df[[not b for b in bad]].reset_index(drop=True); hs = [h for h, b in zip(hs, bad) if not b]
+    ph, dh = zip(*hs)
     ph = np.packbits(np.array(ph, dtype=bool), axis=1)
     dh = np.packbits(np.array(dh, dtype=bool), axis=1)
     pop = np.unpackbits(np.arange(256, dtype=np.uint8)[:, None], axis=1).sum(1)

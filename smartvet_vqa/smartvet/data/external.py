@@ -14,12 +14,20 @@ ZENODO = ["7779246", "11003967"]
 MENDELEY = "w36hpf86j2"
 IMG_EXT = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 
-def label_from_path(p: str) -> str | None:
-    s = p.lower()
+def _label_one(s: str):
+    s = s.lower()
+    if re.search(r"normal|healthy|health", s): return "Healthy"
     if re.search(r"lump|lsd", s): return "LSD"
     if re.search(r"fmd|foot.?and.?mouth|foot_mouth", s): return "FMD"
-    if re.search(r"normal|healthy|health", s): return "Healthy"
     return None
+
+def label_from_path(p: str) -> str | None:
+    """Label from the NEAREST folder first (e.g. 'Lumpy Skin Images Dataset/Normal Skin/x.jpg' -> Healthy)."""
+    parts = re.split(r"[\\/]", p)[:-1]
+    for part in reversed(parts):
+        lab = _label_one(part)
+        if lab: return lab
+    return None if parts else _label_one(p)
 
 def _get(url, dest: Path):
     dest.parent.mkdir(parents=True, exist_ok=True)

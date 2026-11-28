@@ -29,3 +29,7 @@ def test_dedup_finds_copy(tmp_path):
     for n, arr in [("a", a), ("b", a), ("c", 255 - a)]: Image.fromarray(arr).save(tmp_path / f"{n}.png")
     df = pd.DataFrame({"id": list("abc"), "path": [str(tmp_path / f"{n}.png") for n in "abc"]})
     g = find_groups(df).dup_group.tolist(); assert g[0] == g[1] != g[2]
+
+def test_external_nearest_folder_wins():
+    assert label_from_path("Lumpy Skin Images Dataset/Normal Skin/a.jpg") == "Healthy"
+    assert label_from_path("Lumpy Skin Images Dataset/Lumpy Skin/a.jpg") == "LSD"

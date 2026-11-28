@@ -1,0 +1,31 @@
+"""Run on Kaggle:  !pytest -q smartvet_vqa/tests"""
+import numpy as np, pandas as pd
+from PIL import Image
+from smartvet.eval.stats import macro_f1, mcnemar_exact, holm, risk_coverage, bootstrap_ci
+from smartvet.eval.abstain import fit_threshold
+from smartvet.data.signs import silver_signs, PRESENT, NA
+from smartvet.data.external import label_from_path
+from smartvet.config import load_pack
+
+def test_macro_f1_perfect(): y = np.array([0, 1, 2, 2]); assert macro_f1(y, y) == 1.0
+def test_mcnemar_equal(): y = np.zeros(10, int); assert mcnemar_exact(y, y, y)["p"] == 1.0
+def test_holm_monotone():
+    h = holm({"a": 0.01, "b": 0.04, "c": 0.03}); assert h["a"] <= h["c"] <= h["b"] <= 1
+def test_risk_coverage(): cov, risk, aurc = risk_coverage([1, 1, 0, 0], [0.9, 0.8, 0.2, 0.1]); assert risk[1] == 0 and aurc >= 0
+def test_bootstrap_bounds():
+    y = np.array([0, 1, 2] * 20); f, lo, hi = bootstrap_ci(y, y, n=50); assert lo <= f <= hi
+def test_threshold(): assert fit_threshold(np.array([.9, .8, .1]), np.array([1, 1, 0]), 0.0) == 0.8
+def test_external_labels():
+    assert label_from_path("Lumpy Skin/img1.jpg") == "LSD" and label_from_path("Normal/x.png") == "Healthy"
+    assert label_from_path("FMD_cases/a.jpg") == "FMD" and label_from_path("misc/a.jpg") is None
+def test_silver_signs_region_gating():
+    pack = load_pack(); names = list(pack["signs"])
+    df = pd.DataFrame({"visible_findings": ["raised nodules on the skin"], "region": ["flank"]})
+    Y = silver_signs(df, pack)
+    assert Y[0, names.index("skin_nodules")] == PRESENT and Y[0, names.index("mouth_erosions")] == NA
+def test_dedup_finds_copy(tmp_path):
+    from smartvet.data.dedup import find_groups
+    a = (np.random.default_rng(0).random((64, 64, 3)) * 255).astype("uint8")
+    for n, arr in [("a", a), ("b", a), ("c", 255 - a)]: Image.fromarray(arr).save(tmp_path / f"{n}.png")
+    df = pd.DataFrame({"id": list("abc"), "path": [str(tmp_path / f"{n}.png") for n in "abc"]})
+    g = find_groups(df).dup_group.tolist(); assert g[0] == g[1] != g[2]

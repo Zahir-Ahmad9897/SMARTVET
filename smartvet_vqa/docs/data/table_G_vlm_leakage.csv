@@ -1,0 +1,2 @@
+model,acc S-Clean,acc S-Leak,inflation (pp),acc on leaked imgs
+smolvlm,0.933,0.8929,-4.01,0.9178

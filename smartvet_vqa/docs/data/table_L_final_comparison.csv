@@ -1,0 +1,16 @@
+model,family,precision,test acc,p50 (ms),size (GB),macro_f1
+convnext_tiny,CNN (NB01),fp16,0.948,5.99,0.052,
+resnet50,CNN (NB01),fp16,0.94,7.62,0.044,
+efficientnet_b0,CNN (NB01),fp16,0.897,9.91,0.008,
+smolvlm,SVLM (NB02),fp16,0.933,204.0,0.98,0.9331
+smolvlm,SVLM (NB02),int8,0.933,495.7,0.59,0.9332
+smolvlm,SVLM (NB02),nf4,0.7768,291.4,0.4,0.7643
+convnext_qwen,SmartVet-VL (ours),fp16,0.9375,259.8,1.207,0.9369
+convnext_qwen,SmartVet-VL (ours),int8,0.9375,677.1,0.796,0.9369
+convnext_qwen,SmartVet-VL (ours),nf4,0.9375,379.7,0.591,0.9369
+effnet_qwen,SmartVet-VL (ours),fp16,0.9152,276.2,1.164,0.9148
+effnet_qwen,SmartVet-VL (ours),int8,0.9152,684.5,0.754,0.9148
+effnet_qwen,SmartVet-VL (ours),nf4,0.9018,379.8,0.549,0.9012
+siglip_qwen,SmartVet-VL (ours),fp16,0.9241,263.2,1.328,0.9241
+siglip_qwen,SmartVet-VL (ours),int8,0.9196,668.8,0.918,0.9195
+siglip_qwen,SmartVet-VL (ours),nf4,0.933,369.3,0.712,0.9331

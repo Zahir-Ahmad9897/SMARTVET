@@ -1,0 +1,7 @@
+model,stage,precision,acc,acc_ci95,macro_f1,unparsed_%
+llava_ov,LoRA,fp16,0.9598,"[0.933, 0.9821]",0.9598,0.0
+llava_ov,zero-shot,fp16,0.3705,"[0.308, 0.433]",0.2443,0.0
+qwen3vl,LoRA,fp16,0.9643,"[0.9375, 0.9866]",0.9643,0.0
+qwen3vl,zero-shot,fp16,0.6964,"[0.6383, 0.7545]",0.6526,0.0
+smolvlm,LoRA,fp16,0.933,"[0.9018, 0.9643]",0.9331,0.0
+smolvlm,zero-shot,fp16,0.4866,"[0.4196, 0.5491]",0.4313,0.0

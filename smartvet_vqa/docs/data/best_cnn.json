@@ -1,0 +1,8 @@
+{
+  "best_model": "convnext_tiny",
+  "timm_name": "convnext_tiny.fb_in1k",
+  "selected_by": "mean validation macro-F1",
+  "best_seed_run": "clean/convnext_tiny_seed43",
+  "best_seed_val_f1": 0.940485563682012,
+  "hf_weights": "runs/clean/convnext_tiny_seed43/model.safetensors"
+}

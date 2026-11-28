@@ -1,0 +1,4 @@
+model,params (M),seeds,val macro-F1,test acc,test macro-F1,train time (min)
+convnext_tiny,27.82,3,0.938 ± 0.004,0.948 ± 0.002,0.948 ± 0.002,2.3
+resnet50,23.51,3,0.931 ± 0.002,0.940 ± 0.015,0.941 ± 0.015,2.3
+efficientnet_b0,4.01,3,0.899 ± 0.024,0.897 ± 0.019,0.896 ± 0.020,2.1

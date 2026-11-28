@@ -1,0 +1,6 @@
+,test acc,test images
+body/skin,0.943,94
+foot/leg,0.968,21
+mouth/head,0.946,105
+other/unknown,1.0,2
+udder/teat,1.0,2

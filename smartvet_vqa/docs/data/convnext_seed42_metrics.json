@@ -1,0 +1,83 @@
+{
+  "run_id": "clean/convnext_tiny_seed42",
+  "model": "convnext_tiny",
+  "timm_name": "convnext_tiny.fb_in1k",
+  "scheme": "clean",
+  "seed": 42,
+  "params_m": 27.82,
+  "best_epoch": 9,
+  "epochs_run": 14,
+  "train_time_min": 2.98,
+  "n_train": 1859,
+  "n_val": 234,
+  "n_test": 224,
+  "val_acc": 0.9316239316239316,
+  "val_f1": 0.9322424603287716,
+  "test_acc": 0.9508928571428571,
+  "test_f1": 0.9506228428348059,
+  "test_acc_ci95": [
+    0.9196,
+    0.9777
+  ],
+  "test_f1_ci95": [
+    0.9205,
+    0.9778
+  ],
+  "per_class": {
+    "LSD": {
+      "precision": 0.9036,
+      "recall": 0.9868,
+      "f1-score": 0.9434
+    },
+    "FMD": {
+      "precision": 0.9865,
+      "recall": 0.9865,
+      "f1-score": 0.9865
+    },
+    "Healthy": {
+      "precision": 0.9701,
+      "recall": 0.8784,
+      "f1-score": 0.922
+    }
+  },
+  "confusion_matrix": [
+    [
+      75,
+      0,
+      1
+    ],
+    [
+      0,
+      73,
+      1
+    ],
+    [
+      8,
+      1,
+      65
+    ]
+  ],
+  "test_leak_rate": 0.0,
+  "acc_leaked_test": null,
+  "acc_nonleaked_test": 0.9508928571428571,
+  "acc_by_view": {
+    "body/skin": 0.9681,
+    "foot/leg": 1.0,
+    "mouth/head": 0.9238,
+    "other/unknown": 1.0,
+    "udder/teat": 1.0
+  },
+  "n_by_view": {
+    "mouth/head": 105,
+    "body/skin": 94,
+    "foot/leg": 21,
+    "other/unknown": 2,
+    "udder/teat": 2
+  },
+  "acc_by_quality": {
+    "fair": 0.9825,
+    "good": 0.9265,
+    "poor": 1.0
+  },
+  "quick_mode": false
+}

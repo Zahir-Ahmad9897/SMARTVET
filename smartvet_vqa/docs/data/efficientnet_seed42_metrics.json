@@ -1,0 +1,83 @@
+{
+  "run_id": "clean/efficientnet_b0_seed42",
+  "model": "efficientnet_b0",
+  "timm_name": "efficientnet_b0.ra_in1k",
+  "scheme": "clean",
+  "seed": 42,
+  "params_m": 4.01,
+  "best_epoch": 4,
+  "epochs_run": 9,
+  "train_time_min": 1.62,
+  "n_train": 1859,
+  "n_val": 234,
+  "n_test": 224,
+  "val_acc": 0.8803418803418803,
+  "val_f1": 0.8802093365877256,
+  "test_acc": 0.8883928571428571,
+  "test_f1": 0.8876921660683053,
+  "test_acc_ci95": [
+    0.8438,
+    0.9286
+  ],
+  "test_f1_ci95": [
+    0.8434,
+    0.9279
+  ],
+  "per_class": {
+    "LSD": {
+      "precision": 0.8701,
+      "recall": 0.8816,
+      "f1-score": 0.8758
+    },
+    "FMD": {
+      "precision": 0.8987,
+      "recall": 0.9595,
+      "f1-score": 0.9281
+    },
+    "Healthy": {
+      "precision": 0.8971,
+      "recall": 0.8243,
+      "f1-score": 0.8592
+    }
+  },
+  "confusion_matrix": [
+    [
+      67,
+      3,
+      6
+    ],
+    [
+      2,
+      71,
+      1
+    ],
+    [
+      8,
+      5,
+      61
+    ]
+  ],
+  "test_leak_rate": 0.0,
+  "acc_leaked_test": null,
+  "acc_nonleaked_test": 0.8883928571428571,
+  "acc_by_view": {
+    "body/skin": 0.9149,
+    "foot/leg": 0.8571,
+    "mouth/head": 0.8667,
+    "other/unknown": 1.0,
+    "udder/teat": 1.0
+  },
+  "n_by_view": {
+    "mouth/head": 105,
+    "body/skin": 94,
+    "foot/leg": 21,
+    "other/unknown": 2,
+    "udder/teat": 2
+  },
+  "acc_by_quality": {
+    "fair": 0.8596,
+    "good": 0.8824,
+    "poor": 0.9677
+  },
+  "quick_mode": false
+}

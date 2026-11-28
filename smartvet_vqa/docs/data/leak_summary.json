@@ -1,0 +1,12 @@
+{
+  "clean": {
+    "test_images": 224,
+    "leaked_test_images": 0,
+    "leak_rate_%": 0.0
+  },
+  "leak": {
+    "test_images": 224,
+    "leaked_test_images": 73,
+    "leak_rate_%": 32.59
+  }
+}

@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  /* ========================================================
+     GLOBAL DESIGN SYSTEM TOKENS — PALETTE 1
+     Top: Crisp Off-White (#F6F7F9 / #FFFFFF)
+     Middle: Deep Royal Indigo Navy (#1A3A8D)
+     Bottom: Vibrant Emerald Teal (#04A584)
+     Change values here to reflect across the entire app!
+     ======================================================== */
+  --bg-app: #F6F7F9;             /* Main Page Canvas */
+  --bg-card: #FFFFFF;            /* Cards, Panels, Modals */
+  --bg-muted: #EEF2F6;           /* Recessed Inputs, Selects, Badges */
+  --bg-hover: #E2E8F0;           /* Hover state */
+  --border-color: #DCE3ED;       /* Card & Divider Borders */
+
+  /* Text Colors with WCAG AAA Contrast */
+  --text-primary: #0B132B;       /* Ultra-clear Deep Navy/Charcoal */
+  --text-secondary: #475569;     /* Legible Slate */
+  --text-muted: #64748B;         /* Metadata & Captions */
+
+  /* Primary Brand Color (Card 1 Middle Stripe: Deep Royal Navy) */
+  --color-primary: #1A3A8D;
+  --color-primary-hover: #132B6B;
+  --color-primary-fg: #FFFFFF;
+  --color-primary-subtle: rgba(26, 58, 141, 0.1);
+
+  /* Secondary Brand Color (Card 1 Bottom Stripe: Emerald Teal) */
+  --color-secondary: #04A584;
+  --color-secondary-hover: #038C70;
+  --color-secondary-fg: #FFFFFF;
+  --color-secondary-subtle: rgba(4, 165, 132, 0.1);
+
+  /* Clinical Status Accents */
+  --color-accept: #04A584;
+  --color-accept-bg: #E6F7F3;
+  --color-accept-border: #A3E7D8;
+  --color-reject: #DC2626;
+  --color-reject-bg: #FEF2F2;
+  --color-reject-border: #FECACA;
+  --color-flag: #D97706;
+  --color-flag-bg: #FFFBEB;
+  --color-flag-border: #FDE68A;
+}
+
+.dark {
+  /* ========================================================
+     DARK MODE TOKENS — PALETTE 1 INSPIRED MIDNIGHT & TEAL
+     ======================================================== */
+  --bg-app: #0B0E17;             /* Obsidian Midnight Canvas */
+  --bg-card: #131B2E;            /* Elevated Midnight Blue Cards */
+  --bg-muted: #0D1322;           /* Recessed Inputs, Toolbar */
+  --bg-hover: #1B2640;           /* Dark Hover State */
+  --border-color: #233354;       /* Clean Subtle Dark Border */
+
+  /* High Contrast Text */
+  --text-primary: #F8FAFC;       /* Crisp Bright White */
+  --text-secondary: #94A3B8;     /* Cool Slate */
+  --text-muted: #64748B;
+
+  /* Primary Brand (Electric Royal Blue on Dark) */
+  --color-primary: #2563EB;
+  --color-primary-hover: #3B82F6;
+  --color-primary-fg: #FFFFFF;
+  --color-primary-subtle: rgba(37, 99, 235, 0.18);
+
+  /* Secondary Brand (Vibrant Emerald Teal) */
+  --color-secondary: #04A584;
+  --color-secondary-hover: #10B981;
+  --color-secondary-fg: #FFFFFF;
+  --color-secondary-subtle: rgba(4, 165, 132, 0.18);
+
+  /* Clinical Status Accents */
+  --color-accept: #04A584;
+  --color-accept-bg: rgba(4, 165, 132, 0.15);
+  --color-accept-border: rgba(4, 165, 132, 0.35);
+  --color-reject: #EF4444;
+  --color-reject-bg: rgba(239, 68, 68, 0.15);
+  --color-reject-border: rgba(239, 68, 68, 0.35);
+  --color-flag: #F59E0B;
+  --color-flag-bg: rgba(245, 158, 11, 0.15);
+  --color-flag-border: rgba(245, 158, 11, 0.35);
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-app);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

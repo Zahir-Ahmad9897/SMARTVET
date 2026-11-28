@@ -1,0 +1,13 @@
+model,type,precision,test acc,GPU p50 (ms),size (GB)
+convnext_tiny,CNN,fp16,0.948,5.99,0.052
+resnet50,CNN,fp16,0.94,7.62,0.044
+efficientnet_b0,CNN,fp16,0.897,9.91,0.008
+llava_ov,VLM,fp16,0.9598,567.7,1.7
+llava_ov,VLM,int8,0.9554,941.2,0.99
+llava_ov,VLM,nf4,0.9375,622.1,0.64
+qwen3vl,VLM,fp16,0.9643,269.2,4.03
+qwen3vl,VLM,int8,0.9554,723.4,2.34
+qwen3vl,VLM,nf4,0.9375,393.5,1.5
+smolvlm,VLM,fp16,0.933,204.0,0.98
+smolvlm,VLM,int8,0.933,495.7,0.59
+smolvlm,VLM,nf4,0.7768,291.4,0.4

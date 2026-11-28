@@ -1,0 +1,2 @@
+model,S-Clean test acc,S-Leak test acc,inflation (acc points),S-Clean macro-F1,S-Leak macro-F1,S-Leak leak rate (%),S-Leak acc on leaked imgs,S-Leak acc on non-leaked imgs
+efficientnet_b0,0.897 ± 0.019,0.958 ± 0.013,6.1,0.896 ± 0.020,0.959 ± 0.013,32.59,0.986 ± 0.011,0.945 ± 0.017

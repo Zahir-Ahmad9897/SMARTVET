@@ -1,0 +1,4 @@
+model,params (M),size fp32 (MB),size fp16 (MB),CPU p50 (ms),CPU p95 (ms),GPU p50 (ms),GPU p95 (ms),preprocess (ms)
+resnet50,23.51,89.7,44.8,74.89,79.56,7.62,8.04,2.87
+efficientnet_b0,4.01,15.3,7.7,31.8,35.85,9.91,15.93,2.87
+convnext_tiny,27.82,106.1,53.1,76.54,80.39,5.99,6.59,2.87

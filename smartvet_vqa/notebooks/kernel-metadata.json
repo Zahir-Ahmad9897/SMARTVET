@@ -1,0 +1,15 @@
+{
+  "id": "zahirahmad1111/smartvet-vl-novel",
+  "title": "SmartVet VL Novel",
+  "code_file": "03_smartvet_vl_novel.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

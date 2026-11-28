@@ -1,0 +1,4 @@
+model,encoder,acc,acc_ci95,macro_f1,recall_LSD,recall_FMD,recall_Healthy,unparsed_%,aux_acc,aux_macro_f1
+convnext_qwen,convnext,0.9375,"[0.9018, 0.9688]",0.9369,0.9737,0.9865,0.8514,0.0,0.9554,0.9554
+effnet_qwen,effnet,0.9152,"[0.8795, 0.9464]",0.9148,0.9079,0.973,0.8649,0.0,0.8929,0.8923
+siglip_qwen,siglip,0.9241,"[0.8927, 0.9598]",0.9241,0.9079,0.973,0.8919,0.0,0.9107,0.9105

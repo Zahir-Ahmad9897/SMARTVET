@@ -1,0 +1,46 @@
+# ---- Credentials (never commit) ----
+.env
+.env.*
+!.env.example
+**/kaggle*.json
+!notebooks/kernel-metadata.json
+**/*token*
+**/*.pem
+**/*.key
+
+# ---- Raw data, reviewer records, run outputs ----
+/cache/
+/outputs/
+/smartvet_mobile_runs/
+/kaggle_out/
+/kaggle_out_zahir/
+/tmp_nb03_out/
+/smartvet-doctor-ui/data/
+download.jpg
+**/*.parquet
+**/*.safetensors
+**/*.gguf
+**/*.onnx
+**/*.pt
+**/*.bin
+**/*.zip
+
+# ---- Not part of the published research ----
+/smartvet-plugin/
+/docs/archive/
+/docs/presentations/
+PROJECT_INSTRUCTIONS*.md
+extract_image.py
+smartvet.ipynb
+*.pdf
+*.pptx
+*.docx
+~$*
+
+# ---- Build products ----
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+node_modules/
+.next/
+*.log

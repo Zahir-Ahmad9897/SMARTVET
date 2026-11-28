@@ -1,5 +1,6 @@
 """Training + evaluation loop (Kaggle T4). Records seed, config and per-image predictions."""
 import json, time, numpy as np, torch
+from tqdm.auto import tqdm
 from torch.utils.data import DataLoader
 from .signs import loss_fn
 from .data import ImgDS, transforms
@@ -20,7 +21,7 @@ def fit(model, tr, va, classes, s_tr=None, s_va=None, epochs=15, lr=3e-4, size=3
     scaler = torch.amp.GradScaler("cuda", enabled=dev == "cuda")
     for ep in range(epochs):
         model.train(); t0 = time.time()
-        for x, y, s, q in dl:
+        for x, y, s, q in tqdm(dl, desc=f"{type(model).__name__} seed{seed} ep{ep+1}/{epochs}", leave=False):
             x, y, s, q = x.to(dev), y.to(dev), s.to(dev), q.to(dev)
             with torch.autocast(dev, enabled=dev == "cuda"):
                 out = model(x)
@@ -36,7 +37,7 @@ def predict(model, df, classes, signs=None, size=320, control=None, sign_overrid
     from ..eval.stats import macro_f1
     dev = next(model.parameters()).device; model.eval()
     L, S, Y = [], [], []
-    for x, y, s, q in _loader(df, classes, signs, False, size, bs, control):
+    for x, y, s, q in tqdm(_loader(df, classes, signs, False, size, bs, control), desc=f"predict {len(df)} imgs", leave=False):
         x = x.to(dev)
         ov = sign_override_fn(x.size(0), dev) if sign_override_fn else None
         out = model(x, sign_override=ov) if ov is not None else model(x)

@@ -25,7 +25,8 @@ class _UF:
     def union(self, a, b): self.p[self.find(a)] = self.find(b)
 
 def find_groups(df: pd.DataFrame, thr: int = 6, path_col: str = "path") -> pd.DataFrame:
-    hs = [_hashes(p) for p in df[path_col]]
+    from tqdm.auto import tqdm
+    hs = [_hashes(p) for p in tqdm(df[path_col], desc="hashing images")]
     bad = [h[0] is None for h in hs]
     if any(bad):
         print(f"[dedup] dropped {sum(bad)} unreadable images")
@@ -35,7 +36,7 @@ def find_groups(df: pd.DataFrame, thr: int = 6, path_col: str = "path") -> pd.Da
     dh = np.packbits(np.array(dh, dtype=bool), axis=1)
     pop = np.unpackbits(np.arange(256, dtype=np.uint8)[:, None], axis=1).sum(1)
     n = len(df); uf = _UF(n); pairs = []
-    for i in range(n - 1):
+    for i in tqdm(range(n - 1), desc="comparing images", mininterval=2):
         dp = pop[np.bitwise_xor(ph[i + 1:], ph[i])].sum(1)
         dd = pop[np.bitwise_xor(dh[i + 1:], dh[i])].sum(1)
         for j in np.where((dp <= thr) & (dd <= thr))[0]:

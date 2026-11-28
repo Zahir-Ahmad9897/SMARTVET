@@ -111,9 +111,14 @@ MODELS = {
     'sg_v1_present_absent': lambda: SignModel(len(SN), 3, 'mnv4_m', cls_input='present_absent'),
     'sg_v2_present_only':   lambda: SignModel(len(SN), 3, 'mnv4_m', cls_input='present'),
 }
+import time
+from tqdm.auto import tqdm
 results, preds, first = [], {}, {}
+overall = tqdm(total=len(SEEDS) * len(MODELS), desc='ALL RUNS')
+t_start = time.time()
 for seed in SEEDS:
     for name, make in MODELS.items():
+        print(f'\n>>> run {overall.n + 1}/{overall.total}: {name} seed {seed} | elapsed {(time.time() - t_start) / 60:.1f} min')
         if name == 'cnn_baseline':
             m = fit(make(), tr, va, CLASSES, epochs=15, lr=1e-4, seed=seed)
         else:
@@ -127,6 +132,7 @@ for seed in SEEDS:
                             'acc': r['acc'], 'macro_f1': f, 'f1_lo': lo, 'f1_hi': hi})
         if seed == SEEDS[0]:
             first[name] = m
+        overall.update(1)
     pd.DataFrame(results).to_csv(f'{OUT}/main_results.csv', index=False)
     save_to_hf(f'results after seed {seed}', ['*.csv', '*.json', '*.pt'])
 R = pd.DataFrame(results)

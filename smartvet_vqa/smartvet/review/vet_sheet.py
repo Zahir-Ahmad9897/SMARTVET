@@ -13,7 +13,8 @@ def build_sheet(df, sign_names, out_dir, n=400, seed=42):
     w = 1 / k                                                   # rare strata get more weight
     pick = df.sample(n=min(n, len(df)), weights=w, random_state=seed)
     rows = []
-    for _, r in pick.iterrows():
+    from tqdm.auto import tqdm
+    for _, r in tqdm(pick.iterrows(), total=len(pick), desc="vet pack"):
         name = f"{r.id}.jpg"; shutil.copy(r.path, out / "images" / name)
         row = {"image": name, "model_region": r.region, "vet_region": "", "vet_diagnosis": "", "vet_quality": ""}
         row.update({s: "" for s in sign_names}); row["comment"] = ""; rows.append(row)

@@ -41,7 +41,8 @@ def load_internal(repo: str = HF_DATA_REPO, token: str | None = None) -> pd.Data
     out_dir = WORK / "images" / "internal"
     out_dir.mkdir(parents=True, exist_ok=True)
     rows = []
-    for _, r in keep.iterrows():
+    from tqdm.auto import tqdm
+    for _, r in tqdm(keep.iterrows(), total=len(keep), desc="saving internal images"):
         p = out_dir / f"{r[id_col]}.jpg"
         if not p.exists():
             _to_pil(r[img_col]).convert("RGB").save(p, quality=95)

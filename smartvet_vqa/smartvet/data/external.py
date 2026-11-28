@@ -47,7 +47,8 @@ def _unzip_all(root: Path):
 def download_zenodo(rec: str) -> Path:
     root = WORK / "external" / f"zenodo_{rec}"
     meta = requests.get(f"https://zenodo.org/api/records/{rec}", timeout=60).json()
-    for f in meta.get("files", []):
+    from tqdm.auto import tqdm
+    for f in tqdm(meta.get("files", []), desc=f"zenodo {rec} download"):
         _get(f["links"]["self"], root / f["key"])
     _unzip_all(root)
     return root
@@ -58,7 +59,8 @@ def download_mendeley(ds: str = MENDELEY) -> Path:
     ver = meta.get("version")
     files = requests.get(f"https://data.mendeley.com/public-api/datasets/{ds}/files",
                          params={"folder_id": "root", "version": ver}, timeout=60).json()
-    for f in files:
+    from tqdm.auto import tqdm
+    for f in tqdm(files, desc="mendeley download"):
         url = f.get("content_details", {}).get("download_url")
         if url: _get(url, root / f["filename"])
     _unzip_all(root)
@@ -87,7 +89,9 @@ def load_external(extra_dirs: dict | None = None) -> pd.DataFrame:
     for l in log: print("[external] download failed ->", l, "| attach manually via extra_dirs")
     if parts:
         allp = pd.concat([p for p in parts if len(p)], ignore_index=True)
-        ok = allp.path.map(readable)
+        from tqdm.auto import tqdm
+        tqdm.pandas(desc="checking external images")
+        ok = allp.path.progress_map(readable)
         print(f"[external] dropped {int((~ok).sum())} unreadable images")
         return allp[ok].reset_index(drop=True)
     parts = [p for p in parts if len(p)]

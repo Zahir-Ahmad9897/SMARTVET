@@ -6,12 +6,20 @@
 # %% Setup
 import os, sys, json, subprocess
 subprocess.run('pip install -q timm imagehash onnx onnxruntime', shell=True)
+from kaggle_secrets import UserSecretsClient
+secrets = UserSecretsClient()
+os.environ['HF_TOKEN'] = secrets.get_secret('HF_TOKEN')
 if not os.path.exists('/kaggle/working/SMARTVET'):
-    subprocess.run('git clone --depth 1 https://github.com/Zahir-Ahmad9897/SMARTVET /kaggle/working/SMARTVET', shell=True, check=True)
+    try:
+        gh = secrets.get_secret('GITHUB_TOKEN')   # needed only while the repo is private
+        url = f'https://{gh}@github.com/Zahir-Ahmad9897/SMARTVET'
+    except Exception:
+        url = 'https://github.com/Zahir-Ahmad9897/SMARTVET'
+    r = subprocess.run(['git', 'clone', '--depth', '1', url, '/kaggle/working/SMARTVET'], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError('git clone failed: make the repo public OR add Kaggle secret GITHUB_TOKEN')
 ROOT = '/kaggle/working/SMARTVET/smartvet_vqa'
 sys.path.insert(0, ROOT)
-from kaggle_secrets import UserSecretsClient
-os.environ['HF_TOKEN'] = UserSecretsClient().get_secret('HF_TOKEN')
 subprocess.run(f'cd {ROOT} && python -m pytest -q tests', shell=True)
 OUT = '/kaggle/working/results'
 os.makedirs(OUT, exist_ok=True)
@@ -25,15 +33,13 @@ from smartvet.data.dedup import find_groups, leak_report
 from smartvet.data.split import group_split
 pack = load_pack('cattle')
 df = load_internal()
-df = find_groups(df, thr=6)
-rep = leak_report(df, 'split_orig')
-rep.to_csv(f'{OUT}/leak_groups_original_split.csv')
-print('images', len(df), '| duplicate groups', len(rep),
-      '| groups crossing ORIGINAL splits', int(rep.cross_split.sum()),
-      '| label conflicts', int(rep.label_conflict.sum()))
-conflict = set(rep[rep.label_conflict].index)
-df = df[~df.dup_group.isin(conflict)].reset_index(drop=True)   # drop contradictory duplicates
-df = group_split(df)
+# Reuse the clean group-aware split from Notebook 01 (already on HF) so results match Table A/B.
+from huggingface_hub import hf_hub_download
+sp = pd.read_csv(hf_hub_download('zahir9897/smartvet-cnn-baselines', 'results/splits.csv', token=os.environ['HF_TOKEN']))
+sp = sp[['id', 'split_clean', 'region', 'view', 'group_id']].rename(columns={'split_clean': 'split'})
+df = df.drop(columns=['region']).merge(sp, on='id', how='inner')
+df['dup_group'] = 'g' + df.group_id.astype(str)
+print('images matched to Notebook 01 split:', len(df))
 df.to_csv(f'{OUT}/split_v2.csv', index=False)
 print(df.groupby(['split', 'disease']).size().unstack())
 

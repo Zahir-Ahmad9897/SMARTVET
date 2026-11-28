@@ -77,5 +77,20 @@ def load_external(extra_dirs: dict | None = None) -> pd.DataFrame:
     for name, d in (extra_dirs or {}).items():
         parts.append(scan_folder(Path(d), name))
     for l in log: print("[external] download failed ->", l, "| attach manually via extra_dirs")
+    if parts:
+        allp = pd.concat([p for p in parts if len(p)], ignore_index=True)
+        ok = allp.path.map(readable)
+        print(f"[external] dropped {int((~ok).sum())} unreadable images")
+        return allp[ok].reset_index(drop=True)
     parts = [p for p in parts if len(p)]
     return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
+
+def readable(path) -> bool:
+    """True if the image fully decodes (some public downloads contain truncated files)."""
+    from PIL import Image
+    try:
+        with Image.open(path) as im:
+            im.load()
+        return True
+    except Exception:
+        return False

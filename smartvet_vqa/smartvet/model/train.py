@@ -17,7 +17,7 @@ def fit(model, tr, va, classes, s_tr=None, s_va=None, epochs=15, lr=3e-4, size=3
     opt = torch.optim.AdamW(params, lr=lr, weight_decay=0.05)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, lr, total_steps=epochs * max(1, len(tr) // bs))
     dl = _loader(tr, classes, s_tr, True, size, bs); best, best_state = -1, None
-    scaler = torch.cuda.amp.GradScaler(enabled=dev == "cuda")
+    scaler = torch.amp.GradScaler("cuda", enabled=dev == "cuda")
     for ep in range(epochs):
         model.train(); t0 = time.time()
         for x, y, s, q in dl:

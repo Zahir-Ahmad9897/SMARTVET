@@ -1,8 +1,11 @@
 """SmartVet-SG perception: frozen encoder -> trainable trunk -> sign queries -> sign states -> class.
 
 Fixes vs nb03: the sign (auxiliary) loss now back-propagates into the trainable trunk and
-queries, and the class head reads ONLY the sign outputs (a true bottleneck), gated by
-assessability so 'not assessable' signs cannot leak class information.
+queries, and the class head reads ONLY the sign outputs (a true bottleneck).
+v2 (cls_input="present"): the head reads only P(present) per sign through a LINEAR layer, so the
+visibility / "not assessable" pattern (which encodes the photo view) cannot reach the disease decision,
+and every sign-to-disease weight is directly readable. v1 ("present_absent") is kept for ablation.
+
 """
 import torch, torch.nn as nn, torch.nn.functional as F
 
@@ -14,14 +17,14 @@ ENCODERS = {
 }
 
 class SignModel(nn.Module):
-    def __init__(self, n_signs, n_classes=3, encoder="mnv4_m", d=512, grid=6, freeze=True, bottleneck=True):
+    def __init__(self, n_signs, n_classes=3, encoder="mnv4_m", d=512, grid=6, freeze=True, bottleneck=True, cls_input="present"):
         super().__init__()
         import timm
         self.enc = timm.create_model(ENCODERS.get(encoder, encoder), pretrained=True, features_only=True, out_indices=(-1,))
         c = self.enc.feature_info.channels()[-1]
         if freeze:
             for p in self.enc.parameters(): p.requires_grad_(False)
-        self.freeze, self.grid, self.bottleneck = freeze, grid, bottleneck
+        self.freeze, self.grid, self.bottleneck, self.cls_input = freeze, grid, bottleneck, cls_input
         self.trunk = nn.Sequential(nn.Linear(c, d), nn.GELU(), nn.LayerNorm(d))
         self.pos = nn.Parameter(torch.zeros(1, grid * grid, d))
         self.queries = nn.Parameter(torch.randn(1, n_signs, d) * 0.02)
@@ -29,8 +32,11 @@ class SignModel(nn.Module):
         self.norm = nn.LayerNorm(d)
         self.sign_head = nn.Linear(d, 3)                     # absent / present / not assessable (shared, per query)
         self.quality_head = nn.Linear(d, 3)                  # good / fair / poor
-        cls_in = 2 * n_signs if bottleneck else d
-        self.cls_head = nn.Sequential(nn.Linear(cls_in, 128), nn.GELU(), nn.Linear(128, n_classes))
+        if bottleneck and cls_input == "present":
+            self.cls_head = nn.Linear(n_signs, n_classes)
+        else:
+            cls_in = 2 * n_signs if bottleneck else d
+            self.cls_head = nn.Sequential(nn.Linear(cls_in, 128), nn.GELU(), nn.Linear(128, n_classes))
 
     def tokens(self, x):
         with torch.set_grad_enabled(not self.freeze and self.training):
@@ -47,7 +53,12 @@ class SignModel(nn.Module):
         if sign_override is not None:                         # intervention test: B,S,3 probabilities
             p = sign_override
         assess = 1 - p[..., 2]
-        feat = torch.cat([p[..., 1] * assess, p[..., 0] * assess], -1) if self.bottleneck else t.mean(1)
+        if not self.bottleneck:
+            feat = t.mean(1)
+        elif self.cls_input == "present":
+            feat = p[..., 1]
+        else:
+            feat = torch.cat([p[..., 1] * assess, p[..., 0] * assess], -1)
         return {"class_logits": self.cls_head(feat), "sign_logits": sign_logits,
                 "quality_logits": self.quality_head(t.mean(1)), "attn": att, "visual_tokens": t}
 

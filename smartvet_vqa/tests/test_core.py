@@ -41,3 +41,32 @@ def test_prior_head_signs():
     W = PriorHead(M).weight
     j = names.index("skin_nodules")
     assert W[CLASSES.index("LSD"), j] > 0 and W[CLASSES.index("Healthy"), j] < 0 and W[CLASSES.index("FMD"), j] == 0
+
+def test_crc_threshold_guarantee():
+    from smartvet.eval.safety import crc_threshold
+    s = np.arange(1, 100, dtype=float)                       # 99 sick scores
+    lam = crc_threshold(s, 0.05)                             # k = floor(0.05*100 - 1) = 4 -> 4 below lam
+    assert (s <= lam).sum() == 4 and (4 + 1) / 100 <= 0.05
+    assert crc_threshold(s[:10], 0.02) == -np.inf            # too few images for alpha -> never clear
+
+def test_decide_healthy_refer_disease():
+    from smartvet.eval.safety import decide
+    C = ["FMD", "Healthy", "LSD"]
+    L = np.array([[0, 5, 0], [0, 5, 0], [5, 0, 1]], float)
+    d = decide(np.array([-1.0, 3.0, 3.0]), 0.0, L, C)
+    assert list(d) == ["Healthy", "refer", "FMD"]
+
+def test_logit_sick_and_robust_z():
+    from smartvet.eval.safety import logit_sick, RobustZ
+    L = np.array([[0.0, 0.0, 0.0]]); assert abs(logit_sick(L, 1)[0] - np.log(2)) < 1e-9
+    z = RobustZ(np.array([0, 1, 2, 3, 4.0])); assert z(2.0) == 0
+
+def test_token_sign_model_shapes():
+    import torch
+    from smartvet.model.heads import TokenSignModel
+    from smartvet.model.signs import evidence_mask
+    from smartvet.config import CLASSES
+    pack = load_pack(); M = evidence_mask(pack, CLASSES)
+    for e in (1, 4):
+        o = TokenSignModel(32, 36, M.size(1), M, d=64, n_experts=e)(torch.randn(2, 36, 32))
+        assert o["class_logits"].shape == (2, 3) and o["sign_logits"].shape == (2, M.size(1), 3) and o["gate_logit"].shape == (2,)

@@ -20,6 +20,85 @@ def export_onnx(model, path, size=320):
         torch.onnx.export(_Wrap(model), x, path, **kw)
     return path
 
+class AppModel(torch.nn.Module):
+    """One encoder + its heads for the app. image (1,3,S,S), ImageNet-normalised -> class_logits (1,H,3), gate (1,H).
+    Flip-TTA inside: image and mirror go through the encoder as ONE batch; head outputs are averaged (same as the notebook)."""
+    def __init__(self, enc, heads): super().__init__(); self.enc, self.heads = enc, torch.nn.ModuleList(heads)
+    def forward(self, x):
+        t0, t1 = self.enc(torch.cat([x, torch.flip(x, dims=[3])], 0)).chunk(2, 0)
+        L, G = [], []
+        for h in self.heads:
+            a, b = h(t0), h(t1)
+            L.append((a["class_logits"] + b["class_logits"]) / 2); G.append((a["gate_logit"] + b["gate_logit"]) / 2)
+        return torch.stack(L, 1), torch.stack(G, 1)
+
+_PKG = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))      # folder holding 'smartvet'
+_EXPORT = textwrap.dedent("""
+    import sys, torch
+    src, dst, size, mode = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]
+    m = torch.load(src, weights_only=False).eval(); x = torch.randn(1, 3, size, size)
+    names = dict(input_names=["image"], output_names=["class_logits", "gate"])
+    with torch.no_grad():
+        if mode == "legacy": torch.onnx.export(m, (x,), dst, dynamo=False, opset_version=17, **names)
+        else: torch.onnx.export(m, (x,), dst, dynamo=True, opset_version=18, **names)
+""")
+_QUANT = textwrap.dedent("""
+    import sys
+    from onnxruntime.quantization import quantize_dynamic, QuantType
+    src, dst, pre, mode = sys.argv[1:5]
+    from onnxruntime.quantization.shape_inference import quant_pre_process
+    quant_pre_process(src, pre, skip_symbolic_shape=True)
+    kw = {"op_types_to_quantize": ["MatMul", "Gemm"]} if mode == "matmul_only" else {}
+    quantize_dynamic(pre, dst, weight_type=QuantType.QInt8, **kw)
+""")
+_RUN = textwrap.dedent("""
+    import sys, numpy as np, onnxruntime as ort
+    s = ort.InferenceSession(sys.argv[1], providers=["CPUExecutionProvider"]); x = np.load(sys.argv[2]); L, G = [], []
+    for i in range(len(x)):
+        l, g = s.run(["class_logits", "gate"], {"image": x[i:i + 1]}); L.append(l); G.append(g)
+    np.savez(sys.argv[3], L=np.concatenate(L), G=np.concatenate(G))
+""")
+
+def _sub(code, args, timeout):
+    """Run code in a separate Python process with a time limit. Returns (ok, message)."""
+    env = {**os.environ, "PYTHONPATH": _PKG + os.pathsep + os.environ.get("PYTHONPATH", "")}
+    try:
+        r = subprocess.run([sys.executable, "-c", code, *map(str, args)], capture_output=True, text=True, timeout=timeout, env=env)
+        return r.returncode == 0, r.stderr[-400:]
+    except subprocess.TimeoutExpired:
+        return False, f"timed out after {timeout}s"
+
+def export_safe(model, path, size, timeout=900, log=print):
+    """ONNX export that cannot hang the notebook: separate process + time limit; legacy exporter, then torch.export."""
+    import time
+    src = path + ".pt"; torch.save(model.cpu().eval(), src)
+    for mode in ["legacy", "dynamo"]:
+        if os.path.exists(path): os.remove(path)
+        t0 = time.time(); ok, msg = _sub(_EXPORT, [src, path, size, mode], timeout)
+        ok = ok and os.path.exists(path)
+        log(f"  export ({mode}): {'ok' if ok else 'FAILED'} in {time.time() - t0:.0f}s" + ("" if ok else f" | {msg}"))
+        if ok: os.remove(src); return path, mode
+    return None, "failed"
+
+def quantise_safe(fp32_path, int8_path, timeout=600, log=print):
+    """Dynamic INT8 with ORT pre-processing (fixes 'Expected ... to be an initializer'); fallback: MatMul/Gemm only."""
+    import time
+    for mode in ["all_ops", "matmul_only"]:
+        if os.path.exists(int8_path): os.remove(int8_path)
+        t0 = time.time(); ok, msg = _sub(_QUANT, [fp32_path, int8_path, int8_path + ".pre.onnx", mode], timeout)
+        ok = ok and os.path.exists(int8_path)
+        log(f"  INT8 ({mode}): {'ok' if ok else 'FAILED'} in {time.time() - t0:.0f}s" + ("" if ok else f" | {msg}"))
+        if ok: return int8_path, mode
+    return None, "failed"
+
+def run_onnx(path, x, timeout=900):
+    """Run an exported AppModel on x (N,3,S,S) float32, one image at a time, in a separate process.
+    Returns ((L, G), '') or (None, error message)."""
+    np.save("/tmp/app_x.npy", np.asarray(x, np.float32))
+    ok, msg = _sub(_RUN, [path, "/tmp/app_x.npy", "/tmp/app_out.npz"], timeout)
+    if not ok: return None, msg
+    z = np.load("/tmp/app_out.npz"); return (z["L"], z["G"]), ""
+
 def quantise_int8(fp32_path, int8_path):
     from onnxruntime.quantization import quantize_dynamic, QuantType
     quantize_dynamic(fp32_path, int8_path, weight_type=QuantType.QInt8); return int8_path

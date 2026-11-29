@@ -42,7 +42,12 @@ def find_groups(df: pd.DataFrame, thr: int = 6, path_col: str = "path") -> pd.Da
         for j in np.where((dp <= thr) & (dd <= thr))[0]:
             uf.union(i, i + 1 + j); pairs.append((i, i + 1 + j, int(dp[j]), int(dd[j])))
     out = df.copy()
-    out["dup_group"] = [f"g{uf.find(i)}" for i in range(n)]
+    # group name = smallest image id in the group, so names do not depend on row order (reproducible splits)
+    roots = [uf.find(i) for i in range(n)]
+    keys = df["id"].astype(str).tolist() if "id" in df else [str(i) for i in range(n)]
+    first = {}
+    for r, k in zip(roots, keys): first[r] = min(first.get(r, k), k)
+    out["dup_group"] = ["g:" + first[r] for r in roots]
     out.attrs["pairs"] = pairs
     return out
 

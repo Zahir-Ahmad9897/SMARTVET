@@ -68,7 +68,7 @@ def download_mendeley(ds: str = MENDELEY) -> Path:
 
 def scan_folder(root: Path, source: str) -> pd.DataFrame:
     rows = []
-    for p in Path(root).rglob("*"):
+    for p in sorted(Path(root).rglob("*")):          # sorted: same order on every machine -> same split
         if p.suffix.lower() in IMG_EXT:
             lab = label_from_path(str(p.relative_to(root)))
             if lab:

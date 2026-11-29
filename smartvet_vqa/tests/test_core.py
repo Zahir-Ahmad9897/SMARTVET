@@ -111,3 +111,25 @@ def test_photo_tips():
     t = photo_tips(m, ["body", "mouth", "feet"], ["Healthy", "FMD", "refer"])
     assert list(t) == ["move closer|region_body", "rotated", "region_feet"]
     assert all(k in TIP_TEXT for x in t for k in x.split("|") if k)
+
+def test_dedup_names_do_not_depend_on_row_order(tmp_path):
+    from smartvet.data.dedup import find_groups
+    a = (np.random.default_rng(1).random((64, 64, 3)) * 255).astype("uint8")
+    for n, arr in [("a", a), ("b", a), ("c", 255 - a)]: Image.fromarray(arr).save(tmp_path / f"{n}.png")
+    df = pd.DataFrame({"id": list("abc"), "path": [str(tmp_path / f"{n}.png") for n in "abc"]})
+    g1 = dict(zip(df.id, find_groups(df).dup_group)); r = df.iloc[::-1].reset_index(drop=True)
+    g2 = dict(zip(r.id, find_groups(r).dup_group)); assert g1 == g2 and g1["a"] == "g:a"
+
+def test_app_model_matches_two_view_average():
+    import torch
+    from smartvet.device.export import AppModel
+    class Enc(torch.nn.Module):
+        def forward(self, x): return x.mean((2, 3))[:, None, :].repeat(1, 4, 1)          # (B, 4 tokens, 3)
+    class Head(torch.nn.Module):
+        def __init__(self): super().__init__(); self.l = torch.nn.Linear(3, 3)
+        def forward(self, t): return {"class_logits": self.l(t[:, 0] * torch.arange(1., 4.)), "gate_logit": t[:, 1, 0]}
+    torch.manual_seed(0); enc, h = Enc(), Head(); x = torch.randn(1, 3, 8, 8)
+    L, G = AppModel(enc, [h, h])(x)
+    a, b = h(enc(x)), h(enc(torch.flip(x, dims=[3])))
+    assert L.shape == (1, 2, 3) and G.shape == (1, 2)
+    assert torch.allclose(L[:, 0], (a["class_logits"] + b["class_logits"]) / 2)

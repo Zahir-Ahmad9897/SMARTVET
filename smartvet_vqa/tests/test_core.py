@@ -76,3 +76,22 @@ def test_gate_rules_reasons():
     m = pd.DataFrame({"blur": [5, 100, 100, 100], "brightness": [120, 10, 120, 120],
                       "short_side": [500, 500, 500, 500], "text_frac": [0, 0, 0.5, 0]})
     assert list(gate_rules(m, blur_min=20)) == ["blurry", "too dark", "mostly text", ""]
+
+def test_crc_threshold_groups_is_min_over_sources():
+    from smartvet.eval.safety import crc_threshold, crc_threshold_groups
+    a = np.arange(99.0); g = np.r_[np.zeros(99), np.ones(99)]
+    assert crc_threshold_groups(np.r_[a, a + 10], g, 0.05) == crc_threshold(a, 0.05)
+    assert crc_threshold_groups(np.r_[a, np.arange(10.0)], np.r_[np.zeros(99), np.ones(10)], 0.02) == -np.inf
+
+def test_head_loss_ignores_missing_sign_labels():
+    import torch
+    from smartvet.model.heads import TokenSignModel, head_loss
+    from smartvet.model.signs import evidence_mask
+    from smartvet.config import CLASSES
+    pack = load_pack(); M = evidence_mask(pack, CLASSES)
+    o = TokenSignModel(32, 36, M.size(1), M, d=64)(torch.randn(2, 36, 32))
+    y = torch.tensor([0, 1]); ys = torch.zeros(2, M.size(1), dtype=torch.long)
+    full = head_loss(o, y, ys, 1)
+    ys[1] = -100                                             # second image has no sign labels
+    assert torch.isfinite(head_loss(o, y, ys, 1)) and torch.isfinite(full)
+    assert torch.isfinite(head_loss(o, y, torch.full_like(ys, -100), 1))

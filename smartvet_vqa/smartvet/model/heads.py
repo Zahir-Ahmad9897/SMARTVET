@@ -40,7 +40,9 @@ class TokenSignModel(nn.Module):
 
 def head_loss(out, y, ys, healthy_idx, w_sign=3.0, w_gate=1.0, smooth=0.05, y_route=None, w_route=0.2):
     l = F.cross_entropy(out["class_logits"], y, label_smoothing=smooth)
-    l = l + w_sign * F.cross_entropy(out["sign_logits"].flatten(0, 1), ys.flatten())
+    yf = ys.flatten()                                              # sign label -100 = no sign label (external images)
+    l = l + w_sign * F.cross_entropy(out["sign_logits"].flatten(0, 1), yf, ignore_index=-100,
+                                     reduction="sum") / (yf >= 0).sum().clamp_min(1)
     l = l + w_gate * F.binary_cross_entropy_with_logits(out["gate_logit"], (y != healthy_idx).float())
     if y_route is not None and "route_logits" in out:
         m = y_route >= 0

@@ -42,6 +42,13 @@ def crc_threshold(sick_scores, alpha):
     if k >= n: return np.inf
     return float(np.nextafter(s[k], -np.inf))
 
+def crc_threshold_groups(sick_scores, groups, alpha):
+    """Smallest per-group CRC threshold, so expected miss <= alpha holds inside EVERY group (e.g. photo source).
+    A group too small for alpha gives -inf (nothing is cleared as Healthy)."""
+    s, g = np.asarray(sick_scores, float), np.asarray(groups)
+    if len(s) == 0: return -np.inf
+    return min(crc_threshold(s[g == u], alpha) for u in np.unique(g))
+
 def decide(S, lam, logits, classes, healthy="Healthy"):
     """Healthy if S <= lam. Otherwise the top disease, or 'refer' when the sign path itself says Healthy
     (abnormal but no matching sign pattern = possible unknown disease -> vet)."""

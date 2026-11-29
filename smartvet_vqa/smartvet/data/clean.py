@@ -74,6 +74,30 @@ def clean_all(paths, out_dir, min_ocr_conf=0.2, min_box_score=0.5, max_side=1024
                      "short_side": int(min(W0, H0))})
     return pd.DataFrame(rows)
 
+CATTLE_PROMPTS = ["a photo of a cow", "a photo of cattle or a buffalo", "a photo of a calf",
+                  "a close-up photo of a cow's mouth, tongue or muzzle", "a close-up photo of a cow's hoof, foot or leg",
+                  "a close-up photo of cow skin with lumps or wounds", "a close-up photo of a cow's eye, face or udder"]
+OTHER_PROMPTS = ["a photo of a medicine box, bottle or packet", "a page of a book or a document with text",
+                 "a diagram, chart or drawing", "a poster, advertisement or screenshot",
+                 "a photo of a person without any animal", "a photo of an object, building or landscape without any animal"]
+
+def noncattle_prob(paths, bs=64, model="openai/clip-vit-base-patch32"):
+    """OFFLINE data-cleaning tool (not part of the phone model): zero-shot CLIP probability that an image is NOT
+    cattle (medicine packet, book page, diagram, ...). Run on the ORIGINAL images. Unverified on this data:
+    always look at the top-ranked images before trusting it."""
+    import torch
+    from transformers import CLIPModel, CLIPProcessor
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    m, proc = CLIPModel.from_pretrained(model).to(dev).eval(), CLIPProcessor.from_pretrained(model)
+    prompts, out = CATTLE_PROMPTS + OTHER_PROMPTS, []
+    for i in tqdm(range(0, len(paths), bs), desc="non-cattle check (CLIP zero-shot)"):
+        ims = [Image.open(p).convert("RGB") for p in paths[i:i + bs]]
+        x = proc(text=prompts, images=ims, return_tensors="pt", padding=True).to(dev)
+        with torch.no_grad():
+            p = m(**x).logits_per_image.float().softmax(-1)
+        out.append(p[:, len(CATTLE_PROMPTS):].sum(1).cpu())
+    return torch.cat(out).numpy()
+
 def gate_rules(meta, blur_min, text_max=0.30, dark=25, bright=230, min_side=150):
     """'Take a new photo' reasons from image quality alone (fixed rules + blur threshold fit on train)."""
     why = np.full(len(meta), "", dtype=object)

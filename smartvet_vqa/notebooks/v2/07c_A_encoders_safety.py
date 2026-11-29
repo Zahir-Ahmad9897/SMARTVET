@@ -1,6 +1,6 @@
 # %% [markdown]
 # # Notebook 07c-A: encoder choice + recall-first safety (before vet labels)
-# **Settings:** GPU T4, Internet ON, Kaggle Secret `HF_TOKEN`. Run with **Save & Run All (Commit)**; every cell saves to Hugging Face (`smartvet-sg-results/nb07c_A`).
+# **Settings:** GPU T4, Internet ON, Kaggle Secret `HF_TOKEN`. Run with **Save & Run All (Commit)**; every cell saves to Hugging Face (`smartvet-sg-results/nb07c_A_clean`).
 #
 # **Goal:** a sick cow must almost never be called Healthy. Primary metric = **miss rate** (sick called Healthy), always shown with the **refer rate**.
 #
@@ -12,16 +12,18 @@
 # 5. **Leave-one-disease-out:** hide FMD (then LSD) from training; how often is the unseen disease called Healthy?
 # 6. Size + Kaggle-CPU latency reference for each encoder (not a phone result).
 #
+# **Cattle-only input (new):** before any image reaches a model, overlaid text/watermarks are found by OCR and inpainted, and whole-animal photos are cropped to the animal box. The same steps must run in the app. Photos that are blurry, too dark/bright, too small, mostly text, or do not look like cattle get **"take a new photo"** instead of a diagnosis. A shortcut test checks whether the model was reading logos/text.
+#
 # **Honesty:** labels are folder/teacher-text labels (UNVERIFIED, silver signs). These numbers are for development; the final paper numbers come after the vet labels (07c-B). Test and external sets are never used for any choice.
 #
-# **Time:** about 1.5-2 hours.
+# **Time:** about 1.5-2 hours (text masking adds ~15-20 min).
 
 # %% [markdown]
 # ## Cell 1: Setup
 
 # %% 1. Setup
 import os, sys, json, subprocess, time
-subprocess.run('pip install -q timm imagehash onnx onnxruntime onnxscript', shell=True)
+subprocess.run('pip install -q timm imagehash onnx onnxruntime onnxscript easyocr', shell=True)
 subprocess.run('rm -rf /kaggle/working/SMARTVET', shell=True)
 subprocess.run(['git', 'clone', '--depth', '1', 'https://github.com/Zahir-Ahmad9897/SMARTVET', '/kaggle/working/SMARTVET'], check=True)
 ROOT = '/kaggle/working/SMARTVET/smartvet_vqa'
@@ -29,7 +31,7 @@ sys.path.insert(0, ROOT)
 from kaggle_secrets import UserSecretsClient
 os.environ['HF_TOKEN'] = UserSecretsClient().get_secret('HF_TOKEN')
 subprocess.run(f'cd {ROOT} && python -m pytest -q tests', shell=True)
-OUT = '/kaggle/working/results07c_A'
+OUT = '/kaggle/working/results07c_A_clean'
 os.makedirs(OUT, exist_ok=True)
 SEEDS = [42, 43, 44]
 W_SIGNS = [1.0, 3.0]
@@ -45,7 +47,7 @@ api.create_repo(HF_OUT, repo_type='model', private=True, exist_ok=True)
 def save_to_hf(msg):
     for attempt in range(3):
         try:
-            api.upload_folder(folder_path=OUT, repo_id=HF_OUT, repo_type='model', path_in_repo='nb07c_A',
+            api.upload_folder(folder_path=OUT, repo_id=HF_OUT, repo_type='model', path_in_repo='nb07c_A_clean',
                               ignore_patterns=['*.onnx'], commit_message=msg)
             print('saved to HF:', msg); return
         except Exception as e:
@@ -115,6 +117,23 @@ dev = 'cuda'
 yt, St, Rt = (torch.as_tensor(a, device=dev) for a in (y_all, S_all, route_all))
 
 # %% [markdown]
+# ## Cell 4b: Cattle-only input. OCR text/watermarks -> inpainted, whole-animal photos -> cropped to the animal. All later cells use the CLEAN images
+# The tables show how often text and disease words (fmd, lumpy, ...) appear per class: if they differ by class, text was a label shortcut.
+
+# %% 4b. Clean images
+from smartvet.data.clean import clean_all, gate_rules
+META = clean_all(ALL.path.values, '/kaggle/working/images_clean')
+ALL['path_orig'] = ALL.path.values
+for c in META.columns: ALL[c] = META[c].values
+ALL['path'] = ALL.path_clean
+ALL['grp'] = np.where(ALL.split == 'external', 'ext:' + ALL.source.astype(str), 'internal')
+ALL[['id', 'split', 'source', 'disease', 'path_orig', 'ocr_text', 'has_text', 'text_frac', 'disease_word',
+     'animal_box', 'cropped', 'blur', 'brightness', 'short_side']].to_csv(f'{OUT}/clean_meta.csv', index=False)
+print(ALL.groupby(['grp', 'disease'])[['has_text', 'disease_word', 'animal_box', 'cropped']].mean().round(3).to_string())
+print('elapsed', elapsed())
+save_to_hf('clean images metadata')
+
+# %% [markdown]
 # ## Cell 5: Distil DINOv2-B into MobileNetV4-M (unlabelled internal TRAIN images only; resumes from HF if done before)
 
 # %% 5. Distillation
@@ -123,7 +142,7 @@ teacher = TokenEncoder('dinov2_b', size=ENC['dinov2_b'])
 student = TokenEncoder('mnv4_m', proj_dim=teacher.dim)
 SP = f'{OUT}/student_mnv4_m_distill.pt'
 try:
-    student.load_state_dict(torch.load(hf_hub_download(HF_OUT, 'nb07c_A/student_mnv4_m_distill.pt',
+    student.load_state_dict(torch.load(hf_hub_download(HF_OUT, 'nb07c_A_clean/student_mnv4_m_distill.pt',
                                                        token=os.environ['HF_TOKEN']), map_location='cpu'))
     torch.save(student.state_dict(), SP); print('student loaded from HF (no retraining)')
 except Exception as e:
@@ -155,15 +174,23 @@ torch.cuda.empty_cache()
 # %% 7. Normality
 from smartvet.model.heads import patch_bank, normality_score
 from smartvet.eval.abstain import ood_auroc
-NORM, BANK_MB = {}, {}
+NORM, BANK_MB, GATE = {}, {}, {}
 for name in ENC:
     X = TOK[name].to(dev)
     bank = patch_bank(X[POS['train'][y_all[POS['train']] == H]])
     NORM[name] = normality_score(X, bank)
     BANK_MB[name] = round(bank.numel() * 2 / 2 ** 20, 1)
-    del X, bank; torch.cuda.empty_cache()
     print(name, '| bank', BANK_MB[name], 'MB | OOD AUROC internal_test vs external (normality):',
           round(ood_auroc(-NORM[name][TESTS['internal_test']], -NORM[name][TESTS['external_all']]), 3))
+    # "take a new photo" gate: quality rules + "does it look like cattle at all" (all-cattle train bank, mean over patches)
+    cattle = normality_score(X, patch_bank(X[POS['train']], n_keep=20000), reduce='mean')
+    t_cattle = float(np.quantile(cattle[POS['val_fit']], 0.98))          # <= 2% of val_fit photos rejected
+    why = gate_rules(ALL, blur_min=float(np.quantile(ALL.blur.values[POS['train']], 0.02)))
+    why[(why == '') & (cattle > t_cattle)] = 'does not look like cattle'
+    GATE[name] = why
+    del X, bank; torch.cuda.empty_cache()
+    print('  retake reasons:', {t: pd.Series(why[p]).replace('', 'accepted').value_counts().to_dict()
+                                for t, p in [('internal_test', TESTS['internal_test']), ('external_all', TESTS['external_all'])]})
 
 # %% [markdown]
 # ## Cell 8: Train heads (signs + PriorHead + gate) for every encoder x sign weight x seed
@@ -212,6 +239,7 @@ def evaluate(run, name, tags, fit_pos=None, cal_pos=None, tests=None):
         for a in ALPHAS:
             lam = crc_threshold(Sc[cs], a)
             dec = decide(Sc, lam, run['logits'], CLASSES)
+            dec[GATE[name] != ''] = 'retake'
             for tname, tp in (tests or TESTS).items():
                 r = safety_report(ALL.disease.values[tp], dec[tp], ALL.dup_group.values[tp])
                 rows.append({**tags, 'variant': vname, 'alpha': a, 'n_cal_sick': len(cs), 'T': T, 'test': tname,
@@ -231,13 +259,50 @@ BEST = best_w.sort_values(['fa', 'auc'], ascending=[True, False]).index[0]
 W_BEST = best_w.loc[BEST, 'w_sign']
 print('val_fit choice table:\n', sel.round(4)); print('chosen encoder:', BEST, '| sign weight:', W_BEST)
 KEEP = SF.merge(best_w.reset_index()[['encoder', 'w_sign']], on=['encoder', 'w_sign'])
-cols = ['miss_rate', 'miss_lo', 'miss_hi', 'refer_rate', 'healthy_cleared', 'sick_right_disease', 'plain_macro_f1']
+cols = ['miss_rate', 'miss_lo', 'miss_hi', 'miss_rate_accepted_photos', 'refer_rate', 'retake_rate',
+        'healthy_cleared', 'sick_right_disease', 'plain_macro_f1']
 summary = KEEP.groupby(['encoder', 'variant', 'alpha', 'test'])[cols].mean().round(3)
 summary.to_csv(f'{OUT}/safety_summary.csv')
 print(summary.xs('A+B+C', level='variant').to_string())
 json.dump({'best_encoder': BEST, 'best_w_sign': float(W_BEST), 'chosen_on': 'val_fit only',
            'bank_mb': BANK_MB}, open(f'{OUT}/choice.json', 'w'), indent=1)
 save_to_hf('safety evaluation')
+
+# %% [markdown]
+# ## Cell 9b: Shortcut test. Was the model reading logos/text? (chosen encoder)
+# - **orig-trained** heads (original images with text) vs **clean-trained** heads (Cell 8), tested on original, clean and TEXT-ONLY images (everything but the text greyed).
+# - Text-only accuracy clearly above the majority-class rate = text carries the label. A big drop from original to clean for the orig-trained model = it relied on text.
+# - Metadata baseline: logistic regression on (has text, text share, disease word) alone.
+
+# %% 9b. Shortcut test
+from sklearn.linear_model import LogisticRegression
+enc = ENCODER_OBJ[BEST]
+X_orig = extract_tokens(enc, ALL.path_orig.values, ENC[BEST], desc='tokens original').to(dev)
+tpos = np.where(ALL.has_text.values == 1)[0]
+X_txt = torch.zeros_like(X_orig)
+X_txt[tpos] = extract_tokens(enc, ALL.path_text_only.values[tpos], ENC[BEST], desc='tokens text-only').to(dev)
+enc.cpu(); X_clean = TOK[BEST].to(dev)
+m_orig, _ = train_heads(make_fn(BEST), X_orig, yt, St, POS['train'], POS['val_fit'], H, w_sign=W_BEST, seed=42, log=print)
+m_clean, _ = train_heads(make_fn(BEST), X_clean, yt, St, POS['train'], POS['val_fit'], H, w_sign=W_BEST, seed=42, log=print)
+SC = []
+for tname, tp in [('internal_test', TESTS['internal_test']), ('external_all', TESTS['external_all'])]:
+    tt = np.intersect1d(tp, tpos)
+    for mname, mm in [('trained_on_original', m_orig), ('trained_on_clean', m_clean)]:
+        for iname, XX, pp in [('original', X_orig, tp), ('clean', X_clean, tp),
+                              ('original_text_subset', X_orig, tt), ('text_only', X_txt, tt)]:
+            if len(pp) == 0: continue
+            pr = predict_heads(mm, XX, pp)['logits'].argmax(1)
+            SC.append({'test': tname, 'model': mname, 'input': iname, 'n': len(pp), 'acc': float((pr == y_all[pp]).mean()),
+                       'majority_rate': float(pd.Series(y_all[pp]).value_counts(normalize=True).iloc[0])})
+    feats = ['has_text', 'text_frac', 'disease_word']
+    lr_ = LogisticRegression(max_iter=1000).fit(ALL[feats].values[POS['train']], y_all[POS['train']])
+    SC.append({'test': tname, 'model': 'metadata_only_logreg', 'input': 'has_text+text_frac+disease_word', 'n': len(tp),
+               'acc': float((lr_.predict(ALL[feats].values[tp]) == y_all[tp]).mean()),
+               'majority_rate': float(pd.Series(y_all[tp]).value_counts(normalize=True).iloc[0])})
+SCUT = pd.DataFrame(SC); SCUT.to_csv(f'{OUT}/shortcut_test.csv', index=False)
+print(SCUT.round(3).to_string(index=False))
+del X_orig, X_txt, X_clean; torch.cuda.empty_cache()
+save_to_hf('shortcut test')
 
 # %% [markdown]
 # ## Cell 10: Region-expert heads (MoE, soft routing by photo view) vs shared heads, on the chosen encoder

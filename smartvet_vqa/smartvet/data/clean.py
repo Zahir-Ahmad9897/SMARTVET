@@ -1,0 +1,84 @@
+"""Remove non-cattle cues before any image reaches the model (same steps for train, val, test, external, app).
+
+1. Resize so the long side is <= 1024 px (speed; the model uses 252-384 px anyway).
+2. Overlaid text / watermarks: EasyOCR boxes (enlarged 15%) are inpainted (OpenCV Telea).
+3. Whole-animal photos: crop to the union of COCO animal boxes (torchvision Faster R-CNN MobileNetV3, cow/sheep/horse).
+   Close-ups (mouth, hoof, skin) usually have no animal box and are kept whole.
+4. Quality features for the 'take a new photo' gate: blur, brightness, original size, share of image that was text.
+Also writes a TEXT-ONLY copy (everything except the text boxes greyed) for the shortcut test.
+Limitation: graphic logos without letters are not found by OCR; the crop removes many of them, not all.
+"""
+import re, numpy as np, pandas as pd, cv2
+from pathlib import Path
+from PIL import Image
+from tqdm.auto import tqdm
+
+DISEASE_WORDS = re.compile(r"fmd|foot|mouth|lumpy|lsd|skin|disease|virus|healthy|normal|vet", re.I)
+ANIMALS = ("cow", "sheep", "horse")
+
+def _detector():
+    import torch
+    from torchvision.models.detection import fasterrcnn_mobilenet_v3_large_fpn, FasterRCNN_MobileNet_V3_Large_FPN_Weights as W
+    w = W.COCO_V1
+    m = fasterrcnn_mobilenet_v3_large_fpn(weights=w).eval().to("cuda" if torch.cuda.is_available() else "cpu")
+    ids = [w.meta["categories"].index(a) for a in ANIMALS]
+    return m, ids
+
+def clean_all(paths, out_dir, min_ocr_conf=0.2, min_box_score=0.5, max_side=1024, pad_text=0.15, pad_crop=0.10):
+    import torch, easyocr
+    out, txt_dir = Path(out_dir), Path(out_dir) / "text_only"
+    out.mkdir(parents=True, exist_ok=True); txt_dir.mkdir(exist_ok=True)
+    reader = easyocr.Reader(["en"], gpu=torch.cuda.is_available(), verbose=False)
+    det, ids = _detector(); dev = next(det.parameters()).device
+    rows = []
+    for i, p in enumerate(tqdm(paths, desc="clean images (OCR mask + animal crop)")):
+        im = Image.open(p).convert("RGB"); W0, H0 = im.size
+        s = min(1.0, max_side / max(W0, H0))
+        if s < 1: im = im.resize((round(W0 * s), round(H0 * s)), Image.BILINEAR)
+        a = np.array(im); h, w = a.shape[:2]
+        mask = np.zeros((h, w), np.uint8); words = []
+        try:
+            for b, t, c in reader.readtext(a[:, :, ::-1].copy(), canvas_size=1280):
+                if c < min_ocr_conf: continue
+                b = np.asarray(b, float); (x0, y0), (x1, y1) = b.min(0), b.max(0)
+                dx, dy = (x1 - x0) * pad_text, (y1 - y0) * pad_text
+                cv2.rectangle(mask, (int(max(0, x0 - dx)), int(max(0, y0 - dy))),
+                              (int(min(w - 1, x1 + dx)), int(min(h - 1, y1 + dy))), 255, -1)
+                words.append(t)
+        except Exception as e:
+            words.append(f"<ocr error {type(e).__name__}>")
+        text_frac = float(mask.mean() / 255)
+        if mask.any():
+            t_only = np.full_like(a, 127); t_only[mask > 0] = a[mask > 0]
+            Image.fromarray(t_only).save(txt_dir / f"{i:05d}.jpg", quality=95)
+            a = cv2.inpaint(a, mask, 5, cv2.INPAINT_TELEA)
+        with torch.no_grad():
+            d = det([torch.from_numpy(a).permute(2, 0, 1).float().div(255).to(dev)])[0]
+        k = torch.isin(d["labels"], torch.tensor(ids, device=dev)) & (d["scores"] >= min_box_score)
+        bx = d["boxes"][k].cpu().numpy(); crop = 0
+        if len(bx):
+            x0, y0 = bx[:, :2].min(0); x1, y1 = bx[:, 2:].max(0)
+            dx, dy = (x1 - x0) * pad_crop, (y1 - y0) * pad_crop
+            x0, y0, x1, y1 = int(max(0, x0 - dx)), int(max(0, y0 - dy)), int(min(w, x1 + dx)), int(min(h, y1 + dy))
+            if (x1 - x0) * (y1 - y0) < 0.9 * w * h and min(x1 - x0, y1 - y0) >= 64:
+                a = a[y0:y1, x0:x1]; crop = 1
+        Image.fromarray(a).save(out / f"{i:05d}.jpg", quality=95)
+        g = cv2.cvtColor(a, cv2.COLOR_RGB2GRAY); r = 512 / max(g.shape)
+        g = cv2.resize(g, (max(1, round(g.shape[1] * r)), max(1, round(g.shape[0] * r))))
+        txt = " ".join(words)
+        rows.append({"path_clean": str(out / f"{i:05d}.jpg"),
+                     "path_text_only": str(txt_dir / f"{i:05d}.jpg") if text_frac > 0 else "",
+                     "ocr_text": txt, "has_text": int(text_frac > 0), "text_frac": text_frac,
+                     "disease_word": int(bool(DISEASE_WORDS.search(txt))), "animal_box": int(len(bx) > 0), "cropped": crop,
+                     "blur": float(cv2.Laplacian(g, cv2.CV_64F).var()), "brightness": float(g.mean()),
+                     "short_side": int(min(W0, H0))})
+    return pd.DataFrame(rows)
+
+def gate_rules(meta, blur_min, text_max=0.30, dark=25, bright=230, min_side=150):
+    """'Take a new photo' reasons from image quality alone (fixed rules + blur threshold fit on train)."""
+    why = np.full(len(meta), "", dtype=object)
+    for cond, name in [(meta.blur.values < blur_min, "blurry"), (meta.brightness.values < dark, "too dark"),
+                       (meta.brightness.values > bright, "too bright"), (meta.short_side.values < min_side, "too small"),
+                       (meta.text_frac.values > text_max, "mostly text")]:
+        why[(why == "") & cond] = name
+    return why

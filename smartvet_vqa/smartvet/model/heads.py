@@ -104,11 +104,13 @@ def patch_bank(tok, n_keep=10000, seed=0):
     return b.half()
 
 @torch.no_grad()
-def normality_score(tok, bank, chunk=64):
-    """Per image: max over tokens of (1 - cosine to nearest healthy token), mean over views. Higher = less normal."""
+def normality_score(tok, bank, chunk=64, reduce="max"):
+    """Per image: max (or mean) over tokens of (1 - cosine to nearest bank token), mean over views.
+    Healthy bank + max = check C (any patch abnormal). All-cattle bank + mean = 'does this look like cattle at all'."""
     out = []
     for i in range(0, len(tok), chunk):
         q = F.normalize(tok[i:i + chunk].float(), dim=-1).half()
         sim = (q.flatten(0, 2) @ bank.t()).amax(-1).view(q.shape[:3]).float()
-        out.append((1 - sim).amax(-1).mean(-1).cpu())
+        d = 1 - sim
+        out.append((d.amax(-1) if reduce == "max" else d.mean(-1)).mean(-1).cpu())
     return torch.cat(out).numpy()

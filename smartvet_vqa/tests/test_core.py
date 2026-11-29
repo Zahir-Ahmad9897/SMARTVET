@@ -70,3 +70,9 @@ def test_token_sign_model_shapes():
     for e in (1, 4):
         o = TokenSignModel(32, 36, M.size(1), M, d=64, n_experts=e)(torch.randn(2, 36, 32))
         assert o["class_logits"].shape == (2, 3) and o["sign_logits"].shape == (2, M.size(1), 3) and o["gate_logit"].shape == (2,)
+
+def test_gate_rules_reasons():
+    from smartvet.data.clean import gate_rules
+    m = pd.DataFrame({"blur": [5, 100, 100, 100], "brightness": [120, 10, 120, 120],
+                      "short_side": [500, 500, 500, 500], "text_frac": [0, 0, 0.5, 0]})
+    assert list(gate_rules(m, blur_min=20)) == ["blurry", "too dark", "mostly text", ""]

@@ -63,19 +63,25 @@ def _group_ci(flags, groups, n=2000, seed=0):
     return float(np.quantile(v, 0.025)), float(np.quantile(v, 0.975))
 
 def safety_report(y, dec, groups, healthy="Healthy"):
-    """y, dec: class names. miss = sick called Healthy. Always read miss together with refer."""
+    """y, dec: class names, dec may also be 'refer' (vet) or 'retake' (photo rejected).
+    miss = sick called Healthy. Always read miss together with refer and retake."""
     y, dec = np.asarray(y, dtype=object), np.asarray(dec, dtype=object)
     sick = y != healthy; r = {"n": int(len(y)), "n_sick": int(sick.sum()), "n_healthy": int((~sick).sum())}
+    other = np.isin(dec, [healthy, "refer", "retake"])
     if sick.any():
         miss = dec[sick] == healthy
         r["miss_rate"] = float(miss.mean())
         r["miss_lo"], r["miss_hi"] = _group_ci(miss, np.asarray(groups)[sick])
+        ans = dec[sick] != "retake"
+        r["miss_rate_accepted_photos"] = float(miss[ans].mean()) if ans.any() else None
         r["sick_referred"] = float((dec[sick] == "refer").mean())
+        r["sick_retake"] = float((~ans).mean())
         r["sick_right_disease"] = float((dec[sick] == y[sick]).mean())
-        r["sick_wrong_disease"] = float(((dec[sick] != y[sick]) & (dec[sick] != healthy) & (dec[sick] != "refer")).mean())
+        r["sick_wrong_disease"] = float(((dec[sick] != y[sick]) & ~other[sick]).mean())
     if (~sick).any():
         r["healthy_cleared"] = float((dec[~sick] == healthy).mean())
     r["refer_rate"] = float((dec == "refer").mean())
+    r["retake_rate"] = float((dec == "retake").mean())
     return r
 
 def false_alarm_at_recall(S, sick, recall=0.98):

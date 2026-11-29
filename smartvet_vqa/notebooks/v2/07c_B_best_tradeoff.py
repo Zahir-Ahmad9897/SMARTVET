@@ -107,7 +107,9 @@ ALL['grp'] = np.where(ALL.is_ext, 'ext:' + ALL.source.astype(str), 'internal')
 SRC = sorted(ALL.loc[ALL.is_ext, 'source'].astype(str).unique())
 H = CLASSES.index('Healthy')
 
-cand = sorted(glob.glob('/kaggle/input/**/vet_sheet.csv', recursive=True))
+cand = ['/kaggle/input/datasets/zahirahmad1111/vet-sheet/vet_sheet.csv'] + sorted(glob.glob('/kaggle/input/**/vet_sheet.csv', recursive=True))
+cand = [p for p in dict.fromkeys(cand) if os.path.exists(p) and   # only the FILLED sheet (blank vet_pack copy has no vet_action)
+        {'vet_action', 'vet_diagnosis'} <= set(pd.read_csv(p, nrows=1).columns)]
 if not cand:
     try: cand = [hf_hub_download(HF_OUT, 'vet/vet_sheet.csv', token=os.environ['HF_TOKEN'])]
     except Exception: pass

@@ -95,3 +95,19 @@ def test_head_loss_ignores_missing_sign_labels():
     ys[1] = -100                                             # second image has no sign labels
     assert torch.isfinite(head_loss(o, y, ys, 1)) and torch.isfinite(full)
     assert torch.isfinite(head_loss(o, y, torch.full_like(ys, -100), 1))
+
+def test_region_group():
+    from smartvet.data.clean import region_group
+    assert region_group("face and muzzle") == "mouth"
+    assert region_group("zenodo_7779246:FMD_Cattle/FMD_Cattle/1/Diseased foot 25.jpg") == "feet"
+    assert region_group("neck/shoulder area") == "body"
+    assert region_group("Lumpy Skin Images Dataset/Normal Skin/Normal_Skin_1.png") == "body"
+    assert region_group("unknown") == ""
+
+def test_photo_tips():
+    from smartvet.data.clean import photo_tips, TIP_TEXT
+    m = pd.DataFrame({"animal_box": [1, 0, 0], "animal_frac": [0.05, 0, 0], "animal_px": [900, 0, 0],
+                      "black_corners": [0, 3, 0]})
+    t = photo_tips(m, ["body", "mouth", "feet"], ["Healthy", "FMD", "refer"])
+    assert list(t) == ["move closer|region_body", "rotated", "region_feet"]
+    assert all(k in TIP_TEXT for x in t for k in x.split("|") if k)

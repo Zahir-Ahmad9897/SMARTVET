@@ -12,6 +12,7 @@ import torch, torch.nn as nn, torch.nn.functional as F
 
 ENCODERS = {
     "mnv4_m": "mobilenetv4_conv_medium.e500_r256_in1k",
+    "mnv4_h": "mobilenetv4_hybrid_medium.ix_e550_r384_in1k",      # 11.1M params, 3.0 GMACs at 384 (HF model card)
     "convnext_t": "convnext_tiny.fb_in1k",
     "effnet_lite0": "efficientnet_lite0.ra_in1k",
     "repvit_m1_1": "repvit_m1_1.dist_450e_in1k",

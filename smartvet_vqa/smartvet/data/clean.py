@@ -36,6 +36,8 @@ def clean_all(paths, out_dir, min_ocr_conf=0.2, min_box_score=0.5, max_side=1024
         s = min(1.0, max_side / max(W0, H0))
         if s < 1: im = im.resize((round(W0 * s), round(H0 * s)), Image.BILINEAR)
         a = np.array(im); h, w = a.shape[:2]
+        kc = max(1, int(0.12 * min(h, w)))                     # black corners = rotated copy or black borders
+        black_corners = int(sum((c.max(-1) < 16).mean() > 0.8 for c in (a[:kc, :kc], a[:kc, -kc:], a[-kc:, :kc], a[-kc:, -kc:])))
         mask = np.zeros((h, w), np.uint8); words = []
         try:
             for b, t, c in reader.readtext(a[:, :, ::-1].copy(), canvas_size=1280):
@@ -55,9 +57,11 @@ def clean_all(paths, out_dir, min_ocr_conf=0.2, min_box_score=0.5, max_side=1024
         with torch.no_grad():
             d = det([torch.from_numpy(a).permute(2, 0, 1).float().div(255).to(dev)])[0]
         k = torch.isin(d["labels"], torch.tensor(ids, device=dev)) & (d["scores"] >= min_box_score)
-        bx = d["boxes"][k].cpu().numpy(); crop = 0
+        bx = d["boxes"][k].cpu().numpy(); crop = 0; animal_frac = animal_px = 0.0
         if len(bx):
             x0, y0 = bx[:, :2].min(0); x1, y1 = bx[:, 2:].max(0)
+            animal_frac = float((x1 - x0) * (y1 - y0) / (w * h))          # share of the photo covered by the animal(s)
+            animal_px = float(min(x1 - x0, y1 - y0) / s)                   # animal size in ORIGINAL pixels
             dx, dy = (x1 - x0) * pad_crop, (y1 - y0) * pad_crop
             x0, y0, x1, y1 = int(max(0, x0 - dx)), int(max(0, y0 - dy)), int(min(w, x1 + dx)), int(min(h, y1 + dy))
             if (x1 - x0) * (y1 - y0) < 0.9 * w * h and min(x1 - x0, y1 - y0) >= 64:
@@ -70,6 +74,7 @@ def clean_all(paths, out_dir, min_ocr_conf=0.2, min_box_score=0.5, max_side=1024
                      "path_text_only": str(txt_dir / f"{i:05d}.jpg") if text_frac > 0 else "",
                      "ocr_text": txt, "has_text": int(text_frac > 0), "text_frac": text_frac,
                      "disease_word": int(bool(DISEASE_WORDS.search(txt))), "animal_box": int(len(bx) > 0), "cropped": crop,
+                     "animal_frac": animal_frac, "animal_px": animal_px, "black_corners": black_corners,
                      "blur": float(cv2.Laplacian(g, cv2.CV_64F).var()), "brightness": float(g.mean()),
                      "short_side": int(min(W0, H0))})
     return pd.DataFrame(rows)
@@ -97,6 +102,44 @@ def noncattle_prob(paths, bs=64, model="openai/clip-vit-base-patch32"):
             p = m(**x).logits_per_image.float().softmax(-1)
         out.append(p[:, len(CATTLE_PROMPTS):].sum(1).cpu())
     return torch.cat(out).numpy()
+
+_MOUTH = re.compile(r"mouth|muzzle|tongue|\blips?\b|nose|nostril|dental|teeth|tooth|\bgums?\b|jaw|oral|saliva|drool", re.I)
+_FEET = re.compile(r"hoof|hooves|\bfoot\b|\bfeet\b|\blegs?\b|claw|interdigital|coronary", re.I)
+_BODY = re.compile(r"body|skin|neck|flank|\bback\b|\bsides?\b|udder|shoulder|\bhead\b|\bface\b|\beyes?\b|\bears?\b|"
+                   r"abdomen|belly|\btail\b|hump|chest|thigh|rump|whole|standing|\bcows?\b", re.I)
+
+def region_group(text):
+    """Free-text region / file path -> 'mouth' | 'feet' | 'body' | '' (unknown). Mouth is checked first."""
+    t = str(text)
+    return "mouth" if _MOUTH.search(t) else "feet" if _FEET.search(t) else "body" if _BODY.search(t) else ""
+
+# Messages shown to the farmer. Hard reasons (from gate_rules / cattle check) -> "take a new photo".
+# Soft tips are added to an answer; region tips appear when the answer is Healthy or refer.
+TIP_TEXT = {
+    "blurry": "Photo is blurry: hold the phone still, tap the animal to focus, then take a new photo.",
+    "too dark": "Photo is too dark: move the animal into daylight, then take a new photo.",
+    "too bright": "Photo is too bright: keep the sun behind you, not behind the animal, then take a new photo.",
+    "too small": "Photo resolution is too low: use the main camera at full resolution.",
+    "mostly text": "Photo shows mostly a label or text: photograph the animal itself.",
+    "does not look like cattle": "No cattle found: photograph the cow clearly and from close.",
+    "move closer": "The animal is far away: move closer so the affected area fills most of the photo.",
+    "rotated": "Photo looks rotated or has black borders: hold the phone upright and take a new photo.",
+    "region_body": "A body photo cannot rule out FMD: also photograph the open mouth and the feet.",
+    "region_mouth": "A mouth photo cannot rule out LSD: also photograph the feet and the skin of the neck and body.",
+    "region_feet": "A foot photo cannot rule out LSD or mouth lesions: also photograph the open mouth and the body skin.",
+}
+
+def photo_tips(meta, region, decision, closer_frac=0.15, closer_px=250):
+    """Soft tips per image ('|'-joined keys of TIP_TEXT). meta needs animal_box, animal_frac, animal_px, black_corners."""
+    out = []
+    for k in range(len(meta)):
+        t = []
+        if meta.animal_box.values[k] and (meta.animal_frac.values[k] < closer_frac or meta.animal_px.values[k] < closer_px):
+            t.append("move closer")
+        if meta.black_corners.values[k] >= 2: t.append("rotated")
+        if decision[k] in ("Healthy", "refer") and region[k] in ("body", "mouth", "feet"): t.append("region_" + region[k])
+        out.append("|".join(t))
+    return np.array(out, dtype=object)
 
 def gate_rules(meta, blur_min, text_max=0.30, dark=25, bright=230, min_side=150):
     """'Take a new photo' reasons from image quality alone (fixed rules + blur threshold fit on train)."""

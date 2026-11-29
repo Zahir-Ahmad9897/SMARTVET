@@ -60,6 +60,90 @@ def extract_tokens(enc, paths, size, bs=64, workers=4, desc="tokens"):
         out.append(t.half().cpu())
     return torch.cat(out)
 
+class RotDS(Dataset):
+    """Each item = the image at several rotations (black fill, like the rotated copies in the data) + its mirror."""
+    def __init__(self, paths, angles, tf): self.paths, self.angles, self.tf = list(paths), list(angles), tf
+    def __len__(self): return len(self.paths)
+    def __getitem__(self, i):
+        im = Image.open(self.paths[i]).convert("RGB"); im.thumbnail((320, 320))
+        views = [im.rotate(a, expand=True) for a in self.angles] + [im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)]
+        return torch.stack([self.tf(v) for v in views])
+
+@torch.no_grad()
+def rotation_embeddings(vit, paths, size=252, angles=tuple(range(0, 360, 30)), bs=16, workers=4):
+    """Global (CLS) embeddings of a ViT TokenEncoder for each image at 12 rotations + mirror, L2-normalised.
+    Returns fp16 CPU tensor (N, views, D); view 0 = the upright image. Used for rotation-aware duplicate search."""
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    vit.to(dev).eval(); out = []
+    for x in tqdm(DataLoader(RotDS(paths, angles, transforms(size)), batch_size=bs, num_workers=workers),
+                  desc="rotation embeddings"):
+        b, v = x.shape[:2]
+        with torch.autocast(dev, dtype=torch.float16, enabled=dev == "cuda"):
+            e = vit.m(x.flatten(0, 1).to(dev, non_blocking=True))
+        out.append(F.normalize(e.float(), dim=-1).view(b, v, -1).half().cpu())
+    return torch.cat(out)
+
+class IdxDS(Dataset):
+    def __init__(self, paths, idx, tf): self.paths, self.idx, self.tf = list(paths), list(idx), tf
+    def __len__(self): return len(self.idx)
+    def __getitem__(self, k):
+        i = int(self.idx[k]); return self.tf(Image.open(self.paths[i]).convert("RGB")), i
+
+def finetune(enc, head, paths, y, S, idx_tr, idx_va, healthy_idx, size=384, frac=0.25, epochs=10, bs=32, lr=1e-3,
+             enc_lr=1e-4, prior_mult=10.0, w_sign=3.0, patience=4, seed=42, workers=4, log=print):
+    """Partial fine-tuning: the LAST `frac` of encoder weights (by count) + projection + head are trained;
+    BatchNorm statistics stay frozen (encoder in eval mode, small batches). Image augmentation, early stopping on
+    val macro-F1, best weights restored. y, S: numpy arrays over all images (S = -100 where no sign label)."""
+    import copy, random, torchvision.transforms as T
+    from .heads import head_loss
+    from ..eval.stats import macro_f1
+    random.seed(seed); np.random.seed(seed); torch.manual_seed(seed); torch.cuda.manual_seed_all(seed)
+    dev = "cuda"; enc.to(dev); head.to(dev)
+    for p in enc.parameters(): p.requires_grad_(False)
+    ps = list(enc.m.parameters()); total = sum(p.numel() for p in ps); n_enc, train_p = 0, []
+    for p in reversed(ps):
+        if n_enc >= frac * total: break
+        p.requires_grad_(True); train_p.append(p); n_enc += p.numel()
+    if enc.proj is not None:
+        for p in enc.proj.parameters(): p.requires_grad_(True); train_p.append(p)
+    pid = {id(p) for p in head.cls_head.parameters()}
+    opt = torch.optim.AdamW([{"params": train_p, "lr": enc_lr},
+                             {"params": [p for p in head.parameters() if id(p) not in pid], "lr": lr},
+                             {"params": list(head.cls_head.parameters()), "lr": lr * prior_mult, "weight_decay": 0.0}],
+                            weight_decay=0.05)
+    tf = T.Compose([T.RandomResizedCrop(size, scale=(0.6, 1)), T.RandomHorizontalFlip(), T.ColorJitter(0.2, 0.2, 0.2),
+                    T.ToTensor(), T.Normalize(MEAN, STD)])
+    dl = DataLoader(IdxDS(paths, idx_tr, tf), batch_size=bs, shuffle=True, num_workers=workers, drop_last=True,
+                    pin_memory=True)
+    dv = DataLoader(IdxDS(paths, idx_va, transforms(size)), batch_size=64, num_workers=workers)
+    yt, St = torch.as_tensor(np.asarray(y)).long(), torch.as_tensor(np.asarray(S)).long()
+    steps, warm = epochs * len(dl), len(dl)
+    sched = torch.optim.lr_scheduler.LambdaLR(
+        opt, lambda k: min(1.0, (k + 1) / warm) * 0.5 * (1 + math.cos(math.pi * min(1.0, k / steps))))
+    scaler = torch.amp.GradScaler("cuda")
+    best, bad, state, ep = -1.0, 0, None, 0
+    for ep in range(epochs):
+        enc.eval(); head.train()
+        for x, i in tqdm(dl, desc=f"fine-tune ep{ep + 1}/{epochs}", leave=False):
+            with torch.autocast(dev, dtype=torch.float16):
+                out = head(enc(x.to(dev, non_blocking=True)))
+            out = {k: v.float() for k, v in out.items()}
+            loss = head_loss(out, yt[i].to(dev), St[i].to(dev), healthy_idx, w_sign=w_sign)
+            opt.zero_grad(); scaler.scale(loss).backward(); scaler.unscale_(opt)
+            torch.nn.utils.clip_grad_norm_(train_p + list(head.parameters()), 1.0)
+            scaler.step(opt); scaler.update(); sched.step()
+        head.eval(); P = []
+        with torch.no_grad(), torch.autocast(dev, dtype=torch.float16):
+            for x, _ in dv: P.append(head(enc(x.to(dev)))["class_logits"].float().argmax(1).cpu())
+        f1 = macro_f1(yt[torch.as_tensor(np.asarray(idx_va))].numpy(), torch.cat(P).numpy())
+        if f1 > best: best, bad, state = f1, 0, (copy.deepcopy(enc.state_dict()), copy.deepcopy(head.state_dict()))
+        else: bad += 1
+        if bad >= patience: break
+    enc.load_state_dict(state[0]); head.load_state_dict(state[1])
+    for p in enc.parameters(): p.requires_grad_(False)
+    log(f"  fine-tune: best val macro-F1 {best:.4f} (stopped at epoch {ep + 1}), trained encoder params {n_enc / 1e6:.2f}M")
+    return enc.eval(), head.eval(), {"val_f1": best, "epochs_run": ep + 1, "trained_encoder_params_M": n_enc / 1e6}
+
 def distill(student, teacher, paths, size_s=384, size_t=252, epochs=30, bs=32, lr=1e-3, backbone_lr=2e-4,
             seed=42, workers=4, log=print):
     """Feature distillation: student tokens match teacher tokens (cosine, per token + global mean).

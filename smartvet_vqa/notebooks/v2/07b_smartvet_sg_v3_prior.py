@@ -252,3 +252,24 @@ build_sheet(df[df.split == 'test'], SN, f'{OUT}/vet_pack', n=400)
 subprocess.run(f'cd {OUT} && zip -qr vet_pack.zip vet_pack', shell=True)
 save_to_hf('nb07b final: all files')
 print('ALL DONE:', sorted(os.listdir(OUT)))
+
+# %% [markdown]
+# ## Cell 12: AI suggestions for the vet review tool (`tools/vet_review.html`)
+# The vet sees the v3 suggestion for each photo and clicks Accept or corrects it.
+
+# %% 12. AI suggestions
+from scipy.special import softmax
+te = tests['internal_test']
+r = preds[('sg_v3_prior', 42, 'internal_test')]
+STATE = np.array(['absent', 'present', 'na'])
+sug = pd.DataFrame({'image': te.id.astype(str).values + '.jpg', 'dataset_label': te.disease.values,
+                    'ai_diagnosis': np.array(CLASSES)[r['pred']],
+                    'ai_confidence': softmax(r['logits'], 1).max(1).round(3)})
+for j, s in enumerate(SN):
+    sug['ai_' + s] = STATE[r['signs'][:, j].argmax(1)]
+sheet_ids = set(pd.read_csv(f'{OUT}/vet_pack/vet_sheet.csv').image)
+sug = sug[sug.image.isin(sheet_ids)]
+sug.to_csv(f'{OUT}/vet_pack/ai_suggestions.csv', index=False)
+subprocess.run(f'cd {OUT} && rm -f vet_pack.zip && zip -qr vet_pack.zip vet_pack', shell=True)
+save_to_hf('vet pack with AI suggestions')
+print('suggestions for', len(sug), 'images -> download results07b/vet_pack.zip')

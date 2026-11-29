@@ -55,9 +55,11 @@ def decide(S, lam, logits, classes, healthy="Healthy"):
     return out
 
 def _group_ci(flags, groups, n=2000, seed=0):
-    flags = np.asarray(flags, float); g = np.asarray(groups)
-    ug = np.unique(g); idx = {u: np.where(g == u)[0] for u in ug}; rng = np.random.default_rng(seed)
-    v = [flags[np.concatenate([idx[u] for u in rng.choice(ug, len(ug))])].mean() for _ in range(n)]
+    """Group (duplicate-cluster) bootstrap, vectorised: resample groups, rate = sum(flags) / sum(images)."""
+    _, inv = np.unique(np.asarray(groups), return_inverse=True)
+    s = np.bincount(inv, weights=np.asarray(flags, float)); c = np.bincount(inv).astype(float)
+    pick = np.random.default_rng(seed).integers(0, len(c), size=(n, len(c)))
+    v = s[pick].sum(1) / c[pick].sum(1)
     return float(np.quantile(v, 0.025)), float(np.quantile(v, 0.975))
 
 def safety_report(y, dec, groups, healthy="Healthy"):

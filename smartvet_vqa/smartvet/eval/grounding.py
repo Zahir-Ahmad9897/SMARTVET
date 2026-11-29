@@ -45,7 +45,7 @@ def sign_intervention_v2(model, classes, sign_names):
     base = torch.zeros(1, S, 3, device=dev); base[..., 0] = 1
     with torch.no_grad():
         def cls(p):
-            feat = p[..., 1] if getattr(model, "cls_input", "") == "present" else \
+            feat = p[..., 1] if getattr(model, "cls_input", "") in ("present", "prior") else \
                 torch.cat([p[..., 1] * (1 - p[..., 2]), p[..., 0] * (1 - p[..., 2])], -1)
             return model.cls_head(feat).softmax(-1)[0].cpu().numpy()
         rows["(all absent)"] = dict(zip(classes, cls(base).round(3)))

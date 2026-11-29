@@ -10,9 +10,9 @@ def set_seed(s):
 
 def _loader(df, classes, signs, train, size, bs, control=None):
     return DataLoader(ImgDS(df, classes, signs, transforms(size, train), control), batch_size=bs,
-                      shuffle=train, num_workers=2, pin_memory=True, drop_last=train)
+                      shuffle=train, num_workers=2 if train else 0, pin_memory=True, drop_last=train)
 
-def fit(model, tr, va, classes, s_tr=None, s_va=None, epochs=15, lr=3e-4, size=320, bs=32, seed=42, log=print):
+def fit(model, tr, va, classes, s_tr=None, s_va=None, epochs=15, lr=3e-4, size=320, bs=32, seed=42, log=print, w_sign=1.0):
     set_seed(seed); dev = "cuda" if torch.cuda.is_available() else "cpu"; model.to(dev)
     params = [p for p in model.parameters() if p.requires_grad]
     opt = torch.optim.AdamW(params, lr=lr, weight_decay=0.05)
@@ -25,7 +25,7 @@ def fit(model, tr, va, classes, s_tr=None, s_va=None, epochs=15, lr=3e-4, size=3
             x, y, s, q = x.to(dev), y.to(dev), s.to(dev), q.to(dev)
             with torch.autocast(dev, enabled=dev == "cuda"):
                 out = model(x)
-                loss = loss_fn(out, y, s, q) if "sign_logits" in out else torch.nn.functional.cross_entropy(out["class_logits"], y)
+                loss = loss_fn(out, y, s, q, w_sign=w_sign) if "sign_logits" in out else torch.nn.functional.cross_entropy(out["class_logits"], y)
             opt.zero_grad(); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
         r = predict(model, va, classes, s_va, size)
         f1 = r["macro_f1"]; log(f"ep{ep} loss={loss.item():.3f} val_f1={f1:.4f} {time.time()-t0:.0f}s")

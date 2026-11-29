@@ -2,6 +2,7 @@
 
 Fixes vs nb03: the sign (auxiliary) loss now back-propagates into the trainable trunk and
 queries, and the class head reads ONLY the sign outputs (a true bottleneck).
+v3 (cls_input="prior"): same as v2 but sign-to-disease weight signs are fixed by the pack (PriorHead).
 v2 (cls_input="present"): the head reads only P(present) per sign through a LINEAR layer, so the
 visibility / "not assessable" pattern (which encodes the photo view) cannot reach the disease decision,
 and every sign-to-disease weight is directly readable. v1 ("present_absent") is kept for ablation.
@@ -16,8 +17,28 @@ ENCODERS = {
     "repvit_m1_1": "repvit_m1_1.dist_450e_in1k",
 }
 
+def evidence_mask(pack, classes):
+    """C x S matrix of +1 / -1 / 0 from the pack's 'evidence' field (allowed sign-to-disease links)."""
+    M = torch.zeros(len(classes), len(pack["signs"]))
+    for j, s in enumerate(pack["signs"].values()):
+        for c, v in s.get("evidence", {}).items():
+            M[classes.index(c), j] = float(v)
+    return M
+
+class PriorHead(nn.Module):
+    """v3 head: linear on P(present), but each weight's SIGN is fixed by clinical knowledge and
+    forbidden links are exactly zero. So 'nodules' can only push towards LSD and against Healthy."""
+    def __init__(self, mask):
+        super().__init__()
+        self.register_buffer("mask", mask.float())
+        self.raw = nn.Parameter(torch.full_like(self.mask, 0.5))
+        self.bias = nn.Parameter(torch.zeros(self.mask.size(0)))
+    @property
+    def weight(self): return F.softplus(self.raw) * self.mask
+    def forward(self, x): return x @ self.weight.t().to(x.dtype) + self.bias.to(x.dtype)
+
 class SignModel(nn.Module):
-    def __init__(self, n_signs, n_classes=3, encoder="mnv4_m", d=512, grid=6, freeze=True, bottleneck=True, cls_input="present"):
+    def __init__(self, n_signs, n_classes=3, encoder="mnv4_m", d=512, grid=6, freeze=True, bottleneck=True, cls_input="present", sign_mask=None):
         super().__init__()
         import timm
         self.enc = timm.create_model(ENCODERS.get(encoder, encoder), pretrained=True, features_only=True, out_indices=(-1,))
@@ -32,7 +53,9 @@ class SignModel(nn.Module):
         self.norm = nn.LayerNorm(d)
         self.sign_head = nn.Linear(d, 3)                     # absent / present / not assessable (shared, per query)
         self.quality_head = nn.Linear(d, 3)                  # good / fair / poor
-        if bottleneck and cls_input == "present":
+        if bottleneck and cls_input == "prior":
+            self.cls_head = PriorHead(sign_mask)
+        elif bottleneck and cls_input == "present":
             self.cls_head = nn.Linear(n_signs, n_classes)
         else:
             cls_in = 2 * n_signs if bottleneck else d
@@ -55,7 +78,7 @@ class SignModel(nn.Module):
         assess = 1 - p[..., 2]
         if not self.bottleneck:
             feat = t.mean(1)
-        elif self.cls_input == "present":
+        elif self.cls_input in ("present", "prior"):
             feat = p[..., 1]
         else:
             feat = torch.cat([p[..., 1] * assess, p[..., 0] * assess], -1)

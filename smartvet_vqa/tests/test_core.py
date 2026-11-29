@@ -33,3 +33,11 @@ def test_dedup_finds_copy(tmp_path):
 def test_external_nearest_folder_wins():
     assert label_from_path("Lumpy Skin Images Dataset/Normal Skin/a.jpg") == "Healthy"
     assert label_from_path("Lumpy Skin Images Dataset/Lumpy Skin/a.jpg") == "LSD"
+def test_prior_head_signs():
+    import torch
+    from smartvet.model.signs import evidence_mask, PriorHead
+    from smartvet.config import CLASSES
+    pack = load_pack(); names = list(pack["signs"]); M = evidence_mask(pack, CLASSES)
+    W = PriorHead(M).weight
+    j = names.index("skin_nodules")
+    assert W[CLASSES.index("LSD"), j] > 0 and W[CLASSES.index("Healthy"), j] < 0 and W[CLASSES.index("FMD"), j] == 0

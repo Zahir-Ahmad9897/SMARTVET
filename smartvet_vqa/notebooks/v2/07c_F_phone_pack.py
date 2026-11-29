@@ -4,7 +4,7 @@
 #
 # **What it does**
 # 1. fp16 copy of each ONNX model (float32 input/output).
-# 2. Static INT8 (QDQ), calibrated on 128 internal **val_fit** photos (never test photos). Three settings are tried; the one closest to fp32 on 96 internal **val_cal** photos is kept (still no test photo).
+# 2. Static INT8 (QDQ), calibrated on 128 internal **train + val_fit** photos (never test photos). Three settings are tried; the one closest to fp32 on 96 internal **val_cal** photos is kept (still no test photo).
 # 3. Every variant is checked against the 07c-D notebook decisions on the 96 check photos, using exactly the pixels the phone will read (lossless PNG).
 # 4. `phone_pack.zip`: models, 96 PNG check photos, expected scores/decisions, config. The phone app reads only this file.
 #
@@ -83,7 +83,7 @@ for n in ENCS:
     except Exception as e:
         log(n, 'fp16 FAILED:', type(e).__name__, str(e)[:300])
 
-# %% 4. Static INT8 (QDQ): calibrate on 128 val_fit photos, choose the setting on 96 val_cal photos (no test photo)
+# %% 4. Static INT8 (QDQ): calibrate on 128 internal train+val_fit photos, choose the setting on 96 val_cal photos (no test photo)
 from smartvet.data.load import load_internal
 from smartvet.data.clean import clean_all
 from smartvet.model.data import transforms
@@ -91,13 +91,16 @@ import torch
 df = load_internal()
 dd = pd.read_csv(hf_file('nb07c_D/chosen_decisions_split0.csv'))
 rng = np.random.default_rng(0)
-cal_ids = rng.choice(dd.id[dd.split == 'val_fit'].astype(str).values, 128, replace=False)
-sel_ids = rng.choice(dd.id[dd.split == 'val_cal'].astype(str).values, 96, replace=False)
 path_of = dict(zip(df.id.astype(str), df.path))
+def pool(names): return np.array([i for i in dd.id[dd.split.isin(names)].astype(str).values if i in path_of])
+cal_pool, sel_pool = pool(['train', 'val_fit']), pool(['val_cal'])   # calibration: train + val_fit; selection: val_cal; never test
+print('pool sizes | calibration (train+val_fit):', len(cal_pool), '| selection (val_cal):', len(sel_pool))
+cal_ids = rng.choice(cal_pool, min(128, len(cal_pool)), replace=False)
+sel_ids = rng.choice(sel_pool, min(96, len(sel_pool)), replace=False)
 meta = clean_all([path_of[i] for i in np.r_[cal_ids, sel_ids]], '/kaggle/working/clean_calib')
 tf = transforms(SIZE)
 T = np.stack([tf(Image.open(p).convert('RGB')).numpy() for p in meta.path_clean]).astype(np.float32)
-CAL, SEL = T[:128], T[128:]
+CAL, SEL = T[:len(cal_ids)], T[len(cal_ids):]
 np.save('/tmp/calib.npy', CAL)
 log('calibration photos cleaned:', CAL.shape, '| selection photos:', SEL.shape)
 REF, err = run_variant(FP32, SEL); assert REF is not None, err

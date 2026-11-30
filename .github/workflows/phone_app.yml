@@ -1,6 +1,7 @@
 # Copy of SMARTVET/.github/workflows/phone_app.yml (GitHub runs workflows only from the repo root).
-# Builds the phone-test APK in the cloud (nothing installed locally) and publishes it as release "phone-test".
-# The APK holds no model and no data: those come from the private phone_pack.zip on Hugging Face.
+# Runs the JVM unit tests, builds the SmartVet app APK in the cloud (nothing installed locally) and publishes
+# it as release "smartvet-app". The APK holds no model and no data: those come from the private
+# phone_pack_v2.zip on Hugging Face (nb07c_H/), loaded once in the app.
 name: phone-app
 on:
   push:
@@ -20,13 +21,17 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.11.1' }
-      - run: gradle assembleDebug --no-daemon --stacktrace
-      - run: cp app/build/outputs/apk/debug/app-debug.apk SmartVetTest.apk
+      - run: gradle testDebugUnitTest --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
-        with: { name: SmartVetTest-apk, path: smartvet_vqa/phone_app/SmartVetTest.apk }
-      - name: Publish as release "phone-test" (direct download link for the phone)
+        if: always()
+        with: { name: unit-test-report, path: smartvet_vqa/phone_app/app/build/reports/tests }
+      - run: gradle assembleDebug --no-daemon --stacktrace
+      - run: cp app/build/outputs/apk/debug/app-debug.apk SmartVet.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: SmartVet-apk, path: smartvet_vqa/phone_app/SmartVet.apk }
+      - name: Publish as release "smartvet-app" (direct download link for the phone)
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          gh release delete phone-test --yes --cleanup-tag || true
-          gh release create phone-test SmartVetTest.apk --title "SmartVet phone test" --prerelease \
-            --notes "Debug build of the phone test app (no model or data inside). Uninstall the old app before installing a new build."
+          gh release delete smartvet-app --yes --cleanup-tag || true
+          gh release create smartvet-app SmartVet.apk --title "SmartVet app (phase 1)" --prerelease \
+            --notes "Debug build. No model or data inside: load phone_pack_v2.zip once in the app. Uninstall the old SmartVet Test app first if you like (different app id)."

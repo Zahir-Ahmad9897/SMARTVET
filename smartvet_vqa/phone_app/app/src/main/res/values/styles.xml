@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Earth colours, no blue -->
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">#5D4037</item>
+        <item name="android:colorPrimaryDark">#3E2723</item>
+        <item name="android:colorAccent">#8D6E63</item>
+        <item name="android:statusBarColor">#3E2723</item>
+        <item name="android:windowBackground">#FAF7F2</item>
+    </style>
+</resources>

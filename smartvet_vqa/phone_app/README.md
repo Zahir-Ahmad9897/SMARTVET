@@ -1,8 +1,10 @@
-# SmartVet phone test (Android)
+# SmartVet app (Android, phase 1)
 
-One-screen app that runs the frozen 07c-D model on the 96 check photos and reports: same decision as the notebook (%), time per photo, load time, peak memory, for fp32 / fp16 / INT8 and CPU / CPU + XNNPACK.
+Offline app: cattle photo -> SSDLite animal crop (whole photo for close-ups) -> 2 MobileNetV4 classifiers (6 heads) -> Healthy / possible FMD / possible LSD / refer / retake -> guided conversation for farmer, vet or student.
 
-- Built by GitHub Actions (`ci/phone_app.yml`, copied to the repo root `.github/workflows/`). Download: release **phone-test**, file `SmartVetTest.apk`.
-- The app contains no model or data. It reads `phone_pack.zip` (made by notebook `07c_F_phone_pack`, private on Hugging Face `nb07c_F/`).
-- Use: install the APK -> 1. Load pack -> 3. Run ALL -> 4. Share report.
-- Score and decision: `Scoring.kt`, same formulas as `smartvet/eval/safety.py` (`logit_sick`, `decide`) and 07c-D.
+- Same pipeline and numbers as notebook 07c-H (`smartvet/data/clean.py` phone_* functions, `smartvet/eval/safety.py` decide). No OCR at inference.
+- Image code (`ImageOps.kt`) copies Pillow bilinear (fixed point) and cv2 INTER_LINEAR exactly enough to be unit-tested on the JVM.
+- Conversation: answers come only from `assets/cards.json` (facts from WOAH/FAO pages, no doses). All cards are DRAFT (`vet_checked: false`) until the project vet reviews them. Danger words -> "call a vet now"; unknown or out-of-scope questions -> "ask a vet". No language model in phase 1.
+- The APK holds no model or data (public repo). Load `phone_pack_v2.zip` (private HF `nb07c_H/`) once in the app.
+- Settings -> Self-test: the 48 check photos must give the same box and decision as Python (pass = 98% per mode) and report the time per photo.
+- Built and unit-tested by GitHub Actions (`ci/phone_app.yml`, copied to the repo root `.github/workflows/`). Download: release **smartvet-app**, file `SmartVet.apk`.

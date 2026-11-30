@@ -4,7 +4,7 @@
 #
 # **What it does**
 # 1. fp16 copy of each ONNX model (float32 input/output).
-# 2. Static INT8 (QDQ), calibrated on 128 internal **train + val_fit** photos (never test photos). Three settings are tried; the one closest to fp32 on 96 internal **val_cal** photos is kept (still no test photo).
+# 2. Static INT8 (QDQ), calibrated on 128 internal **train + val_fit** photos (never test photos). Two settings are tried; the one closest to fp32 on 96 internal **val_cal** photos is kept (still no test photo).
 # 3. Every variant is checked against the 07c-D notebook decisions on the 96 check photos, using exactly the pixels the phone will read (lossless PNG).
 # 4. `phone_pack.zip`: models, 96 PNG check photos, expected scores/decisions, config. The phone app reads only this file.
 #
@@ -97,9 +97,13 @@ cal_pool, sel_pool = pool(['train', 'val_fit']), pool(['val_cal'])   # calibrati
 print('pool sizes | calibration (train+val_fit):', len(cal_pool), '| selection (val_cal):', len(sel_pool))
 cal_ids = rng.choice(cal_pool, min(128, len(cal_pool)), replace=False)
 sel_ids = rng.choice(sel_pool, min(96, len(sel_pool)), replace=False)
-meta = clean_all([path_of[i] for i in np.r_[cal_ids, sel_ids]], '/kaggle/working/clean_calib')
-tf = transforms(SIZE)
-T = np.stack([tf(Image.open(p).convert('RGB')).numpy() for p in meta.path_clean]).astype(np.float32)
+TCACHE = f'/kaggle/working/calib_sel_{len(cal_ids)}_{len(sel_ids)}.npy'   # kept on disk: a rerun skips the 20-min cleaning
+if os.path.exists(TCACHE): T = np.load(TCACHE)
+else:
+    meta = clean_all([path_of[i] for i in np.r_[cal_ids, sel_ids]], '/kaggle/working/clean_calib')
+    tf = transforms(SIZE)
+    T = np.stack([tf(Image.open(p).convert('RGB')).numpy() for p in meta.path_clean]).astype(np.float32)
+    np.save(TCACHE, T)
 CAL, SEL = T[:len(cal_ids)], T[len(cal_ids):]
 np.save('/tmp/calib.npy', CAL)
 log('calibration photos cleaned:', CAL.shape, '| selection photos:', SEL.shape)
@@ -117,11 +121,11 @@ class R(CalibrationDataReader):
         if self.i >= len(x): return None
         self.i += 1; return {'image': x[self.i - 1:self.i]}
 kw = {} if ops == 'all' else {'op_types_to_quantize': ops.split(',')}
-extra = {'CalibPercentile': 99.999} if method == 'Percentile' else {}
+extra = {'CalibMaxIntermediateOutputs': 8}   # merge min/max every 8 photos: same result, far less memory (all 128 at once ran out of RAM)
 quantize_static(pre, dst, R(), quant_format=QuantFormat.QDQ, per_channel=True, activation_type=QuantType.QUInt8,
                 weight_type=QuantType.QInt8, calibrate_method=getattr(CalibrationMethod, method), extra_options=extra, **kw)
 '''
-SETTINGS = [('MinMax', 'all'), ('Percentile', 'all'), ('MinMax', 'Conv')]
+SETTINGS = [('MinMax', 'all'), ('MinMax', 'Conv')]   # Percentile dropped: its histograms need too much RAM on Kaggle CPU
 TRY = []
 for method, ops in SETTINGS:
     tag = f'{method}_{ops}'; files = {}

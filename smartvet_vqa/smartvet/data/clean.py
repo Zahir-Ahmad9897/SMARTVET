@@ -223,3 +223,31 @@ def extra_views(path, out_prefix, zoom=0.7, tile=0.65):
     for j, b in enumerate(boxes):
         f = f"{out_prefix}_v{j}.jpg"; im.crop(b).save(f, quality=95); outp.append(f)
     return outp
+
+# ---------------------------------------------------------------------------------------------------------------
+# 07c-H: the PHONE pipeline (no OCR: text masking is only for the public training data). Every step is simple
+# enough to copy exactly in Kotlin: long side <= 1024 -> SSDLite on a 320x320 bilinear resize -> crop -> views.
+PHONE = {"max_side": 1024, "det_px": 320, "det_score": 0.3, "pad": 0.10, "min_side": 64, "max_area": 0.9, "zoom": 0.7,
+         "animals": list(ANIMALS)}
+
+def phone_load(path, max_side=1024):
+    """Photo -> RGB uint8 array, long side <= max_side (PIL bilinear, as in training cleaning)."""
+    im = Image.open(path).convert("RGB"); W0, H0 = im.size; s = min(1.0, max_side / max(W0, H0))
+    if s < 1: im = im.resize((round(W0 * s), round(H0 * s)), Image.BILINEAR)
+    return np.array(im)
+
+def det_input(a, px=320):
+    """Detector input (1, 3, px, px) float32 in [0, 1]: plain bilinear resize (cv2 INTER_LINEAR), no aspect keeping."""
+    return (cv2.resize(a, (px, px), interpolation=cv2.INTER_LINEAR).astype(np.float32) / 255).transpose(2, 0, 1)[None].copy()
+
+def phone_box(boxes, scores, labels, ids, w, h, px=320, score=0.3):
+    """Detector output on the px x px input -> crop box in the photo (crop_box rule) or None."""
+    k = np.isin(np.asarray(labels), ids) & (np.asarray(scores) >= score)
+    b = np.asarray(boxes, float).reshape(-1, 4)[k] * np.array([w / px, h / px, w / px, h / px])
+    return crop_box(b, w, h)
+
+def phone_views(a, box, zoom=0.7):
+    """3 views: crop (or whole photo if no box), whole photo, centre zoom of the crop."""
+    crop = a[box[1]:box[3], box[0]:box[2]] if box else a
+    h, w = crop.shape[:2]; zw, zh = int(w * zoom), int(h * zoom); x0, y0 = (w - zw) // 2, (h - zh) // 2
+    return crop, a, crop[y0:y0 + zh, x0:x0 + zw]

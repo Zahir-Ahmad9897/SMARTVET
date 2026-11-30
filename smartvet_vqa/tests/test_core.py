@@ -147,3 +147,16 @@ def test_extra_views(tmp_path):
     p = tmp_path / "a.jpg"; Image.new("RGB", (200, 100)).save(p)
     v = extra_views(str(p), str(tmp_path / "x"))
     assert len(v) == 5 and Image.open(v[0]).size == (140, 70) and Image.open(v[1]).size == (130, 65)
+
+def test_phone_box_and_views():
+    import numpy as np
+    from smartvet.data.clean import phone_box, phone_views
+    # one cow box on the 320 input of a 640 x 320 photo -> scaled x2 in width, padded 10%
+    b = phone_box([[100, 100, 200, 200], [0, 0, 10, 10]], [0.9, 0.9], [21, 1], [21], w=640, h=320)
+    assert b == (180, 90, 420, 210)
+    assert phone_box([[100, 100, 200, 200]], [0.2], [21], [21], w=640, h=320) is None      # score below 0.3
+    a = np.zeros((320, 640, 3), np.uint8)
+    c, whole, z = phone_views(a, b)
+    assert c.shape == (120, 240, 3) and whole.shape == a.shape and z.shape == (84, 168, 3)
+    c2, _, _ = phone_views(a, None)
+    assert c2.shape == a.shape

@@ -5,6 +5,13 @@ import kotlin.math.exp
 import kotlin.math.ln
 import kotlin.math.max
 
+/** Python json writes -Infinity / Infinity / NaN (e.g. "no threshold possible"); Android org.json refuses them.
+ *  -Infinity -> -1e308 and Infinity -> 1e308 keep the same decisions; NaN -> null. */
+fun readJson(text: String): JSONObject = JSONObject(text
+    .replace(Regex("(?<=[:\\[,\\s])-Infinity(?=[\\s,\\]}])"), "-1e308")
+    .replace(Regex("(?<=[:\\[,\\s])Infinity(?=[\\s,\\]}])"), "1e308")
+    .replace(Regex("(?<=[:\\[,\\s])NaN(?=[\\s,\\]}])"), "null"))
+
 /** Score and decision, same formulas as smartvet/eval/safety.py (logit_sick, decide) and notebook 07c-H. */
 class Scoring(cfg: JSONObject) {
     val classes: List<String> = cfg.getJSONArray("classes").let { a -> List(a.length()) { a.getString(it) } }

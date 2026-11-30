@@ -16,7 +16,7 @@ import java.nio.FloatBuffer
 
 /** phone_pack_v2 folder (config.json, ssdlite_fp32.onnx, 2 classifier onnx, check_images/, expected.json). */
 class Pack(val root: File) {
-    val cfg = JSONObject(File(root, "config.json").readText())
+    val cfg = readJson(File(root, "config.json").readText())
     init { require(cfg.has("detector") && cfg.has("modes")) { "this is not phone_pack_v2 (no detector/modes in config.json)" } }
     val modes: List<String> = cfg.getJSONObject("modes").keys().asSequence().toList()
     val appMode: String = cfg.optString("app_mode", "single")
@@ -26,8 +26,8 @@ class Pack(val root: File) {
     fun nViews(mode: String) = cfg.getJSONObject("modes").getJSONObject(mode).getJSONArray("views").length()
 
     companion object {
-        fun find(dir: File): Pack? = dir.walkTopDown().maxDepth(3).firstOrNull { it.name == "config.json" }?.parentFile
-            ?.let { runCatching { Pack(it) }.getOrNull() }
+        /** null if there is no config.json; otherwise Pack(...) and its real error message if it is not usable. */
+        fun find(dir: File): Pack? = dir.walkTopDown().maxDepth(3).firstOrNull { it.name == "config.json" }?.parentFile?.let { Pack(it) }
     }
 }
 

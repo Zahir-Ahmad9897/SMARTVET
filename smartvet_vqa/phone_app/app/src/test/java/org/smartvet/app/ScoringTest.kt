@@ -10,6 +10,16 @@ class ScoringTest {
         "members":[{"encoder":"e","seed":1,"T":1.0,"a_med":0.0,"a_s":1.0,"b_med":0.0,"b_s":1.0}]}""")
     private val sc = Scoring(cfg)
 
+    @Test fun readJsonAcceptsPythonInfinity() {
+        // phone_pack_v2 config.json has "0.02": -Infinity (no threshold possible at 2%)
+        val o = readJson("""{"thresholds": {"0.02": -Infinity, "0.03": 0.0993}, "a": [NaN, Infinity], "s": "-Infinity text"}""")
+        assertEquals(-1e308, o.getJSONObject("thresholds").getDouble("0.02"), 0.0)
+        assertEquals(0.0993, o.getJSONObject("thresholds").getDouble("0.03"), 0.0)
+        assertEquals(1e308, o.getJSONArray("a").getDouble(1), 0.0)
+        assertEquals("-Infinity text", o.getString("s"))
+        assertEquals("FMD", sc.decide(0.0, doubleArrayOf(2.0, 0.0, 1.0), -1e308))       // nothing is cleared at -inf
+    }
+
     @Test fun decideRules() {
         assertEquals("Healthy", sc.decide(0.5, doubleArrayOf(5.0, 0.0, 0.0), 0.5))      // score <= threshold
         assertEquals("refer", sc.decide(0.6, doubleArrayOf(0.0, 3.0, 1.0), 0.5))        // abnormal, logits say Healthy

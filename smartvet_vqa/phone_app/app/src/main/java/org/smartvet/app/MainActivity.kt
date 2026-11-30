@@ -57,7 +57,7 @@ class MainActivity : Activity() {
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
-        pack = Pack.find(packDir)
+        pack = runCatching { Pack.find(packDir) }.getOrNull()
         if (role.isEmpty()) showRole() else showHome()
     }
 
@@ -278,7 +278,7 @@ class MainActivity : Activity() {
                 e = z.nextEntry
             }
         }
-        pack = Pack.find(packDir) ?: run { packDir.deleteRecursively(); error("this zip is not phone_pack_v2.zip") }
+        pack = try { Pack.find(packDir) ?: error("no config.json in this zip - is it phone_pack_v2.zip?") } catch (t: Throwable) { packDir.deleteRecursively(); throw t }
         toast("Model pack loaded"); ui { showHome() }
     }
 
@@ -314,7 +314,7 @@ class MainActivity : Activity() {
     /** Same 48 check photos as notebook 07c-H: same box, score and decision as Python, per mode; plus time. */
     private fun selfTest(): Unit = work("Self-test running (about 3-5 min) ...") {
         val p = pipeline(); val pk = p.pack
-        val exp = JSONObject(File(pk.root, "expected.json").readText())
+        val exp = readJson(File(pk.root, "expected.json").readText())
         val imgs = File(pk.root, "check_images").listFiles { f -> f.name.endsWith(".png") }!!.sortedBy { it.name }
         val same = HashMap<String, Int>(); val maxDiff = HashMap<String, Double>(); var sameBox = 0
         val single = ArrayList<Long>(); val wrong = JSONArray()

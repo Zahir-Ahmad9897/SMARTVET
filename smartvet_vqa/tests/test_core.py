@@ -133,3 +133,17 @@ def test_app_model_matches_two_view_average():
     a, b = h(enc(x)), h(enc(torch.flip(x, dims=[3])))
     assert L.shape == (1, 2, 3) and G.shape == (1, 2)
     assert torch.allclose(L[:, 0], (a["class_logits"] + b["class_logits"]) / 2)
+
+def test_crop_box_rule():
+    from smartvet.data.clean import crop_box
+    assert crop_box([], 100, 100) is None                                   # no animal -> whole photo
+    assert crop_box([[0, 0, 100, 100]], 100, 100) is None                   # box = whole photo -> no crop
+    assert crop_box([[10, 10, 30, 30]], 1000, 1000) is None                 # too small (< 64 px)
+    assert crop_box([[100, 100, 300, 400], [250, 150, 500, 450]], 1000, 1000) == (60, 65, 540, 485)   # union + 10% pad
+
+def test_extra_views(tmp_path):
+    from PIL import Image
+    from smartvet.data.clean import extra_views
+    p = tmp_path / "a.jpg"; Image.new("RGB", (200, 100)).save(p)
+    v = extra_views(str(p), str(tmp_path / "x"))
+    assert len(v) == 5 and Image.open(v[0]).size == (140, 70) and Image.open(v[1]).size == (130, 65)

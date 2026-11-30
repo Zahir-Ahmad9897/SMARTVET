@@ -149,3 +149,77 @@ def gate_rules(meta, blur_min, text_max=0.30, dark=25, bright=230, min_side=150)
                        (meta.text_frac.values > text_max, "mostly text")]:
         why[(why == "") & cond] = name
     return why
+
+# ---------------------------------------------------------------------------------------------------------------
+# 07c-G: phone cleaning options. clean_all above stays unchanged (it made every training image).
+
+def crop_box(boxes, w, h, pad=0.10, min_side=64, max_area=0.9):
+    """Same crop rule as clean_all: union of animal boxes + pad; None if no box, too small, or almost the whole photo."""
+    b = np.asarray(boxes, float).reshape(-1, 4)
+    if not len(b): return None
+    x0, y0 = b[:, :2].min(0); x1, y1 = b[:, 2:].max(0)
+    dx, dy = (x1 - x0) * pad, (y1 - y0) * pad
+    x0, y0, x1, y1 = int(max(0, x0 - dx)), int(max(0, y0 - dy)), int(min(w, x1 + dx)), int(min(h, y1 + dy))
+    if (x1 - x0) * (y1 - y0) < max_area * w * h and min(x1 - x0, y1 - y0) >= min_side: return x0, y0, x1, y1
+    return None
+
+def _ssdlite():
+    import torch
+    from torchvision.models.detection import ssdlite320_mobilenet_v3_large, SSDLite320_MobileNet_V3_Large_Weights as W
+    w = W.COCO_V1
+    m = ssdlite320_mobilenet_v3_large(weights=w).eval().to("cuda" if torch.cuda.is_available() else "cpu")
+    return m, [w.meta["categories"].index(a) for a in ANIMALS]
+
+def clean_variants(paths, out_dir, min_ocr_conf=0.2, frcnn_score=0.5, ssd_score=0.3, max_side=1024, pad_text=0.15):
+    """Each photo in 6 versions: crop A = Faster R-CNN (as in training), B = SSDLite (small), C = no crop,
+    each with text masked (_mask) or not (_nomask). A_mask = clean_all output (same steps).
+    ssd_score 0.3 is fixed in advance (SSDLite scores are lower than Faster R-CNN scores).
+    Returns one row per photo: path_<crop>_<mask> columns + seconds per step (reference only, measured on this machine)."""
+    import time, torch, easyocr
+    out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
+    reader = easyocr.Reader(["en"], gpu=torch.cuda.is_available(), verbose=False)
+    dets = {"A": _detector(), "B": _ssdlite()}
+    thr = {"A": frcnn_score, "B": ssd_score}
+    rows = []
+    for i, p in enumerate(tqdm(paths, desc="clean variants (A/B/C x text mask)")):
+        im = Image.open(p).convert("RGB"); W0, H0 = im.size
+        s = min(1.0, max_side / max(W0, H0))
+        if s < 1: im = im.resize((round(W0 * s), round(H0 * s)), Image.BILINEAR)
+        raw = np.array(im); h, w = raw.shape[:2]; mask = np.zeros((h, w), np.uint8)
+        t0 = time.time()
+        try:
+            for b, t, c in reader.readtext(raw[:, :, ::-1].copy(), canvas_size=1280):
+                if c < min_ocr_conf: continue
+                b = np.asarray(b, float); (x0, y0), (x1, y1) = b.min(0), b.max(0)
+                dx, dy = (x1 - x0) * pad_text, (y1 - y0) * pad_text
+                cv2.rectangle(mask, (int(max(0, x0 - dx)), int(max(0, y0 - dy))),
+                              (int(min(w - 1, x1 + dx)), int(min(h - 1, y1 + dy))), 255, -1)
+        except Exception:
+            pass
+        masked = cv2.inpaint(raw, mask, 5, cv2.INPAINT_TELEA) if mask.any() else raw
+        r = {"ocr_s": time.time() - t0, "text_frac": float(mask.mean() / 255)}
+        for tag, a in [("mask", masked), ("nomask", raw)]:
+            for crop in ["A", "B"]:
+                det, ids = dets[crop]; dev = next(det.parameters()).device; t0 = time.time()
+                with torch.no_grad():
+                    d = det([torch.from_numpy(a).permute(2, 0, 1).float().div(255).to(dev)])[0]
+                k = torch.isin(d["labels"], torch.tensor(ids, device=dev)) & (d["scores"] >= thr[crop])
+                bx = crop_box(d["boxes"][k].cpu().numpy(), w, h)
+                if tag == "mask": r[f"{crop}_det_s"] = time.time() - t0
+                r[f"{crop}_{tag}_cropped"] = int(bx is not None)
+                c_ = a[bx[1]:bx[3], bx[0]:bx[2]] if bx else a
+                f = out / f"{i:05d}_{crop}_{tag}.jpg"; Image.fromarray(c_).save(f, quality=95); r[f"path_{crop}_{tag}"] = str(f)
+            f = out / f"{i:05d}_C_{tag}.jpg"; Image.fromarray(a).save(f, quality=95); r[f"path_C_{tag}"] = str(f)
+        rows.append(r)
+    return pd.DataFrame(rows)
+
+def extra_views(path, out_prefix, zoom=0.7, tile=0.65):
+    """Extra views of one cleaned photo for multi-view checking: centre zoom + 4 corner tiles. Returns 5 paths."""
+    im = Image.open(path).convert("RGB"); w, h = im.size; outp = []
+    zw, zh = int(w * zoom), int(h * zoom)
+    boxes = [((w - zw) // 2, (h - zh) // 2, (w - zw) // 2 + zw, (h - zh) // 2 + zh)]
+    tw, th = int(w * tile), int(h * tile)
+    boxes += [(0, 0, tw, th), (w - tw, 0, w, th), (0, h - th, tw, h), (w - tw, h - th, w, h)]
+    for j, b in enumerate(boxes):
+        f = f"{out_prefix}_v{j}.jpg"; im.crop(b).save(f, quality=95); outp.append(f)
+    return outp

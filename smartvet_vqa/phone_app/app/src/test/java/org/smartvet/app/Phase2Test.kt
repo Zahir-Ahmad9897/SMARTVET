@@ -59,9 +59,10 @@ class Phase2Test {
     }
 
     @Test fun retrievalReportCountsKeywordAndMeaning() {
-        // fake similarity: the expected card scores 0.9, all others 0.2 -> meaning search is perfect from tau 0.25 up
-        val exp = qs.associate { it.q to it.expect }
-        val rep = Lab.retrievalReport(cards, qs) { q -> cards.byId.keys.associateWith { if (it == exp[q]) 0.9 else 0.2 } }
+        // fake similarity: the expected card(s) score 0.9, all others 0.2 -> meaning search is perfect from tau 0.25 up.
+        // "What should I do now?" appears for FMD and for refer: both cards get 0.9, the result's start list decides.
+        val exp = qs.groupBy({ it.q }, { it.expect })
+        val rep = Lab.retrievalReport(cards, qs) { q -> cards.byId.keys.associateWith { if (it in exp.getValue(q)) 0.9 else 0.2 } }
         assertEquals("${qs.size}/${qs.size}", rep.getJSONObject("meaning_correct_by_tau").getString("0.25"))
         assertEquals(qs.size, rep.getJSONArray("rows").length())
     }

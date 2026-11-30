@@ -15,6 +15,10 @@ import android.provider.MediaStore
 import android.text.InputType
 import android.view.Gravity
 import android.view.View
+import android.view.WindowManager
+import android.os.Build
+import android.provider.OpenableColumns
+import android.text.util.Linkify
 import android.view.inputmethod.EditorInfo
 import android.widget.Button
 import android.widget.EditText
@@ -233,6 +237,7 @@ class MainActivity : Activity() {
             btn("Self-test: 48 check photos (compare with Python)") { selfTest() }
         }
         btn(if (p == null) "Load model pack" else "Reload model pack") { pickPack() }
+        btn("Model lab (phase 2 tests)", GREY) { showLab() }
         addView(text("About: SmartVet screens for FMD and LSD only. It can be wrong: in tests about 1.4% of sick photos were missed, " +
             "and about 10% on a new photo source. Screening only, not a diagnosis. Answers come only from fact cards; cards marked draft are not yet checked by a vet.", 13f, color = GREY))
     }
@@ -257,12 +262,16 @@ class MainActivity : Activity() {
             2 -> check(FileProvider.getUriForFile(this, "$packageName.files", camFile))
             3 -> data?.data?.let { check(it) }
             4 -> data?.data?.let { writeExport(it) }
+            5 -> data?.data?.let { addModel(it) }
         }
     }
 
     private fun work(msg: String, f: () -> Unit) {
-        busy = true; showBusy(msg)
-        thread { try { f() } catch (t: Throwable) { toast("Error: ${t.message ?: t}"); ui { showHome() } } finally { busy = false } }
+        busy = true; showBusy(msg); window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        thread {
+            try { f() } catch (t: Throwable) { toast("Error: ${t.message ?: t}"); ui { showHome() } }
+            finally { busy = false; ui { window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) } }
+        }
     }
 
     private fun loadPack(uri: Uri): Unit = work("Loading the model pack (about 90 MB) ...") {
@@ -345,8 +354,102 @@ class MainActivity : Activity() {
         ui {
             screen("Self-test result", ::showSettings) {
                 addView(text(lastReport, 13f))
-                btn("Share report") { startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, lastReport) }, "Share report")) }
+                btn("Share report") { shareReport() }
             }
         }
     }
+
+    // ---------------------------------------------------------------- phase 2: model lab (tests only, not for farmers)
+    private val llmDir by lazy { File(filesDir, "llm").apply { mkdirs() } }
+    private val labDir by lazy { File(filesDir, "lab").apply { mkdirs() } }
+    private var embedder: Embedder? = null
+    private val cardVec = HashMap<String, FloatArray>()
+    private val benchQs by lazy { Lab.questions(assets.open("bench_questions.json").bufferedReader().readText()) }
+    private val MODEL_LINKS = listOf(
+        "Qwen3 0.6B (382 MB): https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q4_0.gguf",
+        "Qwen3.5 0.8B (507 MB): https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/main/Qwen3.5-0.8B-Q4_0.gguf",
+        "Gemma 3 1B (722 MB): https://huggingface.co/unsloth/gemma-3-1b-it-GGUF/resolve/main/gemma-3-1b-it-Q4_0.gguf")
+
+    private fun embedderReady(): Embedder = synchronized(lock) {
+        embedder ?: run {
+            val model = assets.open("minilm/model_qint8_arm64.onnx").use { it.readBytes() }
+            val vocab = assets.open("minilm/vocab.txt").bufferedReader().readLines()
+            Embedder(model, vocab).also { e ->
+                for (c in cards.byId.values) if (c.keywords.isNotEmpty()) cardVec[c.id] = e.embed(cards.embedText(c))
+                embedder = e
+            }
+        }
+    }
+    private fun sims(q: String): Map<String, Double> { val v = embedderReady().embed(q); return cardVec.mapValues { Embedder.cos(v, it.value) } }
+
+    private fun showLab(): Unit = screen("Model lab", ::showSettings) {
+        addView(text("Phase 2 tests. Run each test, then tap Share report and send it.", 14f, color = GREY))
+        addView(text("1. Meaning search", 17f, bold = true))
+        btn("Run meaning search test (${benchQs.size} questions, under 1 min)") { runRetrievalTest() }
+        addView(text("2. Small language models", 17f, bold = true))
+        addView(text("Download a .gguf file below in Chrome, then tap Add model file. Each test takes about 3-10 min; keep the app open.", 14f, color = GREY))
+        for (f in llmDir.listFiles { f -> f.name.endsWith(".gguf") }.orEmpty().sortedBy { it.name }) {
+            btn("Test ${f.name} (${f.length() / 1048576} MB)", GREEN) { runLlmTest(f) }
+            btn("Delete ${f.name}", GREY) { f.delete(); showLab() }
+        }
+        btn("Add model file (.gguf)") {
+            startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply { addCategory(Intent.CATEGORY_OPENABLE); type = "*/*" }, 5)
+        }
+        if (lastReport.isNotEmpty()) btn("Share last report") { shareReport() }
+        addView(text("Files to download (free, no login):\n\n" + MODEL_LINKS.joinToString("\n\n"), 13f, color = GREY).apply {
+            setLinkTextColor(BROWN); Linkify.addLinks(this, Linkify.WEB_URLS)
+        })
+    }
+
+    private fun addModel(uri: Uri): Unit = work("Copying the model file ...") {
+        val name = (contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+            ?.use { c -> if (c.moveToFirst()) c.getString(0) else null } ?: "model.gguf").replace(Regex("[^A-Za-z0-9._-]"), "_")
+        require(name.endsWith(".gguf", ignoreCase = true)) { "not a .gguf file: $name" }
+        val tmp = File(llmDir, "$name.part")
+        contentResolver.openInputStream(uri)!!.use { inp ->
+            tmp.outputStream().use { o ->
+                val buf = ByteArray(1 shl 20); var done = 0L; var shown = 0L
+                while (true) {
+                    val n = inp.read(buf); if (n < 0) break
+                    o.write(buf, 0, n); done += n
+                    if (done - shown > (50L shl 20)) { shown = done; val mb = done shr 20; ui { showBusy("Copying $name: $mb MB ...") } }
+                }
+            }
+        }
+        val magic = tmp.inputStream().use { val b = ByteArray(4); it.read(b); String(b, Charsets.US_ASCII) }
+        if (magic != "GGUF") { tmp.delete(); error("$name is not a GGUF model file (download not finished?)") }
+        tmp.renameTo(File(llmDir, name))
+        toast("Added $name"); ui { showLab() }
+    }
+
+    private fun runRetrievalTest(): Unit = work("Meaning search test ...") {
+        val t0 = System.nanoTime(); embedderReady(); val loadS = (System.nanoTime() - t0) / 1e9
+        val ms = ArrayList<Double>()
+        val rep = Lab.retrievalReport(cards, benchQs) { q -> val t = System.nanoTime(); sims(q).also { ms.add((System.nanoTime() - t) / 1e6) } }
+        ms.sort()
+        rep.put("test", "meaning_search").put("device", deviceInfo()).put("embedder_load_s", loadS).put("ms_per_question_median", ms[ms.size / 2])
+        showReport("Meaning search result", rep)
+    }
+
+    private fun runLlmTest(f: File): Unit = work("Starting ...") {
+        Llm.init(applicationInfo.nativeLibraryDir)
+        embedderReady()
+        val rep = Lab.llmReport(f, cards, benchQs, ::sims) { s -> ui { showBusy("${f.name}\n\n$s") } }
+        rep.put("test", "llm").put("device", deviceInfo()).put("llama_system_info", Llm.systemInfo)
+        showReport("Language model result", rep)
+    }
+
+    private fun deviceInfo(): String {
+        val mi = android.app.ActivityManager.MemoryInfo()
+        (getSystemService(ACTIVITY_SERVICE) as android.app.ActivityManager).getMemoryInfo(mi)
+        return "${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}, RAM %.1f GB, %d cores".format(
+            mi.totalMem / 1073741824.0, Runtime.getRuntime().availableProcessors())
+    }
+    private fun showReport(title: String, rep: JSONObject) {
+        lastReport = rep.toString(1)
+        File(labDir, "${rep.optString("test")}_${System.currentTimeMillis()}.json").writeText(lastReport)
+        ui { screen(title, ::showLab) { addView(text(lastReport, 12f)); btn("Share report") { shareReport() } } }
+    }
+    private fun shareReport(): Unit = startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
+        type = "text/plain"; putExtra(Intent.EXTRA_TEXT, lastReport) }, "Share report"))
 }

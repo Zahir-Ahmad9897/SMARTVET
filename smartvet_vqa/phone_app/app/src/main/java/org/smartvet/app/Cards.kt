@@ -24,26 +24,51 @@ class Cards(json: String) {
     fun next(card: Card): List<Card> = card.next.map { byId.getValue(it) }
     fun answer(card: Card, role: String): String = card.text.getValue(role)
 
-    /** Typed question -> one card. Danger words -> call_vet_now; out of scope or no keyword hit -> ask_vet. */
-    fun search(question: String, decision: String): Card {
-        val q = " " + question.lowercase().replace(Regex("[^a-z0-9' ]"), " ").replace(Regex("\\s+"), " ") + " "
+    private fun norm(question: String) = " " + question.lowercase().replace(Regex("[^a-z0-9' ]"), " ").replace(Regex("\\s+"), " ") + " "
+
+    /** Safety rules first: danger words -> call_vet_now; out of scope -> ask_vet; else null. */
+    fun ruleCard(question: String): Card? {
+        val q = norm(question)
         if (danger.any { q.contains(" $it") }) return byId.getValue("call_vet_now")
         if (outOfScope.any { q.contains(" $it ") }) return byId.getValue("ask_vet")
+        return null
+    }
+
+    /** +1 if the card is in this result's start list; +1 / -1 if the question names the card's own / the other disease. */
+    private fun prior(c: Card, q: String, decision: String): Double {
         val fmd = Regex(" (fmd|foot|mouth) ").containsMatchIn(q); val lsd = Regex(" (lsd|lumpy|lump|lumps) ").containsMatchIn(q)
-        val pref = startIds[decision].orEmpty()
+        var s = if (c.id in startIds[decision].orEmpty()) 0.25 else 0.0
+        if (fmd && c.id.startsWith("fmd_")) s += 1.0
+        if (lsd && c.id.startsWith("lsd_")) s += 1.0
+        if ((fmd && c.id.startsWith("lsd_")) || (lsd && c.id.startsWith("fmd_"))) s -= 1.0
+        return s
+    }
+    private val answerable get() = byId.values.filter { it.keywords.isNotEmpty() }
+
+    /** Typed question -> one card by keyword hits. Rules first; no keyword hit -> ask_vet. */
+    fun search(question: String, decision: String): Card {
+        ruleCard(question)?.let { return it }
+        val q = norm(question)
         var best: Card? = null; var bestScore = 0.0
-        for (c in byId.values) {
-            if (c.keywords.isEmpty()) continue
+        for (c in answerable) {
             val hits = c.keywords.count { q.contains(" $it ") }
             if (hits == 0) continue
-            var s = hits.toDouble()
-            if (c.id in pref) s += 0.5
-            if (fmd && c.id.startsWith("fmd_")) s += 2.0
-            if (lsd && c.id.startsWith("lsd_")) s += 2.0
-            if ((fmd && c.id.startsWith("lsd_")) || (lsd && c.id.startsWith("fmd_"))) s -= 2.0
+            val s = hits + 2.0 * prior(c, q, decision)
             if (s > bestScore) { bestScore = s; best = c }
         }
         return if (best != null && bestScore >= 1.0) best else byId.getValue("ask_vet")
+    }
+
+    /** Text embedded for each card (meaning search). */
+    fun embedText(c: Card): String = c.title + ". " + c.text.getValue("farmer")
+
+    /** Typed question -> cards ranked by meaning. sims = cosine(question, card) per card id. Rules first;
+     *  best score below tau -> [ask_vet]. Score = cosine + 0.1 x prior (result start list, disease named). */
+    fun rankBySimilarity(question: String, decision: String, sims: Map<String, Double>, tau: Double): List<Card> {
+        ruleCard(question)?.let { return listOf(it) }
+        val q = norm(question)
+        val ranked = answerable.map { it to (sims[it.id] ?: -1.0) + 0.1 * prior(it, q, decision) }.sortedByDescending { it.second }
+        return if (ranked.isEmpty() || ranked[0].second < tau) listOf(byId.getValue("ask_vet")) else ranked.map { it.first }
     }
 
     companion object {

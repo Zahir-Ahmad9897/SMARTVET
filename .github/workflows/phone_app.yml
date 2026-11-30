@@ -1,6 +1,6 @@
 # Copy of SMARTVET/.github/workflows/phone_app.yml (GitHub runs workflows only from the repo root).
 # Runs the JVM unit tests, builds the SmartVet app APK in the cloud (nothing installed locally) and publishes
-# it as release "smartvet-app". The APK holds no model and no data: those come from the private
+# it as release "smartvet-app". The APK holds no photo model and no data (only the public MiniLM text model): those come from the private
 # phone_pack_v2.zip on Hugging Face (nb07c_H/), loaded once in the app.
 name: phone-app
 on:
@@ -21,6 +21,17 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.11.1' }
+      - name: NDK + CMake for llama.cpp (same versions as llama.cpp examples/llama.android)
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;29.0.13113456" "cmake;3.31.6" > /dev/null
+      - name: llama.cpp source, pinned tag v1.1.0 (not stored in our repo)
+        run: git clone --depth 1 --branch v1.1.0 https://github.com/ggml-org/llama.cpp third_party/llama.cpp
+      - name: Meaning-search model all-MiniLM-L6-v2 int8 (Apache-2.0, 23 MB) into the APK assets
+        run: |
+          mkdir -p app/src/main/assets/minilm
+          B=https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main
+          curl -sSfL -o app/src/main/assets/minilm/model_qint8_arm64.onnx $B/onnx/model_qint8_arm64.onnx
+          curl -sSfL -o app/src/main/assets/minilm/vocab.txt $B/vocab.txt
+          ls -l app/src/main/assets/minilm
       - run: gradle testDebugUnitTest --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         if: always()
@@ -33,5 +44,5 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           gh release delete smartvet-app --yes --cleanup-tag || true
-          gh release create smartvet-app SmartVet.apk --title "SmartVet app (phase 1)" --prerelease \
-            --notes "Debug build. No model or data inside: load phone_pack_v2.zip once in the app. Uninstall the old SmartVet Test app first if you like (different app id)."
+          gh release create smartvet-app SmartVet.apk --title "SmartVet app (phase 2 lab)" --prerelease \
+            --notes "Debug build. Photo model: load phone_pack_v2.zip once in the app. Phase 2: Settings -> Model lab (meaning search test; small language model test with a .gguf file you download)."

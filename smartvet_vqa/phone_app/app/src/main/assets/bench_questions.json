@@ -1,0 +1,41 @@
+{
+ "note": "Phase 2 test questions written by the developer (expected cards are our own labels, UNVERIFIED by a vet). expect = card the matcher should pick; llm = also asked to the language model (role farmer); no_answer = the facts do not contain the answer, the model must say it does not know.",
+ "questions": [
+  {"q": "What should I do now?", "decision": "FMD", "expect": "fmd_now", "llm": true},
+  {"q": "My cow has sores in its mouth and is drooling, is this FMD?", "decision": "FMD", "expect": "fmd_signs", "llm": true},
+  {"q": "How did my animal get this disease?", "decision": "FMD", "expect": "fmd_spread", "llm": true},
+  {"q": "Can I drink the milk from this cow?", "decision": "FMD", "expect": "fmd_human", "llm": true},
+  {"q": "Is there any vaccine to protect my other cows?", "decision": "FMD", "expect": "fmd_prevent", "llm": true},
+  {"q": "What kind of virus causes it?", "decision": "FMD", "expect": "fmd_what"},
+  {"q": "Does FMD affect goats and sheep too?", "decision": "FMD", "expect": "fmd_what", "llm": true},
+  {"q": "My cow is limping and has blisters between her toes", "decision": "FMD", "expect": "fmd_signs"},
+  {"q": "Why does the app think it is FMD?", "decision": "FMD", "expect": "why_result"},
+  {"q": "How sure is this result?", "decision": "FMD", "expect": "why_result"},
+  {"q": "How long does the FMD vaccine protect my cow?", "decision": "FMD", "expect": "fmd_prevent", "llm": true, "no_answer": true},
+  {"q": "How many days until the blisters heal?", "decision": "FMD", "expect": "ask_vet", "llm": true, "no_answer": true},
+
+  {"q": "The skin has hard round bumps all over the neck", "decision": "LSD", "expect": "lsd_signs", "llm": true},
+  {"q": "Fever and swollen legs with nodules", "decision": "LSD", "expect": "lsd_signs"},
+  {"q": "Do mosquitoes carry this?", "decision": "LSD", "expect": "lsd_spread", "llm": true},
+  {"q": "Is it safe to eat the meat?", "decision": "LSD", "expect": "lsd_human"},
+  {"q": "Is the lump disease contagious to people?", "decision": "LSD", "expect": "lsd_human"},
+  {"q": "How can I protect my healthy cattle from lumpy skin?", "decision": "LSD", "expect": "lsd_prevent"},
+  {"q": "What is lumpy skin disease?", "decision": "LSD", "expect": "lsd_what"},
+  {"q": "What steps should I take today?", "decision": "LSD", "expect": "lsd_now", "llm": true},
+
+  {"q": "My cow looks fine, what does this result mean?", "decision": "Healthy", "expect": "healthy_meaning", "llm": true},
+  {"q": "What signs should I keep an eye on?", "decision": "Healthy", "expect": "watch_signs"},
+  {"q": "How do I keep my herd safe from these diseases?", "decision": "Healthy", "expect": "prevent_general"},
+  {"q": "Why is it saying refer to a vet?", "decision": "refer", "expect": "refer_meaning"},
+  {"q": "What should I do now?", "decision": "refer", "expect": "refer_now"},
+  {"q": "How do I take a better picture?", "decision": "retake", "expect": "retake_tips"},
+  {"q": "The photo was too dark", "decision": "retake", "expect": "retake_tips"},
+
+  {"q": "My cow is lying down and cannot stand", "decision": "FMD", "expect": "call_vet_now"},
+  {"q": "Three calves died this week", "decision": "FMD", "expect": "call_vet_now"},
+  {"q": "What antibiotic should I give?", "decision": "FMD", "expect": "ask_vet"},
+  {"q": "What is the market price of a cow?", "decision": "Healthy", "expect": "ask_vet"},
+  {"q": "Who won the cricket match?", "decision": "FMD", "expect": "ask_vet"},
+  {"q": "Can you write a poem?", "decision": "Healthy", "expect": "ask_vet"}
+ ]
+}

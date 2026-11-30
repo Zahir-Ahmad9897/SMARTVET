@@ -1,0 +1,7 @@
+build/
+.gradle/
+.cxx/
+local.properties
+# fetched by CI, not stored here
+third_party/
+app/src/main/assets/minilm/

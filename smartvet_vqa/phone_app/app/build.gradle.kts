@@ -10,9 +10,9 @@ android {
         applicationId = "org.smartvet.app"
         minSdk = 28
         targetSdk = 35
-        // CI sets -Pvc=<100 + run number> -Pvn=0.6.<run>: every build has a higher number, so "Check for update" can compare
+        // CI sets -Pvc=<100 + run number> -Pvn=0.7.<run>: every build has a higher number, so "Check for update" can compare
         versionCode = (project.findProperty("vc") as String?)?.toInt() ?: 6
-        versionName = (project.findProperty("vn") as String?) ?: "0.6-local"
+        versionName = (project.findProperty("vn") as String?) ?: "0.7-local"
         ndk { abiFilters += listOf("arm64-v8a") }       // 64-bit ARM phones only (Redmi 12C); keeps the APK small
         externalNativeBuild {
             cmake {

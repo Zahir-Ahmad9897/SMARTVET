@@ -43,7 +43,7 @@ jobs:
           echo "$KS" | base64 -d > "$RUNNER_TEMP/smartvet.p12"
       - name: Build the APK (versionCode = 100 + run number)
         env: { SIGNING_KEYSTORE: '${{ runner.temp }}/smartvet.p12', SIGNING_PASSWORD: '${{ secrets.SIGNING_PASSWORD }}' }
-        run: gradle assembleDebug --no-daemon --stacktrace -Pvc=$((100 + ${{ github.run_number }})) -Pvn=0.6.${{ github.run_number }}
+        run: gradle assembleDebug --no-daemon --stacktrace -Pvc=$((100 + ${{ github.run_number }})) -Pvn=0.7.${{ github.run_number }}
       - name: Check the APK is signed with the SmartVet key, write version.json
         run: |
           cp app/build/outputs/apk/debug/app-debug.apk release/SmartVet.apk
@@ -52,7 +52,7 @@ jobs:
           python3 - <<'PY'
           import json, os
           r = 'release'; n = int(os.environ['RUN'])
-          v = {"versionCode": 100 + n, "versionName": f"0.6.{n}",
+          v = {"versionCode": 100 + n, "versionName": f"0.7.{n}",
                "apk_bytes": os.path.getsize(f"{r}/SmartVet.apk"),
                "cards_version": json.load(open(f"{r}/cards.json", encoding="utf-8"))["version"],
                "cards_bytes": os.path.getsize(f"{r}/cards.json"),
@@ -66,4 +66,4 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           gh release delete smartvet-app --yes --cleanup-tag || true
-          gh release create smartvet-app release/SmartVet.apk release/version.json release/cards.json             release/model_qint8_arm64.onnx release/vocab.txt --title "SmartVet app 0.6.${{ github.run_number }}" --prerelease             --notes "Debug build signed with the SmartVet key. Photo model: load phone_pack_v2.zip once in the app. ChatGPT-style chat with sidebar, photos in the chat (paperclip), interim not-cattle check, in-app update (menu -> Check for update downloads only changed parts)."
+          gh release create smartvet-app release/SmartVet.apk release/version.json release/cards.json             release/model_qint8_arm64.onnx release/vocab.txt --title "SmartVet app 0.7.${{ github.run_number }}" --prerelease             --notes "Debug build signed with the SmartVet key. Photo model: load phone_pack_v2.zip once in the app. ChatGPT-style chat with sidebar, photos in the chat (paperclip), interim not-cattle check, in-app update (menu -> Check for update downloads only changed parts)."

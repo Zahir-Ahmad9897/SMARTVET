@@ -17,6 +17,8 @@
 #
 # **Choice rule (fixed before results):** eligible = phone-size (ONNX <= 50 MB, estimated from parameters) AND cattle false-reject <= 2% on internal test AND <= 3% mean over external sources. Among eligible: lowest share of unseen junk + look-alikes + people sent to the cattle pack; within 1 point -> highest share of unseen junk rejected; within 2 points -> smaller model.
 #
+# **Provisional export (added after v2):** if no method meets the rule, the gate pack is still exported with `status: provisional` = the phone-size method with internal cattle false-reject <= 2% that sends the least junk / look-alikes / people to the cattle pack. Reason: without a gate the app calls a human photo "possible LSD". Its external false-reject is reported in `gate.json`.
+#
 # **Photo quality (measure only):** dark / bright / blurry cut-offs from training cattle photos (internal + ext_fit), v2: set so that at most 1% of them is flagged (v1: 1st / 99th percentile flagged 6% of good test photos); detection rate measured on SYNTHETIC blur / dark / bright copies (no real labelled poor-quality photos exist yet).
 #
 # **Honest limits:** labels of public sets come from folder names (UNVERIFIED); buffalo photos are faces of 8 animals on one farm; Kaggle CPU time is a reference only, phone time must be measured in the app. **Time:** about 1-1.5 h (estimate).
@@ -447,7 +449,15 @@ else:
     best = min(c[2] for c in elig); s1 = [c for c in elig if c[2] <= best + 0.01]
     top = max(c[3] for c in s1); s2 = [c for c in s1 if c[3] >= top - 0.02]
     CHOSEN = min(s2, key=lambda c: c[4])[0]
-print('CHOSEN:', CHOSEN)
+print('CHOSEN by the fixed rule:', CHOSEN)
+# PROVISIONAL gate (decided 2026-12-01 after v2): the app has no real "is this a cow?" check, so a human photo came out as "possible LSD".
+# If no method meets the rule, the app still gets the safest phone-size method that keeps the INTERNAL limit (<= 2%): lowest share of junk /
+# look-alikes / people sent to the cattle pack. Its external cattle false-reject is REPORTED (cost = a real cow photo is asked again), not hidden.
+STATUS = 'meets_rule' if CHOSEN else 'provisional'
+prov = sorted([c for c in cand if c[4] <= ONNX_MAX_MB and RES[c[0]]['cattle_false_reject_internal']['rate'] <= 0.02], key=lambda c: (c[2], c[4]))
+EXPORT_ORDER = ([CHOSEN] if CHOSEN else []) + [c[0] for c in prov if c[0] != CHOSEN]     # next one is tried only if the ONNX export fails
+if not CHOSEN and EXPORT_ORDER: CHOSEN = EXPORT_ORDER[0]
+print('status:', STATUS, '| export order:', EXPORT_ORDER, '| CHOSEN:', CHOSEN)
 def sheet(idx, title, path, n=40):
     idx = list(idx)[:n]
     if not idx: return
@@ -517,14 +527,18 @@ for i in range(len(x)):
     l, z = s.run(["logits", "sims"], {"image": x[i:i + 1]}); L.append(l); S.append(z)
 np.savez(sys.argv[3], L=np.concatenate(L), S=np.concatenate(S))
 '''
-if CHOSEN:
-    m = M[CHOSEN]; en = m['enc']; e = ENC[en]
+onnx_path = f'{PACK}/gate_fp32.onnx'; EXPORT_FAIL = {}
+for cand_name in EXPORT_ORDER:
+    m = M[cand_name]; en = m['enc']; e = ENC[en]
     mod, feat, tf, tok, mean, std = build(en, 'cpu')
     G = GateModel(feat, m['kind'], W=m.get('W'), b=m.get('b'), C=m.get('C'), Tt=m.get('T')).eval()
     torch.save(G, f'{OUT}/gate.pt')
-    onnx_path = f'{PACK}/gate_fp32.onnx'
+    if os.path.exists(onnx_path): os.remove(onnx_path)
     ok, msg = _sub(_EXP, [f'{OUT}/gate.pt', onnx_path, e['px']], 1200)
-    print('ONNX export:', 'ok' if ok and os.path.exists(onnx_path) else f'FAILED {msg}')
+    if ok and os.path.exists(onnx_path): CHOSEN = cand_name; print('ONNX export ok:', cand_name); break
+    EXPORT_FAIL[cand_name] = str(msg)[-800:]; print('ONNX export FAILED for', cand_name, '->', EXPORT_FAIL[cand_name]); CHOSEN = None
+if CHOSEN:
+    m = M[CHOSEN]; en = m['enc']; e = ENC[en]
     # check photos: 8 internal cattle (mouth / feet / skin / whole), 2 external cattle, 2 buffalo, 4 other species, 2 person, 2 scene, 4 junk
     pick = []
     def take(mask, n):
@@ -549,14 +563,15 @@ if CHOSEN:
         json.dump(EXP, open(f'{PACK}/expected.json', 'w'), indent=1)
     else: print('ONNX run FAILED:', msg2); agree = None
     lat = cpu_latency(onnx_path, size=e['px'])
-    GCFG = dict(version=1, created=time.strftime('%Y-%m-%d'), notebook='07i', method=CHOSEN, kind=m['kind'], encoder=en,
+    GCFG = dict(version=1, created=time.strftime('%Y-%m-%d'), notebook='07i_v2', status=STATUS, method=CHOSEN, kind=m['kind'], encoder=en,
                 encoder_weights=str(e['name']), input_px=e['px'], mean=META[en]['mean'], std=META[en]['std'],
                 preprocess='long side <= 1024 (bilinear), resize short side to input_px (bilinear), centre crop, /255, (x - mean) / std',
                 classes=CLASSES, route=CFG['route'], s_min=m['s_min'], centroids_per_class=K_CENT if m['kind'] == 'head' else None,
                 decision='label = argmax(logits) if sims[label] >= s_min[label] else "unknown"; route = route[label]',
                 outputs=['logits', 'sims'], quality=Q,
                 test_summary={k_: RES[CHOSEN][k_] for k_ in ['cattle_false_reject_internal', 'cattle_false_reject_internal_sick', 'cattle_false_reject_external_mean',
-                                                              'junk_sent_to_cattle_pack', 'lookalike_sent_to_cattle_pack', 'person_sent_to_cattle_pack', 'buffalo_sent_to_cattle_pack']},
+                                                              'junk_sent_to_cattle_pack', 'lookalike_sent_to_cattle_pack', 'person_sent_to_cattle_pack', 'buffalo_sent_to_cattle_pack', 'cattle_false_reject_external']},
+                export_failed=EXPORT_FAIL,
                 onnx_agreement=f'{agree}/{len(pick)}', kaggle_cpu_latency=lat,
                 limits='Public labels from folder names (UNVERIFIED); buffalo = faces of 8 animals on one farm; phone time must be measured on the phone.')
     json.dump(GCFG, open(f'{PACK}/gate.json', 'w'), indent=1, default=float)
@@ -573,7 +588,7 @@ print('ALL DONE |', elapsed())
 # ## Cell 9: Summary (copy this output back)
 
 # %% 9. Summary
-print('CHOSEN:', CHOSEN)
+print('CHOSEN:', CHOSEN, '| status:', STATUS, '| export failed:', EXPORT_FAIL)
 print(TAB.to_string(index=False))
 if CHOSEN:
     r = RES[CHOSEN]

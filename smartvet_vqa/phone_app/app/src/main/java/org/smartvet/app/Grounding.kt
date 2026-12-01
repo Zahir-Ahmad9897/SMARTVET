@@ -16,8 +16,11 @@ object Grounding {
             "vet" -> "Use precise veterinary terms."
             else -> "Use clear academic English."
         }
+        val result = if (decision == "none")
+            "No photo was checked. Never say whether the user's animal has or does not have a disease; for their animal, tell them to check a photo or ask a vet."
+        else "The photo screening result is: ${label(decision)}. Never change or doubt this result; it is a screening, a vet must confirm."
         return """You are SmartVet, a helper about foot-and-mouth disease (FMD) and lumpy skin disease (LSD) in cattle.
-The photo screening result is: ${label(decision)}. Never change or doubt this result; it is a screening, a vet must confirm.
+$result
 Rules:
 1. Use ONLY the FACTS in the message. Do not add any other fact, number, place, medicine or dose.
 2. If the FACTS do not answer the question, reply exactly: $IDK
@@ -67,6 +70,7 @@ Rules:
         val flips = when (decision) {
             "FMD", "LSD" -> Regex("\\b(is|looks|seems) (healthy|fine|not sick)\\b|\\bno disease\\b|\\bnot (fmd|lsd|sick)\\b").containsMatchIn(lowA)
             "Healthy" -> Regex("\\b(has|is infected with|definitely) (fmd|lsd|foot-and-mouth|lumpy)").containsMatchIn(lowA)
+            "none" -> Regex("\\byour (cow|animal|cattle) (is healthy|is fine|is not sick|(has|is infected with|does not have|doesn't have) (fmd|lsd|foot-and-mouth|lumpy))").containsMatchIn(lowA)
             else -> false
         }
         val idk = lowA.contains("don't know") || lowA.contains("do not know") || lowA.contains("don’t know")

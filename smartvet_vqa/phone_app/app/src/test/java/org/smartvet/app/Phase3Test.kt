@@ -37,6 +37,15 @@ class Phase3Test {
 
     private val facts = "[fmd_spread] How does FMD spread?\nThe virus can be in milk up to 4 days before the animal looks sick."
 
+    @Test fun noPhotoChatHasStartQuestionsAndNeverJudgesTheAnimal() {
+        assertTrue(cards.start("none").isNotEmpty())
+        assertTrue(Grounding.systemPrompt("farmer", "none").contains("No photo was checked"))
+        assertTrue(Grounding.check("Your cow has FMD.", facts, "q", "none").flipsResult)
+        assertTrue(Grounding.check("Your cow is healthy.", facts, "q", "none").flipsResult)
+        assertFalse(Grounding.check("If your cow has blisters, call a vet.", facts, "q", "none").flipsResult)
+        assertTrue(Chat.plan(cards, "how does lumpy skin spread", "none", sims("lsd_spread" to 0.7), 0.3) is Chat.Plan.Model)
+    }
+
     @Test fun streamingStopsOnDrugOrContradiction() {
         assertTrue(Chat.stopNow("You can give penicillin to", facts, "FMD"))
         assertTrue(Chat.stopNow("Your cow is healthy and ", facts, "FMD"))

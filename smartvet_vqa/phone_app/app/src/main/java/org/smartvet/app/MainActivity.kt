@@ -125,6 +125,7 @@ class MainActivity : Activity() {
             btn("Take photo", GREEN) { takePhoto() }
             btn("Choose from gallery", GREEN) { pickPhoto() }
         }
+        btn("Ask a question (no photo)") { showChat(JSONObject().put("time", System.currentTimeMillis()).put("photo", "").put("role", role).put("decision", "none")) }
         addView(text("Good photo:", 16f, bold = true))
         addView(text("- the whole animal, OR close-up of mouth, feet, teats or skin lumps\n- daylight, phone held still\n- one animal in the middle", 15f))
         btn("History") { showHistory() }
@@ -138,6 +139,7 @@ class MainActivity : Activity() {
         "FMD" -> "POSSIBLE FMD (foot-and-mouth disease)" to RED
         "LSD" -> "POSSIBLE LUMPY SKIN DISEASE" to RED
         "refer" -> "REFER TO A VET" to ORANGE
+        "none" -> "NO PHOTO - GENERAL QUESTIONS" to GREY
         else -> "PLEASE TAKE A NEW PHOTO" to GREY
     }
 
@@ -195,7 +197,7 @@ class MainActivity : Activity() {
         val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(PAPER) }
         val head = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(14), dp(10), dp(14), dp(8)); setBackgroundColor(Color.WHITE) }
         head.addView(text("SmartVet chat", 19f, bold = true, color = BROWN).apply { setPadding(0, 0, 0, 0) })
-        head.addView(text("Result: ${label(d).first}  ·  " + (mf?.let { "AI: ${it.nameWithoutExtension}" } ?: "AI off: fact cards only"), 12f, color = GREY).apply { setPadding(0, 0, 0, 0) })
+        head.addView(text((if (d == "none") "No photo - general questions" else "Result: ${label(d).first}") + "  ·  " + (mf?.let { "AI: ${it.nameWithoutExtension}" } ?: "AI off: fact cards only"), 12f, color = GREY).apply { setPadding(0, 0, 0, 0) })
         col.addView(head)
         val sv = ScrollView(this); val msgs = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(12), dp(4), dp(12), dp(12)) }
         sv.addView(msgs)
@@ -213,7 +215,13 @@ class MainActivity : Activity() {
             msgs.addView(b); scroll()
             return tv to nv
         }
-        fun record(s: String, me: Boolean, note: String?) { log.put(JSONObject().put("me", me).put("text", s).put("note", note ?: "")); saveResult(r) }
+        /** Every message gets an id (m1, m2 ...) and "from": who wrote it (see SOURCES in shareChats). */
+        fun record(s: String, me: Boolean, note: String?, from: String, extra: JSONObject? = null) {
+            val m = JSONObject().put("id", "m${log.length() + 1}").put("from", from).put("me", me).put("time", System.currentTimeMillis())
+                .put("text", s).put("note", note ?: "")
+            extra?.keys()?.forEach { k -> m.put(k, extra.get(k)) }
+            log.put(m); saveResult(r)
+        }
 
         val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(dp(8), 0, dp(8), 0) }
         col.addView(android.widget.HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(chips) })
@@ -235,9 +243,9 @@ class MainActivity : Activity() {
         /** Ready question: the fact card is shown at once (no model). */
         fun askCard(c: Cards.Card, q: String) {
             if (generating.get()) return
-            bubble(q, true, null); record(q, true, null)
+            bubble(q, true, null); record(q, true, null, "user_tapped")
             val a = cards.answer(c, role); val n = srcNote(c)
-            bubble(a, false, n); record(a, false, n)
+            bubble(a, false, n); record(a, false, n, "card_ready_question", JSONObject().put("cards", JSONArray(listOf(c.id))))
             lastQ = q; setChips(cards.next(c))
         }
         setChips = { list -> chips.removeAllViews(); list.ifEmpty { cards.start(d) }.forEach { c -> chips.chip(c.title) { askCard(c, c.title) } }
@@ -247,19 +255,25 @@ class MainActivity : Activity() {
         fun typed() {
             if (generating.get()) { stop.set(true); return }                     // the Send button is "Stop" while writing
             val q = input.text.toString().trim(); if (q.isEmpty()) return
-            input.setText(""); bubble(q, true, null); record(q, true, null)
+            input.setText(""); bubble(q, true, null); record(q, true, null, "user_typed")
             val (tv, nv) = bubble("...", false, "Looking in the fact cards ...")
             generating.set(true); stop.set(false); send.text = "Stop"
             val prev = lastQ; lastQ = q
             thread {
-                var finalText = ""; var finalNote = ""; var next: List<Cards.Card> = emptyList()
-                fun done(t: String, n: String, chipsAfter: List<Cards.Card>) { finalText = t; finalNote = n; next = chipsAfter }
+                var finalText = ""; var finalNote = ""; var next: List<Cards.Card> = emptyList(); var from = "error"
+                val info = JSONObject()
+                fun done(t: String, n: String, chipsAfter: List<Cards.Card>, src: String, used: List<Cards.Card>) {
+                    finalText = t; finalNote = n; next = chipsAfter; from = src; info.put("cards", JSONArray(used.map { it.id }))
+                }
                 try {
                     val tau = prefs.getFloat("tau", Chat.TAU.toFloat()).toDouble()
-                    val plan = Chat.plan(cards, q, d, sims(q), tau, prev?.let { p -> { sims("$p $q") } })
+                    val s = sims(q)
+                    info.put("tau", tau).put("top_cos", JSONArray(s.entries.sortedByDescending { it.value }.take(3).map { "%s %.2f".format(Locale.US, it.key, it.value) }))
+                    val plan = Chat.plan(cards, q, d, s, tau, prev?.let { p -> { info.put("used_previous_question", p); sims("$p $q") } })
                     when {
-                        plan is Chat.Plan.Direct -> done(cards.answer(plan.card, role), srcNote(plan.card), cards.next(plan.card))
-                        mf == null -> { val c = (plan as Chat.Plan.Model).facts[0]; done(cards.answer(c, role), "Closest fact card (AI is off).\n" + srcNote(c), cards.next(c)) }
+                        plan is Chat.Plan.Direct -> done(cards.answer(plan.card, role), srcNote(plan.card), cards.next(plan.card),
+                            if (cards.ruleCard(q) != null) "card_safety_rule" else "card_no_match", listOf(plan.card))
+                        mf == null -> { val c = (plan as Chat.Plan.Model).facts[0]; done(cards.answer(c, role), "Closest fact card (AI is off).\n" + srcNote(c), cards.next(c), "card_ai_off", listOf(c)) }
                         else -> synchronized(Llm.lock) {
                             val facts = (plan as Chat.Plan.Model).facts
                             val threads = prefs.getInt("llm_threads", 4)
@@ -277,35 +291,40 @@ class MainActivity : Activity() {
                                 else { ui { tv.text = t; nv.text = "Writing ... (checked when finished)"; scroll() }; !stop.get() }
                             }
                             val c = Grounding.check(a.text, factsText, q, d)
+                            info.put("model", mf.name).put("threads", threads).put("gen_tokens", a.genTokens).put("first_token_s", a.firstTokenMs / 1000)
+                                .put("total_s", a.totalMs / 1000).put("flags", JSONArray(c.flags() + if (cut) listOf("stopped while writing") else emptyList()))
+                                .put("stopped_by_user", stop.get())
+                            if (cut || !c.ok) info.put("hidden_ai_text", Grounding.clean(a.text))
                             val speed = if (role == "farmer") "" else "\n%d tokens, %.1f s".format(a.genTokens, a.totalMs / 1000)
                             when {
                                 cut || !c.ok -> done(cards.answer(facts[0], role),
-                                    "The AI answer was hidden: it failed the safety check (${c.flags().ifEmpty { listOf("drug, dose or other disease") }.joinToString()}). Showing the fact card instead.\n" + srcNote(facts[0]), cards.next(facts[0]))
-                                c.idk -> done(Grounding.IDK + " The fact cards do not answer this.", "Try one of these questions:", facts)
+                                    "The AI answer was hidden: it failed the safety check (${c.flags().ifEmpty { listOf("drug, dose or other disease") }.joinToString()}). Showing the fact card instead.\n" + srcNote(facts[0]), cards.next(facts[0]), "card_after_failed_ai_check", facts)
+                                c.idk -> done(Grounding.IDK + " The fact cards do not answer this.", "Try one of these questions:", facts, "ai_idk", facts)
                                 else -> done(Grounding.clean(a.text) + if (stop.get()) " ..." else "",
                                     "AI answer written only from: ${facts.joinToString { it.title }}. Auto-checked: no new numbers, drugs or other diseases." +
                                         (if (stop.get()) " Stopped by you." else "") + (if (facts.any { !it.vetChecked }) "\nDraft cards - not yet checked by a vet." else "") + speed,
-                                    cards.next(facts[0]))
+                                    cards.next(facts[0]), "ai", facts)
                             }
                         }
                     }
                 } catch (t: Throwable) {
-                    done("Sorry, the AI could not answer (${t.message ?: t}). Tap a question below.", "", emptyList())
+                    done("Sorry, the AI could not answer (${t.message ?: t}). Tap a question below.", "", emptyList(), "error", emptyList())
                 } finally {
                     ui {
                         tv.text = finalText; nv.text = finalNote; nv.visibility = if (finalNote.isEmpty()) View.GONE else View.VISIBLE
-                        record(finalText, false, finalNote); setChips(next); send.text = "Send"; generating.set(false); scroll()
+                        record(finalText, false, finalNote, from, info); setChips(next); send.text = "Send"; generating.set(false); scroll()
                     }
                 }
             }
         }
         send.setOnClickListener { typed() }
         input.setOnEditorActionListener { _, _, _ -> if (!generating.get()) typed(); true }
-        onBack = { stop.set(true); window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_UNSPECIFIED); showResult(r) }
+        onBack = { stop.set(true); window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_UNSPECIFIED); if (d == "none") showHome() else showResult(r) }
         setContentView(col)
 
         if (log.length() == 0) {
-            val hi = "Ask me anything about this result. Tap a ready question below, or type your own." +
+            val hi = (if (d == "none") "No photo checked: I can answer general questions about FMD and LSD, not whether your animal is sick. " +
+                "For that, check a photo or ask a vet. " else "Ask me anything about this result. ") + "Tap a ready question below, or type your own." +
                 if (mf != null) " The AI answers only from the fact cards; if they do not cover it, I will say so." else ""
             bubble(hi, false, null)
         } else for (i in 0 until log.length()) log.getJSONObject(i).let { m -> bubble(m.getString("text"), m.getBoolean("me"), m.optString("note")) }
@@ -315,7 +334,8 @@ class MainActivity : Activity() {
     /** Writes this result (with its chat) back into history.json. */
     private fun saveResult(r: JSONObject) {
         val h = loadHistory()
-        for (i in 0 until h.length()) if (h.getJSONObject(i).getLong("time") == r.getLong("time")) { h.put(i, r); break }
+        val i = (0 until h.length()).firstOrNull { h.getJSONObject(it).getLong("time") == r.getLong("time") }
+        if (i != null) h.put(i, r) else h.put(r)                                         // a no-photo chat is saved at its first message
         File(histDir, "history.json").writeText(h.toString())
     }
 
@@ -330,10 +350,13 @@ class MainActivity : Activity() {
             val opt = BitmapFactory.Options().apply { inSampleSize = 8 }
             BitmapFactory.decodeFile(File(histDir, r.getString("photo")).path, opt)?.let { row.addView(ImageView(this@MainActivity).apply { setImageBitmap(it) }, LinearLayout.LayoutParams(dp(64), dp(64))) }
             row.addView(text("  $t\n  ${fmt.format(Date(r.getLong("time")))}", 15f, bold = true, color = c))
-            row.setOnClickListener { showResult(r) }
+            row.setOnClickListener { if (r.getString("decision") == "none") showChat(r) else showResult(r) }
             addView(row)
         }
-        if (h.length() > 0) btn("Export all (zip with photos and results)") { exportHistory() }
+        if (h.length() > 0) {
+            btn("Share all chats (one file, every message with its id and source)", GREEN) { shareChats() }
+            btn("Export all (zip with photos and results)") { exportHistory() }
+        }
     }
 
     private fun showSettings(): Unit = screen("Settings", ::showHome) {
@@ -579,6 +602,48 @@ class MainActivity : Activity() {
         lastReport = rep.toString(1)
         File(labDir, "${rep.optString("test")}_${System.currentTimeMillis()}.json").writeText(lastReport)
         ui { screen(title, ::showLab) { addView(text(lastReport, 12f)); btn("Share report") { shareReport() } } }
+    }
+    /** One JSON file with every check and chat. Result id = r<time> (photo file has the same number, as in the export zip);
+     *  every message id = r<time>-m<n> with "from" = who wrote it. */
+    private fun shareChats() {
+        val iso = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US)
+        @Suppress("DEPRECATION") val ver = runCatching { packageManager.getPackageInfo(packageName, 0).versionName }.getOrNull() ?: "?"
+        val out = JSONObject().put("app", "SmartVet $ver").put("device", deviceInfo()).put("exported", iso.format(Date()))
+            .put("role_now", role).put("chat_ai", chatModelFile()?.name ?: "off")
+            .put("tau", prefs.getFloat("tau", Chat.TAU.toFloat()).toDouble()).put("llm_threads", prefs.getInt("llm_threads", 4))
+            .put("from_means", JSONObject()
+                .put("photo_model", "result of the photo model (decision, score, threshold)")
+                .put("user_typed", "question typed by the user").put("user_tapped", "ready question tapped by the user")
+                .put("card_ready_question", "fact card shown for a tapped question (no AI)")
+                .put("card_safety_rule", "danger or out-of-scope words -> fixed card (no AI)")
+                .put("card_no_match", "no fact card close enough -> ask a vet (no AI)")
+                .put("card_ai_off", "closest fact card, AI turned off")
+                .put("ai", "written by the on-phone AI from the listed cards, passed the checks")
+                .put("ai_idk", "AI said the cards do not answer this")
+                .put("card_after_failed_ai_check", "AI answer failed a check and was hidden (hidden_ai_text); fact card shown")
+                .put("error", "something failed"))
+        val items = JSONArray(); val h = loadHistory()
+        for (i in 0 until h.length()) {
+            val r = h.getJSONObject(i); val rid = "r${r.getLong("time")}"; val d = r.getString("decision")
+            val o = JSONObject().put("id", rid).put("time", iso.format(Date(r.getLong("time"))))
+                .put("from", if (d == "none") "no photo (chat only)" else "photo_model").put("photo", r.optString("photo")).put("decision", d)
+            for (k in listOf("score", "threshold", "mode", "ms", "box", "role")) if (r.has(k)) o.put(k, r.get(k))
+            val chat = r.optJSONArray("chat") ?: JSONArray(); val msgs = JSONArray()
+            for (j in 0 until chat.length()) {
+                val m = JSONObject(chat.getJSONObject(j).toString())
+                m.put("id", "$rid-" + m.optString("id", "m${j + 1}"))
+                if (!m.has("from")) m.put("from", if (m.optBoolean("me")) "user (older app version)" else "card (older app version)")
+                msgs.put(m)
+            }
+            items.put(o.put("messages", msgs))
+        }
+        out.put("results", items)
+        val f = File(cacheDir, "share/smartvet_chats_${SimpleDateFormat("yyyyMMdd_HHmm", Locale.US).format(Date())}.json")
+        f.parentFile?.mkdirs(); f.writeText(out.toString(1))
+        val uri = FileProvider.getUriForFile(this, "$packageName.files", f)
+        startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
+            type = "application/json"; putExtra(Intent.EXTRA_STREAM, uri); putExtra(Intent.EXTRA_SUBJECT, f.name)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION) }, "Share all chats"))
     }
     private fun shareReport(): Unit = startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
         type = "text/plain"; putExtra(Intent.EXTRA_TEXT, lastReport) }, "Share report"))

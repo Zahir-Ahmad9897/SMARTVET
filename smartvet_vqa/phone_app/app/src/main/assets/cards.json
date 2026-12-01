@@ -5,7 +5,8 @@
   "LSD": ["lsd_now", "lsd_what", "lsd_signs", "lsd_spread", "lsd_prevent", "lsd_human", "why_result"],
   "Healthy": ["healthy_meaning", "watch_signs", "prevent_general", "why_result"],
   "refer": ["refer_meaning", "refer_now", "watch_signs", "why_result"],
-  "retake": ["retake_tips"]
+  "retake": ["retake_tips"],
+  "none": ["fmd_what", "lsd_what", "fmd_signs", "lsd_signs", "fmd_spread", "lsd_spread", "watch_signs"]
  },
  "cards": [
   {"id": "fmd_now", "title": "What should I do now?", "keywords": ["do", "now", "what should", "steps", "help", "isolate", "separate"],

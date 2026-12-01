@@ -238,9 +238,13 @@ def run_encoder(name, dev):
         del m, feat; torch.cuda.empty_cache()
     except Exception as e:
         ERR[name] = f'{type(e).__name__}: {e}'; print(f'{name} FAILED: {ERR[name]}')
-devs = [f'cuda:{i % max(1, NGPU)}' for i in range(len(ENC))]
-with ThreadPoolExecutor(max(1, NGPU)) as ex:
-    list(ex.map(run_encoder, list(ENC), devs))
+# one thread per GPU, each with its own fixed list of encoders -> both T4s busy at the same time, never two on one GPU
+NG = max(1, NGPU); QUEUE = {g: [n for i, n in enumerate(ENC) if i % NG == g] for g in range(NG)}
+print('GPU plan:', {f'cuda:{g}': q for g, q in QUEUE.items()})
+def run_queue(g):
+    for n in QUEUE[g]: run_encoder(n, f'cuda:{g}')
+with ThreadPoolExecutor(NG) as ex:
+    list(ex.map(run_queue, range(NG)))
 os.makedirs(f'{OUT}/feats', exist_ok=True)
 for n, (F, txt) in FE.items(): np.save(f'{OUT}/feats/{n}.npy', F.astype(np.float16))
 print('encoders ok:', list(FE), '| failed:', ERR, '| elapsed', elapsed())

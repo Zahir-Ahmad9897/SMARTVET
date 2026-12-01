@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "note": "Species gate (notebook 07i). Runs before any disease pack: which animal is in the photo, or not an animal / unknown. Adding a species = add it to 'species', give it photos (sources) and prompts, set its route; no code change. Routes: 'pack:<name>' = run that disease pack; 'pack:<name>:warn_<x>' = run it with a warning; 'not_supported' = known animal without a disease pack yet; 'reject_not_animal' / 'reject_unknown' = ask for a new photo.",
+ "species": ["cattle", "buffalo", "goat", "sheep", "horse", "donkey", "camel", "pig", "dog", "cat", "other_animal", "person", "scene_object"],
+ "route": {
+  "cattle": "pack:cattle",
+  "buffalo": "pack:cattle:warn_buffalo",
+  "goat": "not_supported", "sheep": "not_supported", "horse": "not_supported", "donkey": "not_supported",
+  "camel": "not_supported", "pig": "not_supported", "dog": "not_supported", "cat": "not_supported",
+  "other_animal": "not_supported",
+  "person": "reject_not_animal", "scene_object": "reject_not_animal",
+  "unknown": "reject_unknown"
+ },
+ "false_reject_target": {"cattle": 0.01, "default": 0.05},
+ "prompts": {
+  "cattle": ["a photo of a cow", "a photo of cattle", "a photo of a calf", "a photo of a bull",
+             "a close-up photo of a cow's mouth, tongue or muzzle", "a close-up photo of a cow's hoof, foot or leg",
+             "a close-up photo of cow skin with lumps or wounds", "a close-up photo of a cow's eye, face or udder"],
+  "buffalo": ["a photo of a water buffalo", "a close-up photo of a water buffalo's face"],
+  "goat": ["a photo of a goat"], "sheep": ["a photo of a sheep"], "horse": ["a photo of a horse"],
+  "donkey": ["a photo of a donkey"], "camel": ["a photo of a camel"], "pig": ["a photo of a pig"],
+  "dog": ["a photo of a dog"], "cat": ["a photo of a cat"],
+  "other_animal": ["a photo of a wild animal", "a photo of a bird", "a photo of an insect", "a photo of a fish"],
+  "person": ["a photo of a person", "a photo of a human face", "a photo of a human hand or arm"],
+  "scene_object": ["a photo of a building or a street", "a photo of a landscape", "a photo of a vehicle",
+                   "a photo of an object", "a page of a document with text", "a screenshot of a phone screen"]
+ },
+ "sources_note": "Which public photo sets feed which species is defined in notebook 07i Cell 2 (folder name -> species). Photos are web or farm photos with folder labels: UNVERIFIED labels."
+}

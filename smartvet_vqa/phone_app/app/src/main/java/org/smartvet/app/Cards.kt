@@ -8,6 +8,8 @@ class Cards(json: String) {
                val next: List<String>, val source: String, val vetChecked: Boolean)
 
     private val root = JSONObject(json)
+    /** Fact-card set version: a downloaded cards.json is used only if its version is higher than the one in the APK. */
+    val version: Int = root.optInt("version", 0)
     val byId: Map<String, Card> = root.getJSONArray("cards").let { a ->
         (0 until a.length()).map { a.getJSONObject(it) }.associate { o ->
             o.getString("id") to Card(o.getString("id"), o.getString("title"), o.getJSONArray("keywords").strings(),
@@ -73,6 +75,7 @@ class Cards(json: String) {
 
     companion object {
         val ROLES = listOf("farmer", "vet", "student")
+        fun version(json: String): Int = JSONObject(json).optInt("version", 0)
         private fun org.json.JSONArray.strings() = (0 until length()).map { getString(it) }
     }
 }

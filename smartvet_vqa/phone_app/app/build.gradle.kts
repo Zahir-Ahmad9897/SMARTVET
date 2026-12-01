@@ -10,8 +10,9 @@ android {
         applicationId = "org.smartvet.app"
         minSdk = 28
         targetSdk = 35
-        versionCode = 5
-        versionName = "0.5-chat-share"
+        // CI sets -Pvc=<100 + run number> -Pvn=0.6.<run>: every build has a higher number, so "Check for update" can compare
+        versionCode = (project.findProperty("vc") as String?)?.toInt() ?: 6
+        versionName = (project.findProperty("vn") as String?) ?: "0.6-local"
         ndk { abiFilters += listOf("arm64-v8a") }       // 64-bit ARM phones only (Redmi 12C); keeps the APK small
         externalNativeBuild {
             cmake {
@@ -20,6 +21,15 @@ android {
                     "-DLLAMA_BUILD_APP=OFF", "-DLLAMA_BUILD_TESTS=OFF", "-DLLAMA_BUILD_EXAMPLES=OFF", "-DLLAMA_BUILD_TOOLS=OFF",
                     "-DLLAMA_BUILD_SERVER=OFF", "-DLLAMA_OPENSSL=OFF", "-DLLAMA_CURL=OFF",
                     "-DGGML_NATIVE=OFF", "-DGGML_BACKEND_DL=ON", "-DGGML_CPU_ALL_VARIANTS=ON", "-DGGML_LLAMAFILE=OFF")
+            }
+        }
+    }
+    // One permanent key (GitHub secret, backup in phone_app/signing/, never committed): updates install over the old app.
+    signingConfigs {
+        getByName("debug") {
+            System.getenv("SIGNING_KEYSTORE")?.takeIf { it.isNotEmpty() }?.let { ks ->
+                storeFile = file(ks); storeType = "pkcs12"; keyAlias = "smartvet"
+                storePassword = System.getenv("SIGNING_PASSWORD"); keyPassword = System.getenv("SIGNING_PASSWORD")
             }
         }
     }

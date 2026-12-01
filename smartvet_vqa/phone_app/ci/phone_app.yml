@@ -25,24 +25,45 @@ jobs:
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;29.0.13113456" "cmake;3.31.6" > /dev/null
       - name: llama.cpp source, pinned tag v1.1.0 (not stored in our repo)
         run: git clone --depth 1 --branch v1.1.0 https://github.com/ggml-org/llama.cpp third_party/llama.cpp
-      - name: Meaning-search model all-MiniLM-L6-v2 int8 (Apache-2.0, 23 MB) into the APK assets
+      - name: Meaning-search model all-MiniLM-L6-v2 int8 (Apache-2.0, 23 MB), NOT in the APK - the app downloads it once
         run: |
-          mkdir -p app/src/main/assets/minilm
+          mkdir -p release
           B=https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main
-          curl -sSfL -o app/src/main/assets/minilm/model_qint8_arm64.onnx $B/onnx/model_qint8_arm64.onnx
-          curl -sSfL -o app/src/main/assets/minilm/vocab.txt $B/vocab.txt
-          ls -l app/src/main/assets/minilm
+          curl -sSfL -o release/model_qint8_arm64.onnx $B/onnx/model_qint8_arm64.onnx
+          curl -sSfL -o release/vocab.txt $B/vocab.txt
+          ls -l release
       - run: gradle testDebugUnitTest --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: unit-test-report, path: smartvet_vqa/phone_app/app/build/reports/tests }
-      - run: gradle assembleDebug --no-daemon --stacktrace
-      - run: cp app/build/outputs/apk/debug/app-debug.apk SmartVet.apk
+      - name: Signing key (one permanent key from the repo secrets, so updates install over the old app)
+        env: { KS: '${{ secrets.SIGNING_KEYSTORE_B64 }}' }
+        run: |
+          test -n "$KS" || { echo "secret SIGNING_KEYSTORE_B64 missing"; exit 1; }
+          echo "$KS" | base64 -d > "$RUNNER_TEMP/smartvet.p12"
+      - name: Build the APK (versionCode = 100 + run number)
+        env: { SIGNING_KEYSTORE: '${{ runner.temp }}/smartvet.p12', SIGNING_PASSWORD: '${{ secrets.SIGNING_PASSWORD }}' }
+        run: gradle assembleDebug --no-daemon --stacktrace -Pvc=$((100 + ${{ github.run_number }})) -Pvn=0.6.${{ github.run_number }}
+      - name: Check the APK is signed with the SmartVet key, write version.json
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk release/SmartVet.apk
+          cp app/src/main/assets/cards.json release/cards.json
+          $(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)/apksigner verify --print-certs release/SmartVet.apk | tee /dev/stderr | grep -q "CN=SmartVet app"
+          python3 - <<'PY'
+          import json, os
+          r = 'release'; n = int(os.environ['RUN'])
+          v = {"versionCode": 100 + n, "versionName": f"0.6.{n}",
+               "apk_bytes": os.path.getsize(f"{r}/SmartVet.apk"),
+               "cards_version": json.load(open(f"{r}/cards.json", encoding="utf-8"))["version"],
+               "cards_bytes": os.path.getsize(f"{r}/cards.json"),
+               "minilm": {f: os.path.getsize(f"{r}/{f}") for f in ("model_qint8_arm64.onnx", "vocab.txt")}}
+          json.dump(v, open(f"{r}/version.json", "w"), indent=1); print(v)
+          PY
+        env: { RUN: '${{ github.run_number }}' }
       - uses: actions/upload-artifact@v4
-        with: { name: SmartVet-apk, path: smartvet_vqa/phone_app/SmartVet.apk }
-      - name: Publish as release "smartvet-app" (direct download link for the phone)
+        with: { name: SmartVet-apk, path: smartvet_vqa/phone_app/release/SmartVet.apk }
+      - name: Publish as release "smartvet-app" (APK + version.json + cards.json + MiniLM; the app downloads only what changed)
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           gh release delete smartvet-app --yes --cleanup-tag || true
-          gh release create smartvet-app SmartVet.apk --title "SmartVet app (phase 3 chat)" --prerelease \
-            --notes "Debug build. Photo model: load phone_pack_v2.zip once in the app. Phase 3: ChatGPT-style chat (ready questions + typed questions answered by the on-phone model from fact cards, auto-checked). Add a .gguf in Settings -> Model lab, choose it in Settings -> Chat AI."
+          gh release create smartvet-app release/SmartVet.apk release/version.json release/cards.json             release/model_qint8_arm64.onnx release/vocab.txt --title "SmartVet app 0.6.${{ github.run_number }}" --prerelease             --notes "Debug build signed with the SmartVet key. Photo model: load phone_pack_v2.zip once in the app. ChatGPT-style chat with sidebar, photos in the chat (paperclip), interim not-cattle check, in-app update (menu -> Check for update downloads only changed parts)."

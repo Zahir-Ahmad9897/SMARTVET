@@ -23,6 +23,13 @@ object Chat {
         return if (ranked[0].id == "ask_vet") Plan.Direct(ranked[0]) else Plan.Model(ranked.take(N_FACTS))
     }
 
+    /** Same plan without the meaning-search model (not downloaded yet): keyword search picks one card. */
+    fun planKeyword(cards: Cards, q: String, decision: String): Plan {
+        cards.ruleCard(q)?.let { return Plan.Direct(it) }
+        val c = cards.search(q, decision)
+        return if (c.id == "ask_vet") Plan.Direct(c) else Plan.Model(listOf(c))
+    }
+
     /** Check while the answer is still being written: stop at once on a drug/dose word, another disease or a
      *  contradiction. Numbers are checked only at the end ("2." list markers arrive in pieces). Last word may be cut. */
     fun stopNow(partial: String, facts: String, decision: String): Boolean {

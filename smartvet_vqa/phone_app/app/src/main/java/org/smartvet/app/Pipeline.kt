@@ -31,7 +31,10 @@ class Pack(val root: File) {
     }
 }
 
-class CheckResult(val box: IntArray?, val score: Double, val decision: String, val threshold: Double, val mode: String, val ms: Long)
+/** notCattle = name of a non-cattle object the detector is sure about (Gate), else null. The decision is unchanged by it
+ *  (same as Python); the app turns it into "take a new photo". */
+class CheckResult(val box: IntArray?, val score: Double, val decision: String, val threshold: Double, val mode: String, val ms: Long,
+                  val notCattle: String? = null)
 
 /** The phone pipeline of notebook 07c-H: SSDLite box -> views -> 2 classifiers -> score -> decision. No OCR. */
 class Pipeline(val pack: Pack) : AutoCloseable {
@@ -51,17 +54,20 @@ class Pipeline(val pack: Pack) : AutoCloseable {
     private val std = cfg.getJSONArray("std").let { a -> FloatArray(3) { a.getDouble(it).toFloat() } }
     val maxSide = phone.getInt("max_side")
 
-    fun box(a: Rgb): IntArray? {
+    /** Detector once per photo: (animal box for the crop, non-cattle object name or null). */
+    fun detect(a: Rgb): Pair<IntArray?, String?> {
         val dp = phone.getInt("det_px")
         OnnxTensor.createTensor(env, FloatBuffer.wrap(detInput(a, dp)), longArrayOf(1, 3, dp.toLong(), dp.toLong())).use { t ->
             detSess.run(mapOf("image" to t)).use { r ->
                 @Suppress("UNCHECKED_CAST") val b = r.get(0).value as Array<FloatArray>
                 val s = r.get(1).value as FloatArray
                 val l = r.get(2).value as LongArray
-                return phoneBox(b, s, l, ids, a.w, a.h, dp, phone.getDouble("det_score"))
+                val minS = phone.getDouble("det_score")
+                return phoneBox(b, s, l, ids, a.w, a.h, dp, minS) to Gate.notCattle(b, s, l, ids, dp, minS)
             }
         }
     }
+    fun box(a: Rgb): IntArray? = detect(a).first
 
     private fun view(v: Rgb): Pair<Double, DoubleArray> {
         val x = classifierInput(v, px, mean, std)
@@ -80,14 +86,14 @@ class Pipeline(val pack: Pack) : AutoCloseable {
     /** a = photo already limited to maxSide. Runs only the views the modes need; returns one result per mode. */
     fun run(a: Rgb, modes: List<String>): Map<String, CheckResult> {
         val t0 = SystemClock.elapsedRealtime()
-        val b = box(a)
+        val (b, other) = detect(a)
         val need = modes.maxOf { pack.nViews(it) }
         val vs = phoneViews(a, b, phone.getDouble("zoom")).take(need).map { view(it) }
         val ms = SystemClock.elapsedRealtime() - t0
         return modes.associateWith { m ->
             val (s, l) = scoring.combine(vs.take(pack.nViews(m)), pack.combineRule(m))
             val lam = pack.threshold(m)
-            CheckResult(b, s, scoring.decide(s, l, lam), lam, m, ms)
+            CheckResult(b, s, scoring.decide(s, l, lam), lam, m, ms, other)
         }
     }
 

@@ -1,5 +1,6 @@
 {
  "note": "DRAFT fact cards. Facts only from the WOAH/FAO pages named in 'source' (read 2026-11-30). No drug names or doses. vet_checked stays false until the project vet reviews each card.",
+ "version": 1,
  "start": {
   "FMD": ["fmd_now", "fmd_what", "fmd_signs", "fmd_spread", "fmd_prevent", "fmd_human", "why_result"],
   "LSD": ["lsd_now", "lsd_what", "lsd_signs", "lsd_spread", "lsd_prevent", "lsd_human", "why_result"],

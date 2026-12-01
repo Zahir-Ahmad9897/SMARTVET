@@ -1,4 +1,4 @@
-# SmartVet app (Android, phase 1 + phase 2 lab + phase 3 chat)
+# SmartVet app (Android, phase 1 + phase 2 lab + phase 3 chat + 0.6 sidebar / photos in chat / update)
 
 Offline app: cattle photo -> SSDLite animal crop (whole photo for close-ups) -> 2 MobileNetV4 classifiers (6 heads) -> Healthy / possible FMD / possible LSD / refer / retake -> guided conversation for farmer, vet or student.
 
@@ -11,7 +11,7 @@ Offline app: cattle photo -> SSDLite animal crop (whole photo for close-ups) -> 
 
 ## Phase 2: Model lab (Settings -> Model lab; tests only, farmers never see it)
 
-- **Meaning search**: all-MiniLM-L6-v2 int8 ONNX (23 MB, Apache-2.0, bundled by CI) matches a typed question to a fact card by meaning. `assets/bench_questions.json` (33 questions, our own UNVERIFIED labels) compares it with the phase 1 keyword search, for several cut-offs (`tau`; below it -> "ask a vet"). Safety rules (danger / out of scope) always run first.
+- **Meaning search**: all-MiniLM-L6-v2 int8 ONNX (23 MB, Apache-2.0; since 0.6 downloaded once by the app, not inside the APK) matches a typed question to a fact card by meaning. `assets/bench_questions.json` (33 questions, our own UNVERIFIED labels) compares it with the phase 1 keyword search, for several cut-offs (`tau`; below it -> "ask a vet"). Safety rules (danger / out of scope) always run first.
 - **Small language model**: llama.cpp (tag v1.1.0, cloned by CI, JNI in `app/src/main/cpp/`). The user copies a `.gguf` file into the app. The test measures load time, speed at 2/4/6 threads, memory, and 12 grounded answers (role farmer, greedy = temperature 0, thinking off). Facts = the 2 best-matching cards.
 - **Guardrail checks** (`Grounding.kt`) on every answer: numbers not in the facts, drug or dose words, other disease names, contradicting the photo result, empty answer; "I don't know" when the facts lack the answer. In phase 3 a failed check shows the card itself instead of the model's words.
 
@@ -24,3 +24,12 @@ Offline app: cattle photo -> SSDLite animal crop (whole photo for close-ups) -> 
 - Loading a wrong file as the model pack no longer deletes the working pack (unpacks to `pack_new`, swaps only if valid).
 - Chat without a photo: Home -> "Ask a question (no photo)" (result `none`): general FMD/LSD questions; the model is told no photo was checked, and an answer that says the user's animal has / does not have a disease fails the check.
 - History -> "Share all chats": one JSON file. Each check has id `r<time>` (photo file `<time>.jpg`, as in the export zip) and `from` = `photo_model` or no photo; each message has id `r<time>-m<n>` and `from` (user_typed, user_tapped, card_ready_question, card_safety_rule, card_no_match, card_ai_off, ai, ai_idk, card_after_failed_ai_check, error), with the cards used, model, tokens, time, check flags and the hidden AI text when a check failed.
+
+## 0.6: ChatGPT-style app, photos in the chat, in-app update
+
+- One screen: chat. Sidebar (≡): new chat, all chats (tap = open, long-press = rename / delete), answers for farmer / vet / student, chat AI (off or a .gguf), photo check mode, load model pack, check for update, share all chats, export zip, self-test, model lab. "+" starts a new chat. The last chat opens on start.
+- 📎 in the message box: take or choose a photo; it is checked in the chat (photo bubble + result bubble + first fact card), and later questions are about the latest photo. A chat can hold several photos. Chats from 0.5 still open (their photo is shown at the top).
+- Storage: `filesDir/history/history.json` (one entry per chat, `Sessions.kt`) + photos, app storage (not cache, which Android may clear).
+- **Interim not-cattle check** (`Gate.kt`, UNVERIFIED): the photo model only knows FMD / LSD / Healthy, so any photo (a person, a dog) got one of them. Now: if the SSDLite detector finds no cattle-type box but a sure (score >= 0.6), large (>= 20% of the photo) box of another COCO class, the app asks for a new photo and does not show the model's result. Close-ups where the detector sees nothing still pass, so landscapes, documents or skin of other animals are NOT caught. The self-test reports how many of the 48 cattle check photos it wrongly rejects. A real cattle check needs its own model, measured on Kaggle.
+- **Update** (`Updater.kt`): menu -> Check for update reads `version.json` from release `smartvet-app` and downloads only what changed: the APK (only when the code changed), `cards.json` (fact cards, a few KB; used if its `version` is higher than the APK's), the MiniLM files (once). Internet is used only on that screen (permissions INTERNET + REQUEST_INSTALL_PACKAGES).
+- **Signing**: CI signs with one permanent key (repo secrets `SIGNING_KEYSTORE_B64`, `SIGNING_PASSWORD`; local backup `phone_app/signing/`, git-ignored) and checks the certificate (CN=SmartVet app). versionCode = 100 + CI run number. Until 0.5 every build had a random key, so 0.6 must be installed once after uninstalling 0.5.

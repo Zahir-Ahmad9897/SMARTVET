@@ -5,76 +5,114 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SmartVet vet review</title>
 <style>
-  :root { --bg:#16181b; --panel:#1f2226; --line:#33373d; --text:#e8e6e1; --mute:#9a9790;
-          --ok:#4caf6e; --warn:#e0a63a; --bad:#d9534f; --sel:#e8e6e1; }
+  :root { --bg:#f4f6f3; --panel:#ffffff; --line:#e1e6df; --text:#1f2a24; --mute:#6b766f;
+          --brand:#0f766e; --brand2:#14b8a6; --ok:#16a34a; --warn:#d97706; --bad:#dc2626;
+          --sel:#0f766e; --shadow:0 1px 2px rgba(16,24,20,.06),0 4px 14px rgba(16,24,20,.06); }
   * { box-sizing:border-box; }
-  body { margin:0; font:14px/1.4 system-ui, Segoe UI, sans-serif; background:var(--bg); color:var(--text); height:100vh; display:flex; flex-direction:column; }
-  header { display:flex; align-items:center; gap:10px; padding:8px 14px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
-  header h1 { font-size:15px; margin:0 6px 0 0; font-weight:600; }
-  .bar { flex:1; min-width:120px; height:8px; background:var(--line); border-radius:4px; overflow:hidden; }
-  .bar > div { height:100%; background:var(--ok); width:0; }
-  button, select { font:inherit; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:6px 10px; cursor:pointer; }
-  button:hover { border-color:var(--mute); }
-  label.file { border:1px solid var(--line); border-radius:6px; padding:6px 10px; cursor:pointer; background:var(--panel); }
+  body { margin:0; font:14px/1.45 "Inter", system-ui, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); height:100vh; display:flex; flex-direction:column; }
+  header { display:flex; align-items:center; gap:10px; padding:10px 18px; flex-wrap:wrap;
+           background:linear-gradient(90deg,#0f766e,#115e59); color:#fff; box-shadow:var(--shadow); }
+  header h1 { font-size:17px; margin:0 10px 0 0; font-weight:700; letter-spacing:.01em; display:flex; align-items:center; gap:8px; }
+  header h1::before { content:"✚"; display:inline-grid; place-items:center; width:28px; height:28px; border-radius:8px; background:#ffffff22; font-size:15px; }
+  header .status { color:#d8f3ee; }
+  header button, header label.file { background:#ffffff1a; color:#fff; border:1px solid #ffffff40; }
+  header button:hover, header label.file:hover { background:#ffffff30; border-color:#ffffff80; }
+  header #hfload, header #hfsave { background:#fff; color:var(--brand); border-color:#fff; font-weight:600; }
+  header #hfload:hover, header #hfsave:hover { background:#ecfdf8; }
+  .bar { flex:1; min-width:120px; height:10px; background:#ffffff30; border-radius:99px; overflow:hidden; }
+  .bar > div { height:100%; background:linear-gradient(90deg,#5eead4,#bbf7d0); width:0; transition:width .4s; }
+  button, select { font:inherit; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:6px 12px; cursor:pointer; transition:all .15s; }
+  button:hover { border-color:var(--brand2); }
+  button:active { transform:translateY(1px); }
+  label.file { border-radius:8px; padding:6px 12px; cursor:pointer; transition:all .15s; }
   label.file input { display:none; }
-  .filters { display:flex; gap:4px; padding:6px 14px; border-bottom:1px solid var(--line); flex-wrap:wrap; align-items:center; }
+  .filters { display:flex; gap:6px; padding:8px 18px; border-bottom:1px solid var(--line); flex-wrap:wrap; align-items:center; background:var(--panel); }
   .filters:empty { display:none; }
-  .filters span.lbl { color:var(--mute); font-size:12px; margin-right:4px; }
-  .filters button { padding:4px 10px; font-size:13px; }
-  .filters button.on { background:var(--sel); color:#16181b; border-color:var(--sel); font-weight:600; }
-  main { flex:1; display:grid; grid-template-columns: 1fr 430px; min-height:0; }
-  .imgwrap { position:relative; display:flex; align-items:center; justify-content:center; background:#0e0f11; min-height:0; }
-  .imgwrap img { max-width:100%; max-height:100%; object-fit:contain; }
-  .imgwrap .meta { position:absolute; left:10px; bottom:8px; color:var(--mute); font-size:12px; background:#0e0f11cc; padding:4px 8px; border-radius:4px; }
-  aside { border-left:1px solid var(--line); padding:12px 14px; overflow-y:auto; display:flex; flex-direction:column; gap:12px; }
-  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); margin:0 0 6px; font-weight:600; }
-  .seg { display:flex; gap:4px; flex-wrap:wrap; }
-  .seg button { padding:5px 9px; }
-  .seg button.on { background:var(--sel); color:#16181b; border-color:var(--sel); font-weight:600; }
-  .ai { font-size:12px; color:var(--mute); margin-left:6px; text-transform:none; letter-spacing:0; }
+  .filters span.lbl { color:var(--mute); font-size:12px; font-weight:600; margin-right:2px; }
+  .filters button { padding:4px 12px; font-size:13px; border-radius:99px; }
+  .filters button.on { background:var(--sel); color:#fff; border-color:var(--sel); font-weight:600; }
+  #hfcfg { background:#f9fbf8; font-size:13px; }
+  main { flex:1; display:grid; grid-template-columns: 1fr 440px; min-height:0; gap:14px; padding:14px; }
+  .imgwrap { position:relative; display:flex; align-items:center; justify-content:center; background:#1b2420; min-height:0; border-radius:14px; overflow:hidden; box-shadow:var(--shadow); }
+  .imgwrap img { max-width:100%; max-height:100%; object-fit:contain; transition:transform .06s; touch-action:none; user-select:none; }
+  .zoombar { position:absolute; top:12px; right:12px; display:flex; align-items:center; gap:4px; background:#0b120fcc; padding:4px; border-radius:10px; backdrop-filter:blur(4px); }
+  .zoombar button { background:transparent; color:#fff; border:0; padding:4px 10px; font-weight:700; }
+  .zoombar button:hover { background:#ffffff22; }
+  .zoombar span { color:#d8f3ee; font-size:12px; min-width:42px; text-align:center; }
+  .imgwrap .meta { position:absolute; left:12px; right:12px; bottom:12px; color:#e6efe9; font-size:12px; background:#0b120fcc; backdrop-filter:blur(4px); padding:6px 10px; border-radius:8px; }
+  aside { background:var(--panel); border-radius:14px; box-shadow:var(--shadow); padding:16px 18px; overflow-y:auto; display:flex; flex-direction:column; gap:16px; }
+  h2 { font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--brand); margin:0 0 8px; font-weight:700; }
+  .seg { display:flex; gap:6px; flex-wrap:wrap; }
+  .seg button { padding:6px 12px; }
+  .seg button.on { background:var(--sel); color:#fff; border-color:var(--sel); font-weight:600; }
+  #diag button.on[data-v="FMD"] { background:var(--bad); border-color:var(--bad); }
+  #diag button.on[data-v="LSD"] { background:var(--warn); border-color:var(--warn); }
+  #diag button.on[data-v="Healthy"] { background:var(--ok); border-color:var(--ok); }
+  #diag button.on[data-v="other"], #diag button.on[data-v="unsure"] { background:#57534e; border-color:#57534e; }
+  .ai { font-size:12px; color:var(--mute); margin-left:6px; text-transform:none; letter-spacing:0; font-weight:500; }
+  h2 .ai:not(:empty) { background:#ecfdf8; color:var(--brand); padding:2px 8px; border-radius:99px; }
   table { width:100%; border-collapse:collapse; }
-  td { padding:3px 0; vertical-align:middle; }
-  td.name { padding-right:8px; }
-  tr.changed td.name { color:var(--warn); }
-  tr.changed td.name::after { content:" (changed)"; font-size:11px; }
-  .seg.small button { padding:3px 8px; font-size:12px; min-width:34px; }
+  td { padding:5px 0; vertical-align:middle; border-bottom:1px solid #f0f3ef; }
+  tr:last-child td { border-bottom:0; }
+  td.name { padding-right:8px; text-transform:capitalize; }
+  tr.changed td.name { color:var(--warn); font-weight:600; }
+  tr.changed td.name::after { content:" (changed)"; font-size:11px; font-weight:400; }
+  .seg.small { justify-content:flex-end; }
+  .seg.small button { padding:3px 8px; font-size:12px; min-width:38px; border-radius:6px; }
   .seg.small button.on.p { background:var(--bad); border-color:var(--bad); color:#fff; }
   .seg.small button.on.a { background:var(--ok); border-color:var(--ok); color:#fff; }
-  .seg.small button.on.n { background:var(--line); border-color:var(--mute); color:var(--text); }
-  .actions { display:grid; grid-template-columns: 1fr 1fr; gap:8px; position:sticky; bottom:0; background:var(--bg); padding-top:8px; }
-  .actions button { padding:10px; font-weight:600; }
-  #accept { background:var(--ok); border-color:var(--ok); color:#fff; }
-  #reject { background:var(--bad); border-color:var(--bad); color:#fff; }
+  .seg.small button.on.n { background:#a8a29e; border-color:#a8a29e; color:#fff; }
+  .actions { display:grid; grid-template-columns: 1fr 1fr; gap:8px; position:sticky; bottom:-16px; background:var(--panel); padding:10px 0 4px; margin-top:auto; }
+  .actions button { padding:11px; font-weight:700; border-radius:10px; }
+  #accept { background:var(--ok); border-color:var(--ok); color:#fff; box-shadow:0 4px 12px #16a34a40; }
+  #reject { background:var(--bad); border-color:var(--bad); color:#fff; box-shadow:0 4px 12px #dc262640; }
+  #accept:hover { background:#15803d; } #reject:hover { background:#b91c1c; }
   .status { font-size:12px; color:var(--mute); }
-  .pill { font-size:11px; padding:2px 7px; border-radius:10px; border:1px solid var(--line); }
-  .pill.accepted { color:var(--ok); border-color:var(--ok); }
-  .pill.edited { color:var(--warn); border-color:var(--warn); }
-  .pill.rejected { color:var(--bad); border-color:var(--bad); }
-  .pill.skipped, .pill.unreviewed { color:var(--mute); }
-  textarea { width:100%; font:inherit; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:6px; resize:vertical; min-height:34px; }
-  .empty { margin:auto; text-align:center; color:var(--mute); max-width:520px; line-height:1.6; grid-column:1 / -1; }
-  kbd { border:1px solid var(--line); border-radius:3px; padding:0 4px; font-size:11px; }
+  .pill { font-size:11px; padding:2px 8px; border-radius:99px; border:1px solid #ffffff50; font-weight:600; }
+  .pill.labelled, .pill.accepted { color:#86efac; border-color:#86efac; }
+  .pill.edited { color:#fcd34d; border-color:#fcd34d; }
+  .pill.rejected { color:#fca5a5; border-color:#fca5a5; }
+  .pill.skipped, .pill.unreviewed { color:#d6d3d1; }
+  textarea { width:100%; font:inherit; color:var(--text); background:#f9fbf8; border:1px solid var(--line); border-radius:8px; padding:8px; resize:vertical; min-height:40px; }
+  textarea:focus, input:focus, select:focus { outline:2px solid #14b8a655; border-color:var(--brand2); }
+  .empty { margin:auto; text-align:center; color:var(--mute); max-width:560px; line-height:1.7; grid-column:1 / -1;
+           background:var(--panel); padding:28px 34px; border-radius:16px; box-shadow:var(--shadow); }
+  .empty b { color:var(--text); }
+  kbd { border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 5px; font-size:11px; background:#f9fbf8; color:var(--text); }
+  code { background:#eef3ee; padding:1px 5px; border-radius:4px; font-size:12px; }
   .hint { font-size:12px; color:var(--mute); }
+  input { font:inherit; color:var(--text); background:#fff; border:1px solid var(--line); border-radius:8px; padding:5px 9px; }
+  @media (max-width:900px) { main { grid-template-columns:1fr; } .imgwrap { min-height:50vh; } }
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 </head>
 <body>
 <header>
   <h1>SmartVet vet review</h1>
+  <button id="hfload">Load from Hugging Face</button>
   <label class="file">Open vet_pack folder<input id="folder" type="file" webkitdirectory multiple></label>
   <span id="count" class="status">no folder loaded</span>
   <div class="bar"><div id="prog"></div></div>
+  <span id="hfstat" class="status"></span>
+  <button id="hfsave">Save to HF</button>
   <button id="export">Export vet_sheet.csv</button>
 </header>
+<div class="filters" id="hfcfg">
+  <span class="lbl">HF repo</span><input id="hfrepo" size="34">
+  <span class="lbl">pack file</span><input id="hfzip" size="22">
+  <span class="lbl">token</span><input id="hftok" type="password" size="22" placeholder="hf_... (write access)">
+  <span class="hint">Saved only in this browser. Saves go to <code id="hfout"></code>; every save is a commit, so old versions stay in the repo history.</span>
+</div>
 <div class="filters" id="filters"></div>
 <main id="main">
   <div class="empty" id="empty">
     <p>Click <b>Open vet_pack folder</b> and choose the unzipped <code>vet_pack</code> folder
     (it holds <code>images/</code>, <code>vet_sheet.csv</code> and, if present, <code>ai_suggestions.csv</code>).</p>
-    <p><b>Accept</b> = the AI is right (if you changed anything it is saved as <i>edited</i>).<br>
+    <p id="howto"><b>Accept</b> = the AI is right (if you changed anything it is saved as <i>edited</i>).<br>
     <b>Reject</b> = the AI is wrong. Fix the diagnosis and signs first, then Reject; your fixes are kept.<br>
     Both load the next image automatically.</p>
-    <p>Keys: <kbd>Enter</kbd> accept · <kbd>R</kbd> reject · <kbd>S</kbd> skip · <kbd>&larr;</kbd> previous · <kbd>&rarr;</kbd> next ·
-    <kbd>F</kbd>/<kbd>L</kbd>/<kbd>H</kbd> diagnosis. Work is saved in this browser automatically.</p>
+    <p>Keys: <kbd>A</kbd> or <kbd>Enter</kbd> accept · <kbd>R</kbd> reject · <kbd>S</kbd> skip · <kbd>&larr;</kbd> previous · <kbd>&rarr;</kbd> next ·
+    <kbd>F</kbd>/<kbd>L</kbd>/<kbd>H</kbd> diagnosis · pinch or <kbd>+</kbd>/<kbd>-</kbd> zoom, drag to move, double-click or <kbd>0</kbd> to reset. Work is saved in this browser automatically.</p>
   </div>
 </main>
 <script>
@@ -82,8 +120,20 @@ const REGIONS = ["eye","mouth","muzzle","body","leg","hoof","other"];
 const DIAG = ["FMD","LSD","Healthy","other","unsure"];
 const QUAL = ["good","fair","poor"];
 const STATES = [["present","p","P"],["absent","a","A"],["na","n","NA"]];
-const FILTERS = ["all","unreviewed","accepted","edited","rejected","skipped"];
-const KEY = "smartvet_vet_review_v1";
+// BLIND mode (default): no AI suggestion is shown or pre-filled; the vet chooses every answer. Round 1 (Nov 2026) pre-filled the signs and
+// 0 of 2,834 sign cells were changed, so those signs are not vet labels. Open with ?blind=0 for the old "check the AI" mode.
+const BLIND = new URLSearchParams(location.search).get("blind") !== "0";
+const FILTERS = BLIND ? ["all","unreviewed","labelled","rejected","skipped"] : ["all","unreviewed","accepted","edited","rejected","skipped"];
+const KEY = BLIND ? "smartvet_vet_review_blind_v1" : "smartvet_vet_review_v1";
+// signs asked for each body region; the others are saved as "na" (not visible) unless the vet opens "all signs"
+const REGION_SIGNS = {
+  body: ["skin_nodules","skin_crusts_scabs","skin_ulcer_necrosis","hair_loss","swollen_lymph_nodes","normal_appearance"],
+  mouth: ["mouth_vesicles","mouth_erosions","drooling_saliva","normal_appearance"],
+  muzzle: ["mouth_vesicles","mouth_erosions","drooling_saliva","nasal_discharge","skin_nodules","normal_appearance"],
+  hoof: ["hoof_lesions","lameness_posture","normal_appearance"],
+  leg: ["skin_nodules","skin_crusts_scabs","hoof_lesions","lameness_posture","normal_appearance"],
+  eye: ["eye_discharge","skin_nodules","normal_appearance"] };
+const asked = c => (!BLIND || c.all_signs || !REGION_SIGNS[c.vet_region]) ? signs : signs.filter(n => REGION_SIGNS[c.vet_region].includes(n));
 let rows = [], header = [], signs = [], files = {}, ai = {}, done = {}, i = 0, cur = null, t0 = 0;
 let filter = "unreviewed", history = [];
 
@@ -114,26 +164,165 @@ function guessRegion(r) {
   return "other";
 }
 
+if (BLIND) { const h = document.getElementById("howto"); if (h) h.innerHTML =
+  "<b>Blind labelling:</b> nothing is filled in for you. For each photo choose the diagnosis, the region and the photo quality, then mark each sign " +
+  "<b>P</b> (present), <b>A</b> (absent) or <b>NA</b> (that part is not visible). <b>Save</b> stores your answers and loads the next photo. " +
+  "<b>Reject</b> = the photo cannot be used (not cattle, unreadable)."; }
 const status = k => (done[rows[k].image] && done[rows[k].image].vet_action) || "unreviewed";
 const matches = k => filter === "all" || status(k) === filter;
 
-document.getElementById("folder").addEventListener("change", async e => {
-  files = {}; let sheet = null, sug = null;
-  for (const f of e.target.files) {
-    if (f.name === "vet_sheet.csv") sheet = f;
-    else if (f.name === "ai_suggestions.csv") sug = f;
-    else if (/\.(jpe?g|png|webp|bmp)$/i.test(f.name)) files[f.name] = f;
-  }
-  if (!sheet) { alert("vet_sheet.csv not found in that folder."); return; }
-  const p = parseCSV(await sheet.text()); rows = p.data; header = p.h;
+function loadPack(sheetText, sugText, imgs) {
+  files = imgs;
+  const p = parseCSV(sheetText); rows = p.data; header = p.h;
   const fixed = ["image","model_region","vet_region","vet_diagnosis","vet_quality","comment","vet_action","review_seconds"];
   signs = header.filter(h => !fixed.includes(h));
   ai = {};
-  if (sug) for (const r of parseCSV(await sug.text()).data) ai[r.image] = r;
+  if (sugText && !BLIND) for (const r of parseCSV(sugText).data) ai[r.image] = r;
   done = JSON.parse(localStorage.getItem(KEY) || "{}");
   history = [];
   setFilter(rows.some((r, k) => status(k) === "unreviewed") ? "unreviewed" : "all");
+}
+
+document.getElementById("folder").addEventListener("change", async e => {
+  const imgs = {}; let sheet = null, sug = null;
+  for (const f of e.target.files) {
+    if (f.name === "vet_sheet.csv") sheet = f;
+    else if (f.name === "ai_suggestions.csv") sug = f;
+    else if (/\.(jpe?g|png|webp|bmp)$/i.test(f.name)) imgs[f.name] = f;
+  }
+  if (!sheet) { alert("vet_sheet.csv not found in that folder."); return; }
+  const got = await restoreProgress();
+  loadPack(await sheet.text(), sug ? await sug.text() : "", imgs);
+  hfMsg(got ? "loaded (progress restored from HF)" : ($("hftok").value.trim() ? "loaded (no earlier progress on HF)" : "loaded (no token: browser only)"));
 });
+
+// ---------- Hugging Face: load pack zip, save labels back (each save = one commit) ----------
+const HF = { repo: "zahir9897/smartvet-sg-results", zip: "nb07b/vet_pack.zip" };
+const $ = id => document.getElementById(id);
+const hfOut = () => $("hfzip").value.replace(/[^/]*$/, "") + (BLIND ? "vet_labels_blind/" : "vet_labels/");
+function hfInit() {
+  let c = {}; try { c = JSON.parse(localStorage.getItem("smartvet_hf_cfg") || "{}"); } catch (e) {}
+  $("hfrepo").value = c.repo || HF.repo; $("hfzip").value = c.zip || HF.zip; $("hftok").value = c.tok || "";
+  const store = () => { try { localStorage.setItem("smartvet_hf_cfg", JSON.stringify(
+    { repo: $("hfrepo").value.trim(), zip: $("hfzip").value.trim(), tok: $("hftok").value.trim() })); } catch (e) {}
+    $("hfout").textContent = hfOut(); };
+  ["hfrepo", "hfzip", "hftok"].forEach(id => $(id).oninput = store); store();
+}
+hfInit();
+
+// When opened through Live Server: take the token from smartvet_min/.env (git-ignored)
+// and load ../vet_pack automatically. Nothing secret is stored in this file.
+async function autoStart() {
+  if (location.protocol === "file:") return;
+  try {
+    if (!$("hftok").value.trim()) {
+      const env = await fetch("../.env", { cache: "no-store" });
+      const m = env.ok && (await env.text()).match(/^\s*HF_TOKEN\s*=\s*["']?([^"'\s]+)/m);
+      if (m) { $("hftok").value = m[1]; $("hftok").dispatchEvent(new Event("input")); }
+    }
+  } catch (e) {}
+  try {
+    const base = "../vet_pack/";
+    const sh = await fetch(base + "vet_sheet.csv", { cache: "no-store" });
+    if (!sh.ok) return;
+    const sheet = await sh.text();
+    const sg = await fetch(base + "ai_suggestions.csv", { cache: "no-store" });
+    const sug = sg.ok ? await sg.text() : "";
+    hfMsg("loading images...");
+    const names = parseCSV(sheet).data.map(r => r.image), imgs = {};
+    await Promise.all(names.map(async n => {
+      const r = await fetch(base + "images/" + n); if (r.ok) imgs[n] = await r.blob();
+    }));
+    const got = await restoreProgress();
+    loadPack(sheet, sug, imgs);
+    hfMsg(`loaded ${Object.keys(imgs).length} images from vet_pack` + (got ? " (progress restored from HF)" : ""));
+  } catch (e) { hfMsg("auto-load failed: use Open vet_pack folder"); }
+}
+const hfMsg = t => $("hfstat").textContent = t;
+const auth = () => ({ Authorization: "Bearer " + $("hftok").value.trim() });
+const resolveUrl = p => `https://huggingface.co/${$("hfrepo").value.trim()}/resolve/main/${p}`;
+
+$("hfload").onclick = async () => {
+  if (!$("hftok").value.trim()) { alert("Paste your Hugging Face token first."); return; }
+  try {
+    hfMsg("downloading pack...");
+    const res = await fetch(resolveUrl($("hfzip").value.trim()), { headers: auth() });
+    if (!res.ok) throw new Error("pack download failed: HTTP " + res.status);
+    const zip = await JSZip.loadAsync(await res.blob());
+    const imgs = {}; let sheet = "", sug = "";
+    for (const [path, f] of Object.entries(zip.files)) {
+      if (f.dir) continue;
+      const name = path.split("/").pop();
+      if (name === "vet_sheet.csv") sheet = await f.async("string");
+      else if (name === "ai_suggestions.csv") sug = await f.async("string");
+      else if (/\.(jpe?g|png|webp|bmp)$/i.test(name)) imgs[name] = await f.async("blob");
+    }
+    if (!sheet) throw new Error("vet_sheet.csv not found in the zip");
+    const got = await restoreProgress();
+    loadPack(sheet, sug, imgs);
+    hfMsg(got ? "loaded (progress restored from HF)" : "loaded");
+  } catch (err) {
+    hfMsg("zip download blocked");
+    alert("The browser could not download the zip from Hugging Face (" + err.message + ").\n\n" +
+      "Do this instead (saving to HF still works):\n1. Download vet_pack.zip once from the HF website and unzip it.\n" +
+      "2. Click 'Open vet_pack folder' and pick the unzipped folder.");
+  }
+};
+
+// pull earlier progress from HF so work survives a cleared browser (local wins on conflict)
+async function restoreProgress() {
+  if (!$("hftok").value.trim()) return false;
+  try {
+    const pr = await fetch(resolveUrl(hfOut() + "progress.json"), { headers: auth() });
+    if (!pr.ok) return false;
+    const remote = await pr.json(), local = JSON.parse(localStorage.getItem(KEY) || "{}");
+    localStorage.setItem(KEY, JSON.stringify({ ...remote, ...local }));
+    return true;
+  } catch (e) { return false; }
+}
+
+function sheetCSV() {
+  const cols = [...header.filter(h => h !== "vet_action" && h !== "review_seconds"), "vet_action", "review_seconds"];
+  const lines = [cols.join(",")];
+  for (const r of rows) {
+    const d = done[r.image], o = { ...r };
+    const gold = d && (d.vet_action === "labelled" || d.vet_action === "accepted" || d.vet_action === "edited" || (d.vet_action === "rejected" && d.corrected));
+    if (gold) {
+      o.vet_region = d.vet_region; o.vet_diagnosis = d.vet_diagnosis; o.vet_quality = d.vet_quality;
+      for (const n of signs) o[n] = d.signs[n] || "";
+    }
+    if (d) o.comment = d.comment || "";
+    o.vet_action = d ? d.vet_action : ""; o.review_seconds = d ? d.review_seconds : "";
+    lines.push(cols.map(c => esc(o[c] ?? "")).join(","));
+  }
+  return lines.join("\n") + "\n";
+}
+
+const b64 = s => btoa(unescape(encodeURIComponent(s)));
+let saving = false, dirty = false, timer = null;
+async function hfSave() {
+  timer = null;
+  if (!rows.length || !$("hftok").value.trim()) return;
+  if (saving) { dirty = true; return; }
+  saving = true; dirty = false; hfMsg("saving...");
+  const n = Object.values(done).filter(d => d.vet_action !== "skipped").length;
+  const body = [
+    { key: "header", value: { summary: `vet review: ${n} / ${rows.length} reviewed` } },
+    { key: "file", value: { path: hfOut() + "vet_sheet.csv", content: b64(sheetCSV()), encoding: "base64" } },
+    { key: "file", value: { path: hfOut() + "progress.json", content: b64(JSON.stringify(done)), encoding: "base64" } },
+  ].map(x => JSON.stringify(x)).join("\n");
+  try {
+    const res = await fetch(`https://huggingface.co/api/models/${$("hfrepo").value.trim()}/commit/main`,
+      { method: "POST", headers: { ...auth(), "Content-Type": "application/x-ndjson" }, body });
+    if (!res.ok) throw new Error("HTTP " + res.status + " " + (await res.text()).slice(0, 200));
+    hfMsg("saved to HF " + new Date().toLocaleTimeString());
+  } catch (err) { hfMsg("NOT saved to HF (kept in browser): " + err.message); }
+  saving = false;
+  if (dirty) hfSave();
+}
+const autoSave = () => { clearTimeout(timer); timer = setTimeout(hfSave, 15000); };
+$("hfsave").onclick = () => { clearTimeout(timer); hfSave(); };
+window.addEventListener("beforeunload", e => { if (timer) { e.preventDefault(); e.returnValue = ""; } });
 
 function setFilter(f) {
   filter = f; history = [];
@@ -148,7 +337,7 @@ function drawFilters() {
   document.getElementById("filters").innerHTML = rows.length ? `<span class="lbl">Show:</span>` +
     FILTERS.map(f => `<button data-f="${f}" class="${f === filter ? "on" : ""}">${f} (${n[f]})</button>`).join("") : "";
   document.querySelectorAll("#filters button").forEach(b => b.onclick = () => setFilter(b.dataset.f));
-  const reviewed = n.accepted + n.edited + n.rejected;
+  const reviewed = (n.accepted || 0) + (n.edited || 0) + (n.labelled || 0) + n.rejected;
   document.getElementById("count").textContent = `${reviewed} / ${rows.length} reviewed`;
   document.getElementById("prog").style.width = (rows.length ? 100 * reviewed / rows.length : 0) + "%";
 }
@@ -171,27 +360,29 @@ function render() {
   const sg = suggestion(r);
   const prev = done[r.image];
   cur = prev ? JSON.parse(JSON.stringify(prev)) :
+    BLIND ? { vet_region: "", vet_diagnosis: "", vet_quality: "", signs: {}, comment: "", all_signs: false } :
     { vet_region: sg.region, vet_diagnosis: sg.diagnosis, vet_quality: "good", signs: { ...sg.signs }, comment: "" };
   t0 = performance.now();
   const url = files[r.image] ? URL.createObjectURL(files[r.image]) : "";
   const st = status(i);
   document.getElementById("main").innerHTML = `
     <div class="imgwrap">${url ? `<img src="${url}" alt="${r.image}">` : `<p class="status">image ${r.image} not found</p>`}
-      <div class="meta">${i + 1} / ${rows.length} · ${r.image} · region: ${r.model_region || "?"}${sg.dataset ? " · dataset label: " + sg.dataset : ""}
-      · <span class="pill ${st}">${st}</span></div></div>
+      <div class="meta">${i + 1} / ${rows.length} · ${r.image} ${BLIND ? "" : " · region: " + (r.model_region || "?")}${sg.dataset ? " · dataset label: " + sg.dataset : ""}
+      · <span class="pill ${st}">${st}</span></div>
+      <div class="zoombar"><button onclick="_zoom.step(1/1.4)" title="Zoom out (-)">&minus;</button><span id="zlevel">100%</span><button onclick="_zoom.step(1.4)" title="Zoom in (+)">+</button><button onclick="_zoom.reset()" title="Reset (0)">Reset</button></div></div>
     <aside>
       <div><h2>Diagnosis ${sg.diagnosis ? `<span class="ai">AI: ${sg.diagnosis}${sg.conf != null ? " " + sg.conf + "%" : ""}</span>` : ""}</h2>
         <div class="seg" id="diag">${DIAG.map(d => `<button data-v="${d}">${d}</button>`).join("")}</div></div>
       <div style="display:flex; gap:14px">
-        <div><h2>Region</h2><select id="region">${REGIONS.map(x => `<option>${x}</option>`).join("")}</select></div>
+        <div><h2>Region</h2><select id="region">${BLIND ? `<option value="">choose...</option>` : ""}${REGIONS.map(x => `<option>${x}</option>`).join("")}</select></div>
         <div><h2>Photo quality</h2><div class="seg" id="qual">${QUAL.map(q => `<button data-v="${q}">${q}</button>`).join("")}</div></div>
       </div>
       <div><h2>Signs <span class="ai">P = present · A = absent · NA = part not visible</span></h2>
-        <table id="signs">${signs.map(n => `<tr data-s="${n}"><td class="name">${n.replace(/_/g, " ")}</td>
-          <td><div class="seg small">${STATES.map(([v, c, l]) => `<button class="${c}" data-v="${v}">${l}</button>`).join("")}</div></td></tr>`).join("")}</table></div>
+        <table id="signs"></table>
+        ${BLIND ? `<p class="hint" id="signhint"></p><button id="allsigns" style="margin-top:6px">Show all signs</button>` : ""}</div>
       <div><h2>Comment</h2><textarea id="comment" placeholder="optional"></textarea></div>
       <div class="actions">
-        <button id="reject">Reject (R)</button><button id="accept">Accept (Enter)</button>
+        <button id="reject">Reject (R)</button><button id="accept">${BLIND ? "Save (A)" : "Accept (A)"}</button>
         <button id="back">&larr; Previous</button><button id="skip">Skip (S) &rarr;</button>
       </div>
     </aside>`;
@@ -207,15 +398,56 @@ function render() {
   };
   document.querySelectorAll("#diag button").forEach(b => b.onclick = () => { cur.vet_diagnosis = b.dataset.v; sync(); });
   document.querySelectorAll("#qual button").forEach(b => b.onclick = () => { cur.vet_quality = b.dataset.v; sync(); });
-  document.getElementById("region").onchange = e => { cur.vet_region = e.target.value; };
-  document.querySelectorAll("#signs tr").forEach(tr => tr.querySelectorAll("button").forEach(b =>
-    b.onclick = () => { cur.signs[tr.dataset.s] = b.dataset.v; sync(); }));
+  const drawSigns = () => {
+    const list = (BLIND && !cur.vet_region) ? [] : asked(cur);
+    document.getElementById("signs").innerHTML = list.map(n => `<tr data-s="${n}"><td class="name">${n.replace(/_/g, " ")}</td>
+      <td><div class="seg small">${STATES.map(([v, c, l]) => `<button class="${c}" data-v="${v}">${l}</button>`).join("")}</div></td></tr>`).join("");
+    document.querySelectorAll("#signs tr").forEach(tr => tr.querySelectorAll("button").forEach(b =>
+      b.onclick = () => { cur.signs[tr.dataset.s] = b.dataset.v; sync(); }));
+    if (BLIND) {
+      document.getElementById("signhint").textContent = !cur.vet_region ? "Choose the region first; the signs for that body part appear here." :
+        list.length < signs.length ? `Showing the ${list.length} signs for "${cur.vet_region}". The other ${signs.length - list.length} are saved as NA (not visible).` : "";
+      document.getElementById("allsigns").style.display = (cur.vet_region && list.length < signs.length) ? "" : "none";
+    }
+  };
+  document.getElementById("region").onchange = e => { cur.vet_region = e.target.value; drawSigns(); sync(); };
+  if (BLIND) document.getElementById("allsigns").onclick = () => { cur.all_signs = true; drawSigns(); sync(); };
+  drawSigns();
   const cm = document.getElementById("comment"); cm.value = cur.comment || ""; cm.oninput = e => cur.comment = e.target.value;
   document.getElementById("accept").onclick = () => save("accept");
   document.getElementById("reject").onclick = () => save("reject");
   document.getElementById("skip").onclick = () => save("skip");
   document.getElementById("back").onclick = previous;
-  window._sync = sync; sync(); drawFilters();
+  window._sync = sync; sync(); drawFilters(); setupZoom();
+}
+
+// Zoom: two-finger pinch or scroll on the touchpad (or mouse wheel) zooms at the pointer,
+// drag to move, double-click or 0 to reset. Zoom resets on every new image.
+function setupZoom() {
+  const wrap = document.querySelector(".imgwrap"), img = wrap && wrap.querySelector("img");
+  if (!img) return;
+  let z = 1, x = 0, y = 0, drag = null;
+  const apply = () => { img.style.transform = `translate(${x}px, ${y}px) scale(${z})`;
+    img.style.cursor = z > 1 ? (drag ? "grabbing" : "grab") : "zoom-in";
+    const zl = document.getElementById("zlevel"); if (zl) zl.textContent = Math.round(z * 100) + "%"; };
+  const zoomAt = (f, cx, cy) => {
+    const nz = Math.min(8, Math.max(1, z * f)), r = wrap.getBoundingClientRect();
+    const px = cx - r.left - r.width / 2, py = cy - r.top - r.height / 2;
+    x = px - (px - x) * nz / z; y = py - (py - y) * nz / z; z = nz;
+    if (z === 1) { x = 0; y = 0; } apply();
+  };
+  window._zoom = { reset: () => { z = 1; x = 0; y = 0; apply(); },
+                   step: f => { const r = wrap.getBoundingClientRect(); zoomAt(f, r.left + r.width / 2, r.top + r.height / 2); } };
+  wrap.addEventListener("wheel", e => {
+    e.preventDefault();                                   // stop the whole page zooming
+    zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? 0.012 : 0.003)), e.clientX, e.clientY);
+  }, { passive: false });
+  img.addEventListener("pointerdown", e => { if (z === 1) return; drag = { sx: e.clientX - x, sy: e.clientY - y };
+    img.setPointerCapture(e.pointerId); apply(); });
+  img.addEventListener("pointermove", e => { if (!drag) return; x = e.clientX - drag.sx; y = e.clientY - drag.sy; apply(); });
+  img.addEventListener("pointerup", () => { drag = null; apply(); });
+  img.addEventListener("dblclick", e => z > 1 ? window._zoom.reset() : zoomAt(2.5, e.clientX, e.clientY));
+  img.draggable = false; apply();
 }
 
 function save(kind) {
@@ -223,16 +455,24 @@ function save(kind) {
   const r = rows[i], sg = suggestion(r);
   const changed = cur.vet_diagnosis !== sg.diagnosis || signs.some(n => cur.signs[n] !== sg.signs[n]);
   if (kind === "accept") {
+    if (BLIND) {
+      if (!cur.vet_region) { alert("Choose the region first."); return; }
+      if (!cur.vet_quality) { alert("Choose the photo quality."); return; }
+      const shown = asked(cur);
+      for (const n of signs) if (!shown.includes(n)) cur.signs[n] = "na";     // not asked for this body part = not visible
+      cur.signs_asked = shown;
+    }
     const missing = signs.filter(n => !cur.signs[n]);
     if (!cur.vet_diagnosis) { alert("Choose a diagnosis first."); return; }
     if (missing.length) { alert("Set every sign (P / A / NA). Missing: " + missing.join(", ")); return; }
-    cur.vet_action = changed ? "edited" : "accepted";
+    cur.vet_action = BLIND ? "labelled" : changed ? "edited" : "accepted";
   } else if (kind === "reject") {
     cur.vet_action = "rejected";
-    cur.corrected = changed;          // only corrected rejections become gold labels
+    cur.corrected = !BLIND && changed;          // only corrected rejections become gold labels (blind mode: a rejected photo has no labels)
   } else cur.vet_action = "skipped";
   cur.review_seconds = Math.round((performance.now() - t0) / 1000) + ((done[r.image] && done[r.image].review_seconds) || 0);
   done[r.image] = cur; localStorage.setItem(KEY, JSON.stringify(done));
+  autoSave();
   next(true);
 }
 
@@ -255,35 +495,26 @@ function previous() {
 
 document.getElementById("export").onclick = () => {
   if (!rows.length) return;
-  const cols = [...header.filter(h => h !== "vet_action" && h !== "review_seconds"), "vet_action", "review_seconds"];
-  const lines = [cols.join(",")];
-  for (const r of rows) {
-    const d = done[r.image], o = { ...r };
-    const gold = d && (d.vet_action === "accepted" || d.vet_action === "edited" || (d.vet_action === "rejected" && d.corrected));
-    if (gold) {
-      o.vet_region = d.vet_region; o.vet_diagnosis = d.vet_diagnosis; o.vet_quality = d.vet_quality;
-      for (const n of signs) o[n] = d.signs[n] || "";
-    }
-    if (d) o.comment = d.comment || "";
-    o.vet_action = d ? d.vet_action : ""; o.review_seconds = d ? d.review_seconds : "";
-    lines.push(cols.map(c => esc(o[c] ?? "")).join(","));
-  }
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([lines.join("\n") + "\n"], { type: "text/csv" }));
-  a.download = "vet_sheet.csv"; a.click();
+  a.href = URL.createObjectURL(new Blob([sheetCSV()], { type: "text/csv" }));
+  a.download = BLIND ? "vet_sheet_blind.csv" : "vet_sheet.csv"; a.click();
 };
 
 document.addEventListener("keydown", e => {
-  if (!rows.length || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
+  if (!rows.length || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
   const k = e.key.toLowerCase();
+  if (window._zoom && (k === "+" || k === "=")) { _zoom.step(1.4); return; }
+  if (window._zoom && (k === "-" || k === "_")) { _zoom.step(1 / 1.4); return; }
+  if (window._zoom && k === "0") { _zoom.reset(); return; }
   if (k === "arrowleft") { previous(); return; }
   if (k === "arrowright") { if (cur) next(false); return; }
   if (!cur) return;
-  if (k === "enter") { e.preventDefault(); save("accept"); }
+  if (k === "enter" || k === "a") { e.preventDefault(); save("accept"); }
   else if (k === "r") save("reject");
   else if (k === "s") save("skip");
   else if (k === "f" || k === "l" || k === "h") { cur.vet_diagnosis = { f: "FMD", l: "LSD", h: "Healthy" }[k]; window._sync(); }
 });
+autoStart();
 </script>
 </body>
 </html>

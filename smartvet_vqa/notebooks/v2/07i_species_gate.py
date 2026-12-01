@@ -202,7 +202,6 @@ print('photos:', len(D), '| elapsed', elapsed())
 
 # %% 3. Features
 import timm, open_clip, torchvision.transforms as T
-from torch.utils.data import Dataset, DataLoader
 from concurrent.futures import ThreadPoolExecutor
 from smartvet.data.clean import phone_load
 ENC = {
@@ -216,6 +215,12 @@ AVAIL = open_clip.list_pretrained()
 MC = next(((n, t) for p in MC_PREF for n, t in AVAIL if n == p), None)
 print('MobileCLIP in this open_clip:', [x for x in AVAIL if 'mobileclip' in x[0].lower()], '-> using', MC)
 if MC: ENC['mobileclip'] = dict(kind='clip', name=MC, px=256, phone=True)
+# shared code: used inside this notebook (export, Cell 8) AND by the feature program below (one program per encoder)
+BUILD_SRC = r"""
+import numpy as np, torch, timm, open_clip, torchvision.transforms as T
+from PIL import Image
+from torch.utils.data import Dataset
+from smartvet.data.clean import phone_load
 class PhotoDS(Dataset):
     def __init__(self, paths, tf): self.p, self.tf = list(paths), tf
     def __len__(self): return len(self.p)
@@ -236,47 +241,62 @@ def build(name, dev):
         tok = open_clip.get_tokenizer(e['name'][0]); feat = m.visual
     tf = T.Compose([T.Resize(e['px'], interpolation=T.InterpolationMode.BILINEAR), T.CenterCrop(e['px']), T.ToTensor(), T.Normalize(mean, std)])
     return m, feat, tf, tok, list(mean), list(std)
+"""
+exec(BUILD_SRC)
+# feature program: runs as its OWN process, so a crash or out-of-memory kills only that encoder, not the notebook, and the error is printed
+_FEAT = BUILD_SRC + r"""
+import sys, json, time
+from torch.utils.data import DataLoader
+name, dev, encj, paths_file, promptsj, out = sys.argv[1:7]
+ENC = {name: json.loads(encj)}; prompts = json.loads(promptsj); t0 = time.time()
+paths = open(paths_file, encoding='utf-8').read().split('\n')
+m, feat, tf, tok, mean, std = build(name, dev)
+dl = DataLoader(PhotoDS(paths, tf), batch_size=64, num_workers=2)
+F = []
+with torch.no_grad(), torch.autocast('cuda', dtype=torch.float16):
+    for j, x in enumerate(dl):
+        F.append(feat(x.to(dev)).float().cpu())
+        if j % 40 == 0: print(f'{name}: {j * 64}/{len(paths)} photos, {(time.time() - t0) / 60:.1f} min', flush=True)
+F = torch.cat(F).numpy(); txt = np.zeros(0)
+if tok is not None:
+    with torch.no_grad():
+        Tm = []
+        for ps in prompts:
+            t = m.encode_text(tok(ps).to(dev)).float(); t = t / t.norm(dim=-1, keepdim=True); Tm.append(t.mean(0))
+        txt = torch.stack(Tm).cpu().numpy(); txt = txt / np.linalg.norm(txt, axis=1, keepdims=True)
+meta = dict(mean=mean, std=std, px=ENC[name]['px'], dim=int(F.shape[1]), n_params_M=round(sum(p.numel() for p in feat.parameters()) / 1e6, 2))
+np.savez(out, F=F.astype(np.float16), txt=txt, meta=json.dumps(meta))
+print(f'{name}: done {F.shape} in {(time.time() - t0) / 60:.1f} min', flush=True)
+"""
+FEAT_PY = f'{OUT}/feat_one.py'; open(FEAT_PY, 'w').write(_FEAT)
+PATHS_TXT = f'{OUT}/feat_paths.txt'; open(PATHS_TXT, 'w', encoding='utf-8').write('\n'.join(D.path))
 FE, META, ERR = {}, {}, {}
 # feature cache on HF: each encoder's features are uploaded as soon as it finishes; a rerun with the SAME photo list loads them (no 15-20 min recompute)
 PHOTO_KEY = hashlib.sha1('\n'.join(D.id).encode()).hexdigest()[:12]; CACHE = f'{OUT}/feat_cache'; os.makedirs(CACHE, exist_ok=True)
 print('photo list key:', PHOTO_KEY)
 def cache_name(name): return f'{name}_{PHOTO_KEY}.npz'
+def use_npz(name, path):
+    z = np.load(path, allow_pickle=False); meta = json.loads(str(z['meta'])); ENC[name]['px'] = meta['px']
+    META[name] = meta; FE[name] = (z['F'].astype(np.float32), z['txt'] if z['txt'].size else None)
 def load_cached(name):
     try:
-        z = np.load(hf_hub_download(HF_OUT, f'{HF_DIR}/feat_cache/{cache_name(name)}', token=os.environ['HF_TOKEN']), allow_pickle=False)
-        meta = json.loads(str(z['meta'])); ENC[name]['px'] = meta['px']
-        META[name] = meta; FE[name] = (z['F'].astype(np.float32), z['txt'] if z['txt'].size else None)
+        use_npz(name, hf_hub_download(HF_OUT, f'{HF_DIR}/feat_cache/{cache_name(name)}', token=os.environ['HF_TOKEN']))
         print(f'{name}: features LOADED from HF cache {FE[name][0].shape}'); return True
     except Exception as e:
         print(f'{name}: no cache ({type(e).__name__}) -> computing'); return False
-def save_cached(name):
-    F, txt = FE[name]; p = f'{CACHE}/{cache_name(name)}'
-    np.savez(p, F=F.astype(np.float16), txt=np.zeros(0) if txt is None else txt, meta=json.dumps(META[name]))
-    try: api.upload_file(path_or_fileobj=p, path_in_repo=f'{HF_DIR}/feat_cache/{cache_name(name)}', repo_id=HF_OUT, repo_type='model', commit_message=f'07i feature cache {name}')
-    except Exception as e: print('cache upload failed (run continues):', e)
 def run_encoder(name, dev):
     if load_cached(name): return
-    try:
-        m, feat, tf, tok, mean, std = build(name, dev)
-        dl = DataLoader(PhotoDS(D.path, tf), batch_size=64, num_workers=2)   # 2 per GPU thread = 4 = Kaggle CPU count
-        out = []
-        with torch.no_grad(), torch.autocast('cuda', dtype=torch.float16):
-            for x in dl: out.append(feat(x.to(dev)).float().cpu())
-        F = torch.cat(out).numpy()
-        txt = None
-        if tok is not None:
-            with torch.no_grad():
-                Tm = []
-                for c in CLASSES:
-                    t = m.encode_text(tok(CFG['prompts'][c]).to(dev)).float(); t = t / t.norm(dim=-1, keepdim=True)
-                    Tm.append(t.mean(0))
-                txt = l2n(torch.stack(Tm).cpu().numpy())
-        META[name] = dict(mean=mean, std=std, px=ENC[name]['px'], dim=int(F.shape[1]), n_params_M=round(sum(p.numel() for p in feat.parameters()) / 1e6, 2))
-        FE[name] = (F, txt); print(f'{name}: features {F.shape} on {dev} | {elapsed()}')
-        del m, feat; torch.cuda.empty_cache(); save_cached(name)
-    except Exception as e:
-        ERR[name] = f'{type(e).__name__}: {e}'; print(f'{name} FAILED: {ERR[name]}')
-# one thread per GPU, each with its own fixed list of encoders -> both T4s busy at the same time, never two on one GPU
+    p = f'{CACHE}/{cache_name(name)}'
+    r = subprocess.run([sys.executable, FEAT_PY, name, dev, json.dumps(ENC[name]), PATHS_TXT, json.dumps([CFG['prompts'][c] for c in CLASSES]), p],
+                       env={**os.environ, 'PYTHONPATH': ROOT}, capture_output=True, text=True, timeout=7200)
+    print('\n'.join(r.stdout.strip().split('\n')[-4:]))
+    if r.returncode != 0 or not os.path.exists(p):
+        why = 'killed (most likely out of memory)' if r.returncode in (-9, 137) else f'exit code {r.returncode}'
+        ERR[name] = f'{why}: ' + r.stderr[-1500:]; print(f'{name} FAILED: {ERR[name]}'); return
+    use_npz(name, p); print(f'{name}: features {FE[name][0].shape} on {dev} | {elapsed()}')
+    try: api.upload_file(path_or_fileobj=p, path_in_repo=f'{HF_DIR}/feat_cache/{cache_name(name)}', repo_id=HF_OUT, repo_type='model', commit_message=f'07i feature cache {name}')
+    except Exception as e: print('cache upload failed (run continues):', e)
+# one worker per GPU, each with its own fixed list of encoders -> both T4s busy at the same time, never two on one GPU
 NG = max(1, NGPU); QUEUE = {g: [n for i, n in enumerate(ENC) if i % NG == g] for g in range(NG)}
 print('GPU plan:', {f'cuda:{g}': q for g, q in QUEUE.items()})
 def run_queue(g):

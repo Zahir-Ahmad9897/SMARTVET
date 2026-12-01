@@ -10,8 +10,8 @@ android {
         applicationId = "org.smartvet.app"
         minSdk = 28
         targetSdk = 35
-        versionCode = 3
-        versionName = "0.3-phase2-lab"
+        versionCode = 4
+        versionName = "0.4-phase3-chat"
         ndk { abiFilters += listOf("arm64-v8a") }       // 64-bit ARM phones only (Redmi 12C); keeps the APK small
         externalNativeBuild {
             cmake {

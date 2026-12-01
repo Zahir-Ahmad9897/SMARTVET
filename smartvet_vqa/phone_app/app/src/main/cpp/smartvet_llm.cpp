@@ -119,9 +119,21 @@ Java_org_smartvet_app_Llm_nBench(JNIEnv * env, jobject, jint pp, jint tg, jint t
     return a;
 }
 
+// true if s does not end in the middle of a UTF-8 character
+static bool utf8_complete(const std::string & s) {
+    for (int k = 1; k <= 4 && k <= (int) s.size(); k++) {
+        unsigned char c = (unsigned char) s[s.size() - k];
+        if ((c & 0xC0) == 0x80) continue;                        // continuation byte
+        int need = c < 0x80 ? 1 : (c >> 5) == 0x6 ? 2 : (c >> 4) == 0xE ? 3 : 4;
+        return k >= need;
+    }
+    return true;
+}
+
 // One question, fresh context: chat template (thinking off) -> prompt -> greedy answer (max maxTok tokens).
+// sink (may be null): Llm.Sink; onText(all text so far as UTF-8) is called after each token; false = stop.
 extern "C" JNIEXPORT jbyteArray JNICALL
-Java_org_smartvet_app_Llm_nGenerate(JNIEnv * env, jobject, jstring jsys, jstring juser, jint maxTok, jint threads) {
+Java_org_smartvet_app_Llm_nGenerate(JNIEnv * env, jobject, jstring jsys, jstring juser, jint maxTok, jint threads, jobject sink) {
     for (double & s : g_stats) s = 0;
     if (!g_ctx) return jbytes(env, "ERROR: no model loaded");
     const llama_vocab * vocab = llama_model_get_vocab(g_model);
@@ -161,6 +173,8 @@ Java_org_smartvet_app_Llm_nGenerate(JNIEnv * env, jobject, jstring jsys, jstring
         for (int j = 0; j < m; j++) batch.add(toks[i + j], i + j, 0, i + j == n - 1);
         if (llama_process(g_ctx, LLAMA_PROCESS_TYPE_DECODE, batch.get()) != 0) return jbytes(env, "ERROR: prompt decode failed");
     }
+    jmethodID onText = nullptr;
+    if (sink) onText = env->GetMethodID(env->GetObjectClass(sink), "onText", "([B)Z");
     double t1 = now_ms(), tFirst = t1;
     std::string out;
     int pos = n, gen = 0;
@@ -170,6 +184,13 @@ Java_org_smartvet_app_Llm_nGenerate(JNIEnv * env, jobject, jstring jsys, jstring
         if (llama_vocab_is_eog(vocab, t)) break;
         out += common_token_to_piece(vocab, t, false);
         gen++;
+        if (onText && utf8_complete(out)) {
+            jbyteArray a = jbytes(env, out);
+            jboolean go = env->CallBooleanMethod(sink, onText, a);
+            env->DeleteLocalRef(a);
+            if (env->ExceptionCheck()) { env->ExceptionClear(); break; }
+            if (!go) break;
+        }
         batch.clear();
         batch.add(t, pos++, 0, true);
         if (llama_process(g_ctx, LLAMA_PROCESS_TYPE_DECODE, batch.get()) != 0) break;

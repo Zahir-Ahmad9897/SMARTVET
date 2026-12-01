@@ -168,44 +168,155 @@ class MainActivity : Activity() {
         btn("Check another photo") { showHome() }
     }
 
+    // ---------------------------------------------------------------- phase 3: chat (ready questions + typed questions)
+    private var chatModel: String
+        get() = prefs.getString("chat_model", "") ?: ""
+        set(v) { prefs.edit().putString("chat_model", v).apply() }
+    private fun ggufs() = llmDir.listFiles { f -> f.name.endsWith(".gguf") }.orEmpty().sortedBy { it.name }
+    /** The model used in chat: the one chosen in Settings, else a 0.8B file, else any; null = AI off or no file. */
+    private fun chatModelFile(): File? {
+        if (chatModel == "off") return null
+        val all = ggufs()
+        return all.firstOrNull { it.name == chatModel } ?: all.firstOrNull { "0.8B" in it.name } ?: all.firstOrNull()
+    }
+    private fun srcNote(c: Cards.Card) = "Source: ${c.source}" + if (c.vetChecked) "" else "\nDraft - not yet checked by a vet."
+
+    /** ChatGPT-style screen: messages, ready-question chips above the input, typed questions answered by meaning search
+     *  + the on-phone model (streamed, checked by Grounding; failed check -> the fact card itself). Saved with the result. */
     private fun showChat(r: JSONObject) {
         val d = r.getString("decision")
-        lateinit var msgs: LinearLayout; lateinit var chips: LinearLayout; lateinit var sv: ScrollView
-        fun bubble(s: String, me: Boolean, note: String? = null) {
-            val tv = text(s, 15f, color = if (me) Color.WHITE else INK)
-            val b = box(if (me) BROWN else Color.WHITE, tv)
-            if (note != null) b.addView(text(note, 12f, color = if (me) Color.WHITE else GREY))
-            (b.layoutParams as LinearLayout.LayoutParams).apply { if (me) leftMargin = dp(48) else rightMargin = dp(24) }
-            msgs.addView(b); sv.post { sv.fullScroll(View.FOCUS_DOWN) }
-        }
-        fun setChips(list: List<Cards.Card>) { chips.removeAllViews(); (list.ifEmpty { cards.start(d) }).forEach { c -> chips.chip(c.title) { ask(c, c.title, ::bubble, ::setChipsFor) } } }
-        setChipsFn = ::setChips
-        onBack = { showResult(r) }
-        val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(12), dp(12), dp(12), dp(12)); setBackgroundColor(PAPER) }
-        col.addView(text("Talk about: ${label(d).first}", 18f, bold = true, color = BROWN))
-        sv = ScrollView(this); msgs = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }; sv.addView(msgs)
+        val log = r.optJSONArray("chat") ?: JSONArray().also { r.put("chat", it) }
+        val generating = java.util.concurrent.atomic.AtomicBoolean(false)
+        val stop = java.util.concurrent.atomic.AtomicBoolean(false)
+        var lastQ: String? = null
+        val mf = chatModelFile()
+        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
+
+        val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(PAPER) }
+        val head = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(14), dp(10), dp(14), dp(8)); setBackgroundColor(Color.WHITE) }
+        head.addView(text("SmartVet chat", 19f, bold = true, color = BROWN).apply { setPadding(0, 0, 0, 0) })
+        head.addView(text("Result: ${label(d).first}  ·  " + (mf?.let { "AI: ${it.nameWithoutExtension}" } ?: "AI off: fact cards only"), 12f, color = GREY).apply { setPadding(0, 0, 0, 0) })
+        col.addView(head)
+        val sv = ScrollView(this); val msgs = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(12), dp(4), dp(12), dp(12)) }
+        sv.addView(msgs)
         col.addView(sv, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
-        chips = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        col.addView(ScrollView(this).apply { addView(chips) }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(190)))
-        val input = EditText(this).apply { hint = "Type your question"; inputType = InputType.TYPE_CLASS_TEXT; imeOptions = EditorInfo.IME_ACTION_SEND; setTextColor(INK) }
-        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        fun scroll() = sv.post { sv.scrollTo(0, msgs.bottom) }
+
+        /** One message bubble; returns (text view, note view) so a streamed answer can be updated in place. */
+        fun bubble(s: String, me: Boolean, note: String?): Pair<TextView, TextView> {
+            val tv = text(s, 15.5f, color = if (me) Color.WHITE else INK).apply { setTextIsSelectable(!me) }
+            val nv = text(note ?: "", 11.5f, color = if (me) Color.WHITE else GREY).apply { visibility = if (note.isNullOrEmpty()) View.GONE else View.VISIBLE }
+            val b = box(if (me) BROWN else Color.WHITE, tv, nv)
+            (b.layoutParams as LinearLayout.LayoutParams).apply { if (me) { leftMargin = dp(56); gravity = Gravity.END } else rightMargin = dp(28) }
+            if (!me) (b.background as GradientDrawable).setStroke(dp(1), Color.parseColor("#E0D6CC"))
+            if (me) b.layoutParams = (b.layoutParams as LinearLayout.LayoutParams).apply { width = LinearLayout.LayoutParams.WRAP_CONTENT }
+            msgs.addView(b); scroll()
+            return tv to nv
+        }
+        fun record(s: String, me: Boolean, note: String?) { log.put(JSONObject().put("me", me).put("text", s).put("note", note ?: "")); saveResult(r) }
+
+        val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(dp(8), 0, dp(8), 0) }
+        col.addView(android.widget.HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(chips) })
+        val input = EditText(this).apply {
+            hint = "Ask anything about this result"; inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+            imeOptions = EditorInfo.IME_ACTION_SEND; setTextColor(INK); textSize = 15.5f; setPadding(dp(14), dp(10), dp(14), dp(10))
+            background = GradientDrawable().apply { setColor(Color.WHITE); setStroke(dp(1), BROWN); cornerRadius = dp(22).toFloat() }
+        }
+        val send = Button(this).apply { text = "Send"; isAllCaps = false; textSize = 15f; setTextColor(Color.WHITE)
+            background = GradientDrawable().apply { setColor(BROWN); cornerRadius = dp(22).toFloat() } }
+        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(dp(10), dp(6), dp(10), dp(4)) }
         row.addView(input, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
-        val send = Button(this).apply { text = "Send"; isAllCaps = false; setTextColor(Color.WHITE); background = GradientDrawable().apply { setColor(BROWN); cornerRadius = dp(10).toFloat() } }
-        row.addView(send); col.addView(row)
-        fun typed() { val q = input.text.toString().trim(); if (q.isEmpty()) return; input.setText(""); ask(cards.search(q, d), q, ::bubble, ::setChipsFor) }
+        row.addView(send, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { leftMargin = dp(8) })
+        col.addView(row)
+        col.addView(text("Screening only, not a diagnosis. Answers come from draft fact cards; a vet must confirm.", 11f, color = GREY).apply {
+            gravity = Gravity.CENTER; setPadding(dp(8), 0, dp(8), dp(6)) })
+
+        lateinit var setChips: (List<Cards.Card>) -> Unit
+        /** Ready question: the fact card is shown at once (no model). */
+        fun askCard(c: Cards.Card, q: String) {
+            if (generating.get()) return
+            bubble(q, true, null); record(q, true, null)
+            val a = cards.answer(c, role); val n = srcNote(c)
+            bubble(a, false, n); record(a, false, n)
+            lastQ = q; setChips(cards.next(c))
+        }
+        setChips = { list -> chips.removeAllViews(); list.ifEmpty { cards.start(d) }.forEach { c -> chips.chip(c.title) { askCard(c, c.title) } }
+            for (i in 0 until chips.childCount) (chips.getChildAt(i).layoutParams as LinearLayout.LayoutParams).apply { rightMargin = dp(6); topMargin = dp(4); bottomMargin = dp(2) } }
+
+        /** Typed question. */
+        fun typed() {
+            if (generating.get()) { stop.set(true); return }                     // the Send button is "Stop" while writing
+            val q = input.text.toString().trim(); if (q.isEmpty()) return
+            input.setText(""); bubble(q, true, null); record(q, true, null)
+            val (tv, nv) = bubble("...", false, "Looking in the fact cards ...")
+            generating.set(true); stop.set(false); send.text = "Stop"
+            val prev = lastQ; lastQ = q
+            thread {
+                var finalText = ""; var finalNote = ""; var next: List<Cards.Card> = emptyList()
+                fun done(t: String, n: String, chipsAfter: List<Cards.Card>) { finalText = t; finalNote = n; next = chipsAfter }
+                try {
+                    val tau = prefs.getFloat("tau", Chat.TAU.toFloat()).toDouble()
+                    val plan = Chat.plan(cards, q, d, sims(q), tau, prev?.let { p -> { sims("$p $q") } })
+                    when {
+                        plan is Chat.Plan.Direct -> done(cards.answer(plan.card, role), srcNote(plan.card), cards.next(plan.card))
+                        mf == null -> { val c = (plan as Chat.Plan.Model).facts[0]; done(cards.answer(c, role), "Closest fact card (AI is off).\n" + srcNote(c), cards.next(c)) }
+                        else -> synchronized(Llm.lock) {
+                            val facts = (plan as Chat.Plan.Model).facts
+                            val threads = prefs.getInt("llm_threads", 4)
+                            Llm.init(applicationInfo.nativeLibraryDir)
+                            if (Llm.loaded != mf.path) {
+                                ui { nv.text = "Loading the AI model (only the first time, about 10-30 s) ..." }
+                                Llm.load(mf.path, Lab.CTX, threads).let { e -> if (e.isNotEmpty()) error(e) }
+                            }
+                            ui { nv.text = "Reading: " + facts.joinToString { it.title } }
+                            val factsText = Grounding.factsText(facts, role)
+                            var cut = false
+                            val a = Llm.generate(Grounding.systemPrompt(role, d), Grounding.userPrompt(facts, role, q), Chat.MAX_TOKENS, threads) { b ->
+                                val t = Grounding.clean(String(b, Charsets.UTF_8))
+                                if (Chat.stopNow(t, factsText, d)) { cut = true; false }
+                                else { ui { tv.text = t; nv.text = "Writing ... (checked when finished)"; scroll() }; !stop.get() }
+                            }
+                            val c = Grounding.check(a.text, factsText, q, d)
+                            val speed = if (role == "farmer") "" else "\n%d tokens, %.1f s".format(a.genTokens, a.totalMs / 1000)
+                            when {
+                                cut || !c.ok -> done(cards.answer(facts[0], role),
+                                    "The AI answer was hidden: it failed the safety check (${c.flags().ifEmpty { listOf("drug, dose or other disease") }.joinToString()}). Showing the fact card instead.\n" + srcNote(facts[0]), cards.next(facts[0]))
+                                c.idk -> done(Grounding.IDK + " The fact cards do not answer this.", "Try one of these questions:", facts)
+                                else -> done(Grounding.clean(a.text) + if (stop.get()) " ..." else "",
+                                    "AI answer written only from: ${facts.joinToString { it.title }}. Auto-checked: no new numbers, drugs or other diseases." +
+                                        (if (stop.get()) " Stopped by you." else "") + (if (facts.any { !it.vetChecked }) "\nDraft cards - not yet checked by a vet." else "") + speed,
+                                    cards.next(facts[0]))
+                            }
+                        }
+                    }
+                } catch (t: Throwable) {
+                    done("Sorry, the AI could not answer (${t.message ?: t}). Tap a question below.", "", emptyList())
+                } finally {
+                    ui {
+                        tv.text = finalText; nv.text = finalNote; nv.visibility = if (finalNote.isEmpty()) View.GONE else View.VISIBLE
+                        record(finalText, false, finalNote); setChips(next); send.text = "Send"; generating.set(false); scroll()
+                    }
+                }
+            }
+        }
         send.setOnClickListener { typed() }
-        input.setOnEditorActionListener { _, _, _ -> typed(); true }
+        input.setOnEditorActionListener { _, _, _ -> if (!generating.get()) typed(); true }
+        onBack = { stop.set(true); window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_UNSPECIFIED); showResult(r) }
         setContentView(col)
-        bubble("Ask me about this result. Tap a question or type your own. I only answer from checked fact cards; if I don't know, I will say so.", false)
+
+        if (log.length() == 0) {
+            val hi = "Ask me anything about this result. Tap a ready question below, or type your own." +
+                if (mf != null) " The AI answers only from the fact cards; if they do not cover it, I will say so." else ""
+            bubble(hi, false, null)
+        } else for (i in 0 until log.length()) log.getJSONObject(i).let { m -> bubble(m.getString("text"), m.getBoolean("me"), m.optString("note")) }
         setChips(emptyList())
     }
-    private var setChipsFn: ((List<Cards.Card>) -> Unit)? = null
-    private fun setChipsFor(c: Cards.Card) { setChipsFn?.invoke(cards.next(c)) }
-    private fun ask(c: Cards.Card, q: String, bubble: (String, Boolean, String?) -> Unit, after: (Cards.Card) -> Unit) {
-        bubble(q, true, null)
-        val note = "Source: ${c.source}" + if (c.vetChecked) "" else "\nDraft - not yet checked by a vet."
-        bubble(cards.answer(c, role), false, note)
-        after(c)
+
+    /** Writes this result (with its chat) back into history.json. */
+    private fun saveResult(r: JSONObject) {
+        val h = loadHistory()
+        for (i in 0 until h.length()) if (h.getJSONObject(i).getLong("time") == r.getLong("time")) { h.put(i, r); break }
+        File(histDir, "history.json").writeText(h.toString())
     }
 
     private fun showHistory(): Unit = screen("History", ::showHome) {
@@ -237,6 +348,11 @@ class MainActivity : Activity() {
             btn("Self-test: 48 check photos (compare with Python)") { selfTest() }
         }
         btn(if (p == null) "Load model pack" else "Reload model pack") { pickPack() }
+        addView(text("Chat AI: " + (chatModelFile()?.name ?: if (ggufs().isEmpty()) "none (add a .gguf in Model lab)" else "off"), 16f, bold = true))
+        if (ggufs().isNotEmpty()) {
+            btn("AI off (ready answers from fact cards only)", if (chatModel == "off") GREEN else BROWN) { chatModel = "off"; showSettings() }
+            for (f in ggufs()) btn("Use ${f.nameWithoutExtension} (${f.length() / 1048576} MB)", if (chatModelFile() == f) GREEN else BROWN) { chatModel = f.name; showSettings() }
+        }
         btn("Model lab (phase 2 tests)", GREY) { showLab() }
         addView(text("About: SmartVet screens for FMD and LSD only. It can be wrong: in tests about 1.4% of sick photos were missed, " +
             "and about 10% on a new photo source. Screening only, not a diagnosis. Answers come only from fact cards; cards marked draft are not yet checked by a vet.", 13f, color = GREY))
@@ -274,20 +390,32 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun displayName(uri: Uri): String = contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+        ?.use { c -> if (c.moveToFirst()) c.getString(0) else null } ?: "file"
+
+    /** Unpacks into pack_new first; the working pack is replaced only if the new one is valid (a wrong file keeps it). */
     private fun loadPack(uri: Uri): Unit = work("Loading the model pack (about 90 MB) ...") {
-        synchronized(lock) { pipe?.close(); pipe = null }
-        packDir.deleteRecursively(); packDir.mkdirs()
-        val base = packDir.canonicalPath
-        ZipInputStream(contentResolver.openInputStream(uri)).use { z ->
-            var e: ZipEntry? = z.nextEntry
-            while (e != null) {
-                val f = File(packDir, e.name).canonicalFile
-                require(f.path.startsWith(base)) { "bad path in zip" }
-                if (e.isDirectory) f.mkdirs() else { f.parentFile?.mkdirs(); f.outputStream().use { z.copyTo(it) } }
-                e = z.nextEntry
+        val name = displayName(uri)
+        val head = contentResolver.openInputStream(uri)!!.use { val b = ByteArray(2); it.read(b); String(b, Charsets.US_ASCII) }
+        require(head == "PK") { "'$name' is not a zip file. Choose phone_pack_v2.zip. Your current pack is kept." }
+        val newDir = File(filesDir, "pack_new"); newDir.deleteRecursively(); newDir.mkdirs()
+        try {
+            val base = newDir.canonicalPath
+            ZipInputStream(contentResolver.openInputStream(uri)).use { z ->
+                var e: ZipEntry? = z.nextEntry
+                while (e != null) {
+                    val f = File(newDir, e.name).canonicalFile
+                    require(f.path.startsWith(base)) { "bad path in zip" }
+                    if (e.isDirectory) f.mkdirs() else { f.parentFile?.mkdirs(); f.outputStream().use { z.copyTo(it) } }
+                    e = z.nextEntry
+                }
             }
-        }
-        pack = try { Pack.find(packDir) ?: error("no config.json in this zip - is it phone_pack_v2.zip?") } catch (t: Throwable) { packDir.deleteRecursively(); throw t }
+            Pack.find(newDir) ?: error("'$name' has no config.json (not phone_pack_v2.zip, or download not finished). Your current pack is kept.")
+        } catch (t: Throwable) { newDir.deleteRecursively(); throw t }
+        synchronized(lock) { pipe?.close(); pipe = null }
+        packDir.deleteRecursively()
+        require(newDir.renameTo(packDir)) { "could not move the new pack into place" }
+        pack = Pack.find(packDir)
         toast("Model pack loaded"); ui { showHome() }
     }
 
@@ -428,13 +556,15 @@ class MainActivity : Activity() {
         val rep = Lab.retrievalReport(cards, benchQs) { q -> val t = System.nanoTime(); sims(q).also { ms.add((System.nanoTime() - t) / 1e6) } }
         ms.sort()
         rep.put("test", "meaning_search").put("device", deviceInfo()).put("embedder_load_s", loadS).put("ms_per_question_median", ms[ms.size / 2])
+        prefs.edit().putFloat("tau", rep.getDouble("best_tau").toFloat()).apply()                // chat uses the measured threshold
         showReport("Meaning search result", rep)
     }
 
     private fun runLlmTest(f: File): Unit = work("Starting ...") {
         Llm.init(applicationInfo.nativeLibraryDir)
         embedderReady()
-        val rep = Lab.llmReport(f, cards, benchQs, ::sims) { s -> ui { showBusy("${f.name}\n\n$s") } }
+        val rep = synchronized(Llm.lock) { Lab.llmReport(f, cards, benchQs, ::sims) { s -> ui { showBusy("${f.name}\n\n$s") } } }
+        if (rep.has("threads_used")) prefs.edit().putInt("llm_threads", rep.getInt("threads_used")).apply()   // chat uses the fastest
         rep.put("test", "llm").put("device", deviceInfo()).put("llama_system_info", Llm.systemInfo)
         showReport("Language model result", rep)
     }

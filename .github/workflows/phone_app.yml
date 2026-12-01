@@ -44,5 +44,5 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           gh release delete smartvet-app --yes --cleanup-tag || true
-          gh release create smartvet-app SmartVet.apk --title "SmartVet app (phase 2 lab)" --prerelease \
-            --notes "Debug build. Photo model: load phone_pack_v2.zip once in the app. Phase 2: Settings -> Model lab (meaning search test; small language model test with a .gguf file you download)."
+          gh release create smartvet-app SmartVet.apk --title "SmartVet app (phase 3 chat)" --prerelease \
+            --notes "Debug build. Photo model: load phone_pack_v2.zip once in the app. Phase 3: ChatGPT-style chat (ready questions + typed questions answered by the on-phone model from fact cards, auto-checked). Add a .gguf in Settings -> Model lab, choose it in Settings -> Chat AI."

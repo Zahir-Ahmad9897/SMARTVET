@@ -1,6 +1,8 @@
 # %% [markdown]
-# # Notebook 07i: species gate (which animal is this?) + photo quality check, for the phone
-# **Settings:** GPU **T4 x2**, Internet ON, Kaggle Secret `HF_TOKEN`. Run with **Save Version -> Save & Run All (Commit)**. Results: HF `smartvet-sg-results/nb07i` (gate pack: `nb07i/gate_pack_v1.zip`).
+# # Notebook 07i (v2): species gate (which animal is this?) + photo quality check, for the phone
+# **Settings:** GPU **T4 x2**, Internet ON, Kaggle Secret `HF_TOKEN`. Run with **Save Version -> Save & Run All (Commit)**. Results: HF `smartvet-sg-results/nb07i_v2` (gate pack: `nb07i_v2/gate_pack_v1.zip`). v1 results stay in `nb07i`.
+#
+# **v2 changes (after v1: 9-16% of external cattle wrongly rejected, no method eligible):** external cattle use the fixed 07c-D split (`nb07c_D/splits_external.csv`, split_0): 1/4 training (ext_fit), 1/4 cut-offs (ext_cal), **1/2 test only (ext_test)**.
 #
 # **Add these Kaggle datasets as inputs** (right panel -> Add Input; if one is missing the notebook tries `kagglehub`):
 # `iamsouravbanerjee/animal-image-dataset-90-different-animals`, `prasunroy/natural-images`, `puneet6060/intel-image-classification`, `akrsnv/horses-and-camels`, `tolgahayit/water-buffalo-dataset`.
@@ -11,7 +13,7 @@
 #
 # **Compared:** MobileNetV4-Conv-S / -M (ImageNet, phone-size) + head; MobileCLIP-S0 + head; MobileCLIP-S0 zero-shot (prompts, no training); CLIP ViT-B/32 zero-shot (**reference only, too big for the phone**); app 0.6 interim rule (SSDLite: no cow box + sure large other object -> reject).
 #
-# **Test sets:** cattle: internal test (by body region and disease) + every external source (never seen in training); buffalo: 2 animals never seen in training; other species and person/scene photos; **unseen junk** never used in training (12 animal classes, look-alike animals such as bison and deer, flowers, fruit, glacier, sea, synthetic documents / phone screens / blank and noise images).
+# **Test sets:** cattle: internal test (by body region and disease) + the ext_test half of every external source (never trained on, cut-offs not fitted on it); buffalo: 2 animals never seen in training; other species and person/scene photos; **unseen junk** never used in training (12 animal classes, look-alike animals such as bison and deer, flowers, fruit, glacier, sea, synthetic documents / phone screens / blank and noise images).
 #
 # **Choice rule (fixed before results):** eligible = phone-size (ONNX <= 50 MB, estimated from parameters) AND cattle false-reject <= 2% on internal test AND <= 3% mean over external sources. Among eligible: lowest share of unseen junk + look-alikes + people sent to the cattle pack; within 1 point -> highest share of unseen junk rejected; within 2 points -> smaller model.
 #
@@ -33,7 +35,7 @@ from kaggle_secrets import UserSecretsClient
 os.environ['HF_TOKEN'] = UserSecretsClient().get_secret('HF_TOKEN')
 subprocess.run(f'cd {ROOT} && python -m pytest -q tests', shell=True)
 assert subprocess.run(f'cd {ROOT} && python -m pytest -q tests/test_gate.py', shell=True).returncode == 0, 'gate tests failed'
-OUT = '/kaggle/working/results07i'; HF_DIR = 'nb07i'; PACK = f'{OUT}/gate_pack_v1'
+OUT = '/kaggle/working/results07i'; HF_DIR = 'nb07i_v2'; PACK = f'{OUT}/gate_pack_v1'
 os.makedirs(f'{PACK}/check_images', exist_ok=True); os.makedirs(f'{OUT}/sheets', exist_ok=True)
 SEED = 0; K_CENT = 16; MAX_PER_CLASS = 400; ONNX_MAX_MB = 50
 random.seed(SEED)
@@ -76,18 +78,23 @@ def find_input(slug):
 def images(root): return sorted(p for p in glob.glob(f'{root}/**/*', recursive=True) if p.lower().endswith(IMG)) if root else []
 def sample(lst, n, seed=SEED): lst = sorted(lst); random.Random(seed).shuffle(lst); return lst[:n]
 
-R = []   # one row per photo: path, species (true), source, role (pool / test_only / lookalike), split ('' = assign by group), region, disease, ood_group
-def add(path, species, source, role='pool', split='', region='', disease='', ood=''):
-    R.append(dict(path=path, species=species, source=source, role=role, split=split, region=region, disease=disease, ood_group=ood))
+R = []   # one row per photo: path, species (true), source, role (pool / test_only / lookalike), split ('' = assign by group), region, disease, ood_group, ext (external cattle)
+def add(path, species, source, role='pool', split='', region='', disease='', ood='', ext=False):
+    R.append(dict(path=path, species=species, source=source, role=role, split=split, region=region, disease=disease, ood_group=ood, ext=ext))
 
 # A. cattle, internal (same split as all 07c notebooks)
 df = load_internal()
 sp = pd.read_csv(hf_hub_download('zahir9897/smartvet-cnn-baselines', 'results/splits.csv', token=os.environ['HF_TOKEN']))
 df = df.drop(columns=['region']).merge(sp[['id', 'split_clean', 'region']], on='id', how='inner')
 for r in df.itertuples(): add(r.path, 'cattle', 'internal', split=r.split_clean, region=str(r.region), disease=r.disease)
-# B. cattle, external sources: test only (never trained on, thresholds not fitted on them)
+# B. cattle, external sources: fixed 07c-D split_0 -> ext_fit = training, ext_cal = cut-offs, ext_test = test only. Photos not in the saved split = test only.
 ext = load_external({})
-for r in ext.itertuples(): add(r.path, 'cattle', str(r.source), role='test_only', split='test', disease=r.disease, ood='')
+SPL = pd.read_csv(hf_hub_download(HF_OUT, 'nb07c_D/splits_external.csv', token=os.environ['HF_TOKEN']))[['id', 'split_0']]
+ext = ext.merge(SPL, on='id', how='left'); ext['split_0'] = ext.split_0.fillna('ext_test')
+print('external cattle by 07c-D split_0:', ext.split_0.value_counts().to_dict(), '| not in the saved split (-> test):', int((~ext.id.isin(SPL.id)).sum()))
+EXT_MAP = {'ext_fit': ('pool', 'train'), 'ext_cal': ('pool', 'val'), 'ext_test': ('test_only', 'test')}
+for r in ext.itertuples():
+    role, s = EXT_MAP[r.split_0]; add(r.path, 'cattle', str(r.source), role=role, split=s, disease=r.disease, ext=True)
 # C. 90 animals (Google images)
 A90 = {'cow': 'cattle', 'ox': 'cattle', 'goat': 'goat', 'sheep': 'sheep', 'horse': 'horse', 'donkey': 'donkey', 'pig': 'pig', 'dog': 'dog', 'cat': 'cat'}
 LOOK = ['bison', 'antelope', 'deer', 'reindeer', 'okapi', 'hippopotamus', 'rhinoceros', 'boar']
@@ -162,22 +169,25 @@ D['id'] = [hashlib.sha1(p.encode()).hexdigest()[:16] for p in D.path]
 # cap very large pools per (source, species) so no class dominates (internal cattle kept whole)
 keep = []
 for (src, spc), g in D.groupby(['source', 'species'], sort=True):
-    keep += list(g.index) if (src == 'internal' or g.role.iloc[0] != 'pool') else sample(list(g.index), MAX_PER_CLASS)
+    keep += list(g.index) if (src == 'internal' or g.ext.any() or g.role.iloc[0] != 'pool') else sample(list(g.index), MAX_PER_CLASS)
 D = D.loc[sorted(keep)].reset_index(drop=True)
 # near-duplicates across ALL sources -> one group; a group never crosses splits
 D = find_groups(D, thr=6)
 g_int = D[D.source == 'internal'].groupby('dup_group').split.agg(lambda s: 'train' if 'train' in set(s) else sorted(set(s))[0])
-ext_dup = D.source.ne('internal') & D.role.eq('test_only') & D.dup_group.isin(set(g_int.index)) & D.species.eq('cattle')
+ext_dup = D.ext & D.dup_group.isin(set(g_int.index))
 print('external cattle photos dropped (duplicate of an internal photo):', int(ext_dup.sum()))
 D = D[~ext_dup].reset_index(drop=True)
+# a public photo that copies an external cattle photo follows that photo's split (test wins), so nothing leaks into ext_test
+g_ext = D[D.ext].groupby('dup_group').split.agg(lambda s: 'test' if 'test' in set(s) else 'val' if 'val' in set(s) else 'train')
 def by_group(g):                                    # stable 60 / 20 / 20 split by group name
     h = int(hashlib.md5(g.encode()).hexdigest(), 16) % 100
     return 'train' if h < 60 else 'val' if h < 80 else 'test'
 for i in np.where(D.split.eq('') .values)[0]:
     g = D.dup_group.iat[i]
-    D.at[i, 'split'] = g_int[g] if g in g_int.index else by_group(g)
+    D.at[i, 'split'] = g_ext[g] if g in g_ext.index else g_int[g] if g in g_int.index else by_group(g)
 # public photos that duplicate an internal TRAIN photo go to train as well (no leakage into test)
-D.loc[D.dup_group.isin(set(g_int[g_int == 'train'].index)) & D.role.eq('pool'), 'split'] = 'train'
+D.loc[D.dup_group.isin(set(g_int[g_int == 'train'].index)) & D.role.eq('pool') & ~D.ext & ~D.dup_group.isin(set(g_ext.index)), 'split'] = 'train'
+assert D[D.ext].groupby('dup_group').split.nunique().max() == 1, 'external duplicate group crosses splits'
 D['y'] = D.species.map(CI).fillna(-1).astype(int)
 D.to_csv(f'{OUT}/photos.csv', index=False)
 print(pd.crosstab(D.species, D.split))

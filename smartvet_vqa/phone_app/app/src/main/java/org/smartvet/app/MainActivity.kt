@@ -56,6 +56,9 @@ class MainActivity : Activity() {
     private lateinit var cards: Cards
     private var pack: Pack? = null
     private var pipe: Pipeline? = null
+    private val gateDir by lazy { File(filesDir, "gate") }       // species gate pack (gate_pack_v1.zip, notebook 07i), optional
+    private var gatePack: GatePack? = null
+    private var gateModel: SpeciesGate? = null
     private val lock = Any()
     @Volatile private var busy = false
     private var onBack: (() -> Unit)? = null
@@ -75,6 +78,7 @@ class MainActivity : Activity() {
         super.onCreate(state)
         cards = loadCards()
         pack = runCatching { Pack.find(packDir) }.getOrNull()
+        gatePack = runCatching { GatePack.find(gateDir) }.getOrNull()
         if (role.isEmpty()) showRole() else openLast()
     }
 
@@ -178,9 +182,17 @@ class MainActivity : Activity() {
         "not_cattle" -> "This does not look like cattle (I see: ${m.optString("seen")}). The photo model only knows FMD, lumpy skin " +
             "disease and healthy cattle, so it was not used. Please send a photo of the cow: the whole animal, or a close-up of " +
             "the mouth, feet or skin."
+        "not_animal" -> "This does not look like a cattle photo I can check (it looks like: ${seenName(m.optString("seen"))}). " +
+            "The disease model was not used. Please send a clear photo of the cow: the whole animal, or a close-up of the mouth, feet or skin."
+        "not_supported" -> "This looks like ${seenName(m.optString("seen"))}. The app can only check cattle for now, so the disease model " +
+            "was not used. If this is a cow, take the photo again, closer and in good light."
         "too_small" -> "The photo is too small. Use the main camera at full size."
         else -> if (m.has("box")) "Animal found - checked the area in the yellow box." else
             "No whole animal found - checked the whole photo (fine for close-ups of mouth, feet or skin)."
+    }.let { t -> if (m.optString("warning") == "buffalo") "$t\nThis looks like a buffalo. The model was trained on cattle photos, so treat this result with extra care." else t }
+    private fun seenName(l: String): String = when (l) {
+        "person" -> "a person"; "scene_object" -> "an object, a place or a document"; "unknown", "" -> "something I do not know"
+        "other_animal" -> "another animal"; else -> "a " + l.replace('_', ' ')
     }
     private fun scoreLine(m: JSONObject): String = "Score %.3f, threshold %.3f (3%% miss target), mode %s, %d ms".format(Locale.US,
         m.optDouble("score"), m.optDouble("threshold"), m.optString("mode"), m.optLong("ms")) +
@@ -325,11 +337,20 @@ class MainActivity : Activity() {
                     val res = JSONObject().put("photo", photo)
                     if (minOf(a.w, a.h) < 64) res.put("decision", "retake").put("reason", "too_small")
                     else {
-                        val c = p.run(a, listOf(m)).getValue(m)
-                        res.put("decision", if (c.notCattle != null) "retake" else c.decision).put("score", c.score).put("threshold", c.threshold)
-                            .put("mode", m).put("ms", c.ms)
-                        c.box?.let { b -> res.put("box", JSONArray(b.toList())) }
-                        c.notCattle?.let { res.put("reason", "not_cattle").put("seen", it).put("model_decision", c.decision) }
+                        // species gate first (if its pack is loaded): person / object / unknown / other animal never reach the disease model
+                        val g = gate()?.check(a)
+                        val why = g?.let { Species.reason(it.route) }
+                        if (g != null) res.put("species", g.label).put("gate_ms", g.ms)
+                        if (why != null) res.put("decision", "retake").put("reason", why).put("seen", g!!.label)
+                        else {
+                            val c = p.run(a, listOf(m)).getValue(m)
+                            val old = if (g == null) c.notCattle else null      // interim detector rule only when there is no gate pack
+                            res.put("decision", if (old != null) "retake" else c.decision).put("score", c.score).put("threshold", c.threshold)
+                                .put("mode", m).put("ms", c.ms)
+                            c.box?.let { b -> res.put("box", JSONArray(b.toList())) }
+                            old?.let { res.put("reason", "not_cattle").put("seen", it).put("model_decision", c.decision) }
+                            g?.let { Species.warning(it.route) }?.let { res.put("warning", it) }
+                        }
                     }
                     ui {
                         msgs.removeView(tv.parent as View)
@@ -354,7 +375,7 @@ class MainActivity : Activity() {
             hideKeyboard(input)
             if (pack == null) {
                 AlertDialog.Builder(this).setTitle("Model pack needed")
-                    .setMessage("To check photos, load the model pack (phone_pack_v2.zip) once.")
+                    .setMessage("To check photos, load the model pack (phone_pack_v2.zip) once. Load gate_pack_v1.zip the same way to add the animal check.")
                     .setPositiveButton("Load model pack") { _, _ -> pickPack() }.setNegativeButton("Cancel", null).show()
                 return
             }
@@ -514,6 +535,7 @@ class MainActivity : Activity() {
         if (p == null) addView(text("Model pack not loaded.", 13f, color = GREY))
         else choice(p.modes.map { it to modeName(it) }, mode.ifEmpty { p.appMode }) { mode = it; showChat(open) }
         btn(if (p == null) "Load model pack" else "Reload model pack") { pickPack() }
+        btn(if (gatePack == null) "Load animal check (gate_pack_v1.zip)" else "Reload animal check (${gatePack?.status})") { pickPack() }
 
         section(this, "Tools")
         btn("Check for update", GREEN) { checkUpdate() }
@@ -597,7 +619,7 @@ class MainActivity : Activity() {
         ?.use { c -> if (c.moveToFirst()) c.getString(0) else null } ?: "file"
 
     /** Unpacks into pack_new first; the working pack is replaced only if the new one is valid (a wrong file keeps it). */
-    private fun loadPack(uri: Uri): Unit = work("Loading the model pack (about 90 MB) ...") {
+    private fun loadPack(uri: Uri): Unit = work("Loading the pack ...") {
         val name = displayName(uri)
         val head = contentResolver.openInputStream(uri)!!.use { val b = ByteArray(2); it.read(b); String(b, Charsets.US_ASCII) }
         require(head == "PK") { "'$name' is not a zip file. Choose phone_pack_v2.zip. Your current pack is kept." }
@@ -613,7 +635,15 @@ class MainActivity : Activity() {
                     e = z.nextEntry
                 }
             }
-            Pack.find(newDir) ?: error("'$name' has no config.json (not phone_pack_v2.zip, or download not finished). Your current pack is kept.")
+            if (GatePack.find(newDir) != null) {                 // gate_pack_v1.zip: the species gate, kept next to the disease pack
+                synchronized(lock) { gateModel?.close(); gateModel = null }
+                gateDir.deleteRecursively()
+                require(newDir.renameTo(gateDir)) { "could not move the gate pack into place" }
+                gatePack = GatePack.find(gateDir)
+                toast("Animal check loaded (${gatePack?.method}, ${gatePack?.status})"); ui { backToChat() }
+                return@work
+            }
+            Pack.find(newDir) ?: error("'$name' has no config.json or gate.json (not phone_pack_v2.zip / gate_pack_v1.zip, or download not finished). Your current pack is kept.")
         } catch (t: Throwable) { newDir.deleteRecursively(); throw t }
         synchronized(lock) { pipe?.close(); pipe = null }
         packDir.deleteRecursively()
@@ -623,6 +653,29 @@ class MainActivity : Activity() {
     }
 
     private fun pipeline(): Pipeline = synchronized(lock) { pipe ?: Pipeline(pack!!).also { pipe = it } }
+    /** null when no gate pack is loaded (then the interim detector rule of 0.6 is used). */
+    private fun gate(): SpeciesGate? = synchronized(lock) { gateModel ?: gatePack?.let { SpeciesGate(it).also { g -> gateModel = g } } }
+
+    /** Gate pack check: its 22-24 check photos must get the notebook's label; the 48 cattle photos of the disease pack should pass; time. */
+    private fun gateSelfTest(cattle: List<File>): JSONObject? {
+        val g = gate() ?: return null; val gp = g.pack; val o = JSONObject().put("method", gp.method).put("status", gp.status)
+        val ef = File(gp.root, "expected.json"); val ms = ArrayList<Long>(); val wrong = JSONArray()
+        if (ef.exists()) {
+            val exp = readJson(ef.readText()); val files = exp.getJSONArray("files"); var same = 0
+            for (i in 0 until files.length()) {
+                val r = g.check(limitSide(PhotoLoader.loadFile(File(gp.root, "check_images/" + files.getString(i))), 1024)); ms.add(r.ms)
+                if (r.label == exp.getJSONArray("label").getString(i)) same++
+                else wrong.put("${files.getString(i)}: notebook ${exp.getJSONArray("label").getString(i)}, phone ${r.label}")
+            }
+            o.put("same_label_as_notebook", "$same/${files.length()}")
+        }
+        var rej = 0
+        for (f in cattle) { val r = g.check(PhotoLoader.loadFile(f)); ms.add(r.ms)
+            if (Species.reason(r.route) != null) { rej++; if (wrong.length() < 20) wrong.put("${f.name}: cattle photo called ${r.label}") } }
+        ms.sort()
+        return o.put("cattle_check_photos_wrongly_rejected", "$rej/${cattle.size}").put("gate_ms_median", ms[ms.size / 2])
+            .put("gate_ms_p90", ms[(ms.size * 9) / 10]).put("mismatches", wrong)
+    }
 
     private fun writeExport(uri: Uri): Unit = work("Exporting ...") {
         ZipOutputStream(contentResolver.openOutputStream(uri)).use { z ->
@@ -664,6 +717,8 @@ class MainActivity : Activity() {
             .put("not_cattle_check_wrongly_rejected", "$gate/$n (all 48 are cattle photos: should be 0)").put("mismatches", wrong)
         for (m in pk.modes) rep.put(m, JSONObject().put("same_decision", "${same[m] ?: 0}/$n").put("max_score_diff", maxDiff[m] ?: 0.0)
             .put("pass_98pct", (same[m] ?: 0) >= 0.98 * n))
+        ui { showBusy("Self-test: animal check ...") }
+        rep.put("animal_check", runCatching { gateSelfTest(imgs) ?: "no gate pack loaded (interim detector rule in use)" }.getOrElse { "FAILED: ${it.message}" })
         lastReport = rep.toString(1)
         ui {
             screen("Self-test result", ::backToChat) {

@@ -8,7 +8,7 @@ import org.json.JSONObject
  *  result are also messages (from "user_photo" and "photo_model"). Entries from app 0.5 and older (one photo, result on the
  *  entry only) still open: the app shows their photo at the top. */
 object Sessions {
-    val RESULT_KEYS = listOf("decision", "photo", "score", "threshold", "mode", "ms", "box", "reason", "seen")
+    val RESULT_KEYS = listOf("decision", "photo", "score", "threshold", "mode", "ms", "box", "reason", "seen", "species", "warning")
 
     fun messages(r: JSONObject): List<JSONObject> = r.optJSONArray("chat")?.let { a -> (0 until a.length()).map { a.getJSONObject(it) } }.orEmpty()
 

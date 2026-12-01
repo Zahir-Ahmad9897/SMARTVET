@@ -17,7 +17,7 @@
 #
 # **Choice rule (fixed before results):** eligible = phone-size (ONNX <= 50 MB, estimated from parameters) AND cattle false-reject <= 2% on internal test AND <= 3% mean over external sources. Among eligible: lowest share of unseen junk + look-alikes + people sent to the cattle pack; within 1 point -> highest share of unseen junk rejected; within 2 points -> smaller model.
 #
-# **Photo quality (measure only):** dark / bright / blurry cut-offs = 1st / 99th percentile of training cattle photos; detection rate measured on SYNTHETIC blur / dark / bright copies (no real labelled poor-quality photos exist yet).
+# **Photo quality (measure only):** dark / bright / blurry cut-offs from training cattle photos (internal + ext_fit), v2: set so that at most 1% of them is flagged (v1: 1st / 99th percentile flagged 6% of good test photos); detection rate measured on SYNTHETIC blur / dark / bright copies (no real labelled poor-quality photos exist yet).
 #
 # **Honest limits:** labels of public sets come from folder names (UNVERIFIED); buffalo photos are faces of 8 animals on one farm; Kaggle CPU time is a reference only, phone time must be measured in the app. **Time:** about 1-1.5 h (estimate).
 
@@ -369,6 +369,18 @@ for k, r in RES.items():
                  'species acc': pct(r['species_accuracy_known']) if 'species_accuracy_known' in r else '-'})
 TAB = pd.DataFrame(rows); TAB.to_csv(f'{OUT}/results_table.csv', index=False)
 pd.set_option('display.width', 250); print(TAB.to_string(index=False))
+# what did each method call the test cattle it rejected? (unknown = not close to any class; buffalo / other_animal = wrong class)
+REJ = []
+for k, m in M.items():
+    if m['kind'] == 'rule': continue
+    rj = is_cat & ~goes_to(m['route'], 'cattle'); lab = np.asarray(m['label'], dtype=object)
+    for i in np.where(rj)[0]:
+        REJ.append(dict(method=k, where='internal' if D.source.iat[i] == 'internal' else D.source.iat[i], called=str(lab[i])))
+REJ = pd.DataFrame(REJ, columns=['method', 'where', 'called'])
+if len(REJ):
+    RT = REJ.groupby(['method', 'where', 'called']).size().unstack(fill_value=0); RT.to_csv(f'{OUT}/rejected_cattle_labels.csv')
+    print('\nREJECTED TEST CATTLE, what the gate called them:'); print(RT.to_string())
+    for k in RES: RES[k]['rejected_cattle_called'] = REJ[REJ.method == k].called.value_counts().to_dict()
 json.dump({'results': RES, 'encoders': META, 'encoder_errors': ERR, 'held_out_animal_classes': HELD, 'counts': pd.crosstab(D.species, D.split).to_dict()},
           open(f'{OUT}/results.json', 'w'), indent=1, default=float)
 save_to_hf('07i results (gate methods)')
@@ -406,8 +418,9 @@ def sheet(idx, title, path, n=40):
         x, y_ = (j % cols) * W_, (j // cols) * (W_ + 18); canvas.paste(im, (x, y_ + 18))
         dr.text((x + 2, y_ + 2), f'{D.species.iat[i]}/{D.source.iat[i]}'[:26], fill='black')
     canvas.save(path); print('sheet:', title, '->', path)
-if CHOSEN:
-    m = M[CHOSEN]; to_c = goes_to(m['route'], 'cattle')
+SHOW = CHOSEN or (min((c for c in cand), key=lambda c: RES[c[0]]['cattle_false_reject_external_mean'])[0] if cand else None)   # none chosen -> sheets of the closest one
+if SHOW:
+    print('sheets for:', SHOW); m = M[SHOW]; to_c = goes_to(m['route'], 'cattle')
     sheet(np.where(is_cat & ~to_c)[0], 'cattle wrongly rejected', f'{OUT}/sheets/cattle_rejected.jpg')
     sheet(np.where((JUNK | LOOKA | PERSON) & to_c)[0], 'junk sent to cattle pack', f'{OUT}/sheets/junk_to_cattle.jpg')
 save_to_hf('07i choice + sheets')
@@ -421,10 +434,15 @@ def qmeasure(a):
     g = cv2.cvtColor(a, cv2.COLOR_RGB2GRAY); r = 512 / max(g.shape)
     g = cv2.resize(g, (max(1, round(g.shape[1] * r)), max(1, round(g.shape[0] * r))))
     return float(g.mean()), float(cv2.Laplacian(g, cv2.CV_64F).var())
-tr_cat = D.index[(D.split == 'train') & (D.species == 'cattle') & (D.source == 'internal')].values
+tr_cat = D.index[(D.split == 'train') & (D.species == 'cattle') & (D.source.eq('internal') | D.ext)].values   # internal + ext_fit cattle
 qtr = np.array([qmeasure(phone_load(p)) for p in D.path.values[tr_cat]])
-Q = dict(dark_below=float(np.quantile(qtr[:, 0], 0.01)), bright_above=float(np.quantile(qtr[:, 0], 0.99)),
-         blur_below=float(np.quantile(qtr[:, 1], 0.01)), measure='gray mean and Laplacian variance at long side 512')
+# v2: v1 cut-offs (1st / 99th percentile each) flagged 6% of good test cattle -> lower the percentile until at most 1% of training cattle is flagged in total
+for q in [0.005, 0.004, 0.003, 0.002, 0.001, 0.0]:
+    Q = dict(dark_below=float(np.quantile(qtr[:, 0], q)), bright_above=float(np.quantile(qtr[:, 0], 1 - q)),
+             blur_below=float(np.quantile(qtr[:, 1], q)), percentile=q, measure='gray mean and Laplacian variance at long side 512')
+    flag = (qtr[:, 0] < Q['dark_below']) | (qtr[:, 0] > Q['bright_above']) | (qtr[:, 1] < Q['blur_below'])
+    if flag.mean() <= 0.01: break
+print(f'quality cut-offs at percentile {q}: {flag.mean():.2%} of {len(qtr)} training cattle flagged')
 def qbad(b, l): return b < Q['dark_below'] or b > Q['bright_above'] or l < Q['blur_below']
 te_cat = sample(list(np.where(is_cat)[0]), 300)
 real, syn = [], {'blur': [], 'dark': [], 'bright': []}
@@ -522,5 +540,6 @@ if CHOSEN:
     print('cattle false-reject by external source:', {s: f"{100 * v['rate']:.1f}% of {v['n']}" for s, v in r['cattle_false_reject_external'].items()})
     print('junk -> cattle by group:', {g: f'{100 * v:.0f}%' for g, v in r['junk_by_group'].items()})
     print('species recall:', {c: f'{100 * v:.0f}%' for c, v in r.get('species_recall', {}).items() if v == v})
+if len(REJ): print('rejected test cattle, what the gate called them:'); print(RT.to_string())
 print('quality:', json.dumps(QRES, default=float))
 print('encoder errors:', ERR)

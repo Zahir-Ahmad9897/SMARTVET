@@ -13,7 +13,7 @@
 #
 # **Compared:** MobileNetV4-Conv-S / -M (ImageNet, phone-size) + head; MobileCLIP + head; MobileCLIP zero-shot (prompts, no training) — v2 takes the first of MobileCLIP2-S0 / MobileCLIP-S0 / -S1 / MobileCLIP2-S2 / -S2 that open_clip has; CLIP ViT-B/32 zero-shot (**reference only, too big for the phone**); app 0.6 interim rule (SSDLite: no cow box + sure large other object -> reject).
 #
-# **Test sets:** cattle: internal test (by body region and disease) + the ext_test half of every external source (never trained on, cut-offs not fitted on it); buffalo: 2 animals never seen in training; other species and person/scene photos; **unseen junk** never used in training (12 animal classes, look-alike animals such as bison and deer, flowers, fruit, glacier, sea, synthetic documents / phone screens / blank and noise images).
+# **Test sets:** cattle: internal test (by body region and disease) + the ext_test half of every external source (never trained on, cut-offs not fitted on it); buffalo: 2 animals never seen in training; other species and person/scene photos; **unseen junk** never used in training (12 animal classes, look-alike animals antelope / deer / reindeer / okapi — v2 trains bison / rhino / hippo / boar as "other animal", so look-alike numbers are NOT comparable with v1, flowers, fruit, glacier, sea, synthetic documents / phone screens / blank and noise images).
 #
 # **Choice rule (fixed before results):** eligible = phone-size (ONNX <= 50 MB, estimated from parameters) AND cattle false-reject <= 2% on internal test AND <= 3% mean over external sources. Among eligible: lowest share of unseen junk + look-alikes + people sent to the cattle pack; within 1 point -> highest share of unseen junk rejected; within 2 points -> smaller model.
 #
@@ -97,10 +97,13 @@ for r in ext.itertuples():
     role, s = EXT_MAP[r.split_0]; add(r.path, 'cattle', str(r.source), role=role, split=s, disease=r.disease, ext=True)
 # C. 90 animals (Google images)
 A90 = {'cow': 'cattle', 'ox': 'cattle', 'goat': 'goat', 'sheep': 'sheep', 'horse': 'horse', 'donkey': 'donkey', 'pig': 'pig', 'dog': 'dog', 'cat': 'cat'}
-LOOK = ['bison', 'antelope', 'deer', 'reindeer', 'okapi', 'hippopotamus', 'rhinoceros', 'boar']
+# v2: v1 sent 21% of look-alikes to the cattle pack -> these 4 are TRAINED as other_animal; 4 different look-alikes stay test only (honest test)
+LOOK_TRAIN = ['bison', 'rhinoceros', 'hippopotamus', 'boar']
+LOOK = ['antelope', 'deer', 'reindeer', 'okapi']
 a90 = images(find_input('iamsouravbanerjee/animal-image-dataset-90-different-animals'))
 names = sorted({os.path.basename(os.path.dirname(p)).lower() for p in a90})
-rest = [n for n in names if n not in A90 and n not in LOOK]
+print('look-alikes trained:', [n for n in LOOK_TRAIN if n in names], '| look-alikes test only:', [n for n in LOOK if n in names])
+rest = [n for n in names if n not in A90 and n not in LOOK and n not in LOOK_TRAIN]
 HELD = sorted(random.Random(SEED).sample(rest, min(12, len(rest))))          # unseen animal classes: test only
 print('animal classes held out (never trained on):', HELD)
 for p in a90:

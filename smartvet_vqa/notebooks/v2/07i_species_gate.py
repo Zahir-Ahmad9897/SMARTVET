@@ -11,7 +11,7 @@
 #
 # **Decision (same code in the notebook, the tests and the phone, `smartvet/gate.py`):** class = arg-max of a small linear head (or zero-shot text similarity); accepted only if the photo is close enough to stored examples (16 centroids per class) of that class, else **unknown**. Cut-offs from validation photos: cattle keeps 99% (false-reject target 1%), other classes 95%.
 #
-# **Compared:** MobileNetV4-Conv-S / -M (ImageNet, phone-size) + head; MobileCLIP-S0 + head; MobileCLIP-S0 zero-shot (prompts, no training); CLIP ViT-B/32 zero-shot (**reference only, too big for the phone**); app 0.6 interim rule (SSDLite: no cow box + sure large other object -> reject).
+# **Compared:** MobileNetV4-Conv-S / -M (ImageNet, phone-size) + head; MobileCLIP + head; MobileCLIP zero-shot (prompts, no training) — v2 takes the first of MobileCLIP2-S0 / MobileCLIP-S0 / -S1 / MobileCLIP2-S2 / -S2 that open_clip has; CLIP ViT-B/32 zero-shot (**reference only, too big for the phone**); app 0.6 interim rule (SSDLite: no cow box + sure large other object -> reject).
 #
 # **Test sets:** cattle: internal test (by body region and disease) + the ext_test half of every external source (never trained on, cut-offs not fitted on it); buffalo: 2 animals never seen in training; other species and person/scene photos; **unseen junk** never used in training (12 animal classes, look-alike animals such as bison and deer, flowers, fruit, glacier, sea, synthetic documents / phone screens / blank and noise images).
 #
@@ -26,7 +26,7 @@
 
 # %% 1. Setup
 import os, sys, json, subprocess, time, glob, hashlib, shutil, zipfile, random
-subprocess.run('pip install -q timm open_clip_torch imagehash onnx onnxruntime kagglehub', shell=True)
+subprocess.run('pip install -q -U timm open_clip_torch && pip install -q imagehash onnx onnxruntime kagglehub', shell=True)
 subprocess.run('rm -rf /kaggle/working/SMARTVET', shell=True)
 subprocess.run(['git', 'clone', '--depth', '1', 'https://github.com/Zahir-Ahmad9897/SMARTVET', '/kaggle/working/SMARTVET'], check=True)
 ROOT = '/kaggle/working/SMARTVET/smartvet_vqa'
@@ -205,9 +205,14 @@ from smartvet.data.clean import phone_load
 ENC = {
     'mnv4_s': dict(kind='timm', name='mobilenetv4_conv_small.e2400_r224_in1k', px=224, phone=True),
     'mnv4_m': dict(kind='timm', name='mobilenetv4_conv_medium.e500_r256_in1k', px=256, phone=True),
-    'mobileclip_s0': dict(kind='clip', name=('MobileCLIP-S0', 'datacompdr'), px=256, phone=True),
     'clip_b32_ref': dict(kind='clip', name=('ViT-B-32', 'laion2b_s34b_b79k'), px=224, phone=False),
 }
+# MobileCLIP: v1 asked for MobileCLIP-S0, which this open_clip does not have -> take the first small one that exists
+MC_PREF = ['MobileCLIP2-S0', 'MobileCLIP-S0', 'MobileCLIP-S1', 'MobileCLIP2-S2', 'MobileCLIP-S2']
+AVAIL = open_clip.list_pretrained()
+MC = next(((n, t) for p in MC_PREF for n, t in AVAIL if n == p), None)
+print('MobileCLIP in this open_clip:', [x for x in AVAIL if 'mobileclip' in x[0].lower()], '-> using', MC)
+if MC: ENC['mobileclip'] = dict(kind='clip', name=MC, px=256, phone=True)
 class PhotoDS(Dataset):
     def __init__(self, paths, tf): self.p, self.tf = list(paths), tf
     def __len__(self): return len(self.p)
@@ -222,7 +227,9 @@ def build(name, dev):
     else:
         m, _, pre = open_clip.create_model_and_transforms(e['name'][0], pretrained=e['name'][1])
         m = m.eval().to(dev)
-        nz = [t for t in pre.transforms if isinstance(t, T.Normalize)][0]; mean, std = tuple(nz.mean), tuple(nz.std)
+        nz = [t for t in pre.transforms if isinstance(t, T.Normalize)]
+        mean, std = (tuple(nz[0].mean), tuple(nz[0].std)) if nz else ((0., 0., 0.), (1., 1., 1.))
+        size = getattr(m.visual, 'image_size', e['px']); e['px'] = int(size[0] if isinstance(size, (tuple, list)) else size)   # model's own input size
         tok = open_clip.get_tokenizer(e['name'][0]); feat = m.visual
     tf = T.Compose([T.Resize(e['px'], interpolation=T.InterpolationMode.BILINEAR), T.CenterCrop(e['px']), T.ToTensor(), T.Normalize(mean, std)])
     return m, feat, tf, tok, list(mean), list(std)

@@ -31,6 +31,8 @@ smartvet_min/
 │   ├── app/src/test/         JVM unit tests
 │   └── ci/phone_app.yml      CI copy; the live one is .github/workflows/ in the GitHub repo
 ├── tools/vet_review.html     static vet review tool (blind mode by default, ?blind=0 = old mode); reads/writes HF
+├── tools/vet_app/            phone page for the vet (tap only; part 1 blind, part 2 checks the AI): index.html, config.json (sign list, DRAFT),
+│                             build_pack.py, pull_labels.py, test_smoke.mjs, README.md; published by GitHub Pages at /SMARTVET/vet/
 ├── results/                  small result tables (CSV/JSON) and phone_test/ device reports
 ├── docs/                     README.md is the index; v2/ = SRS draft, module design, 03_frozen_architecture.md (strict conditions, wins over 02), 04_project_parts.md (8 parts: done / remaining, keep updated), device protocol;
 │                             superpowers/ = app design specs and plans; data/ = archived benchmark tables
@@ -64,7 +66,8 @@ smartvet_min/
 - Python tests: `python -m pytest -q tests` (from `smartvet_min/`). On 2026-12-03, pytest was not installed locally. Notebooks run these tests on Kaggle after cloning.
 - Notebooks: upload the `.ipynb` to Kaggle and run Save Version -> Save & Run All. Results go to HF `smartvet-sg-results/<nb folder>/`.
 - Android app: nothing is built locally. Push to GitHub, CI runs `gradle testDebugUnitTest` and `assembleDebug`, then publishes the release. On the phone, load the packs from the menu and run Settings -> Self-test.
-- Vet review: open `tools/vet_review.html` in a browser and give it an HF repo, zip and token.
+- Vet review on a computer: open `tools/vet_review.html` in a browser and give it an HF repo, zip and token.
+- Vet review on a phone: see `tools/vet_app/README.md`. Test: `node tools/vet_app/test_smoke.mjs`. Answers: `python tools/vet_app/pull_labels.py --repo <repo>` (writes `outputs/vet_labels/`).
 - Old portal: `cd smartvet-doctor-ui && pnpm install && pnpm dev`.
 
 ## Conventions

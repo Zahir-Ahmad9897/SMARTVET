@@ -47,6 +47,7 @@
   .sign .chip { flex:none; min-width:84px; padding:8px 10px; }
   .sign .chip.on[data-v="present"] { background:var(--warn); border-color:var(--warn); }
   .sign .chip.on[data-v="absent"] { background:var(--ok); border-color:var(--ok); }
+  .chip.sug::after { content:"AI"; font-size:10px; font-weight:700; margin-left:6px; padding:1px 5px; border-radius:6px; background:rgba(127,127,127,.28); vertical-align:middle; }
   .off { opacity:.35; pointer-events:none; }
   .small .chip { min-height:40px; font-weight:500; font-size:14px; }
   .small .chip.on { background:var(--bad); border-color:var(--bad); }
@@ -88,8 +89,8 @@
 //   #r=<HF repo>&k=<HF token for that repo only>&v=<rater name>[&t=datasets|models]
 // (#base=<url> = test mode: files are read from that folder, answers stay in this browser.)
 // Photos, manifest.json and config.json are read from the private Hugging Face repo; answers are saved there as
-// answers/<rater>/cNNN.json (50 photos per file). Nothing is typed. Part 1 (mode "blind") shows no AI answer;
-// part 2 (mode "check") shows the AI answer and the vet confirms or fixes it.
+// answers/<rater>/cNNN.json (50 photos per file). Nothing is typed. A photo of mode "check" opens with the AI suggestion
+// already selected (marked "AI"); the vet changes what is wrong and fills what the AI left open. Mode "blind" opens empty.
 const $ = id => document.getElementById(id);
 const LS = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -104,7 +105,7 @@ const LS = {
 })();
 const S = LS.get("vet_link", null);
 const CHUNK = 50;
-let cfg = null, items = [], mver = 0, done = {}, idx = 0, cur = null, fixing = false, only = null, t0 = 0;
+let cfg = null, items = [], mver = 0, done = {}, idx = 0, cur = null, only = null, t0 = 0;
 let NS = "", root = "", api = "", dirty = new Set(), rev = {}, saving = false, timer = null, since = 0, syncErr = "";
 
 const auth = () => (S && S.k) ? { Authorization: "Bearer " + S.k } : {};
@@ -144,7 +145,7 @@ function markDirty(n) {
   const c = Math.floor(n / CHUNK);
   dirty.add(c); rev[c] = (rev[c] || 0) + 1; LS.set(NS + "_dirty", [...dirty]);
   since++; clearTimeout(timer);
-  if (since >= 5) flush(); else timer = setTimeout(flush, 8000);
+  if (since >= 10) flush(); else timer = setTimeout(flush, 20000);      // every 10 photos, or after 20 s without a tap
   setSync();
 }
 async function flush(leaving) {
@@ -216,11 +217,10 @@ function render() {
   if (!it) return endScreen();
   if (!LS.get(NS + "_intro_" + it.mode, false)) return intro(it.mode);
   const prev = done[it.id];
-  cur = prev ? JSON.parse(JSON.stringify(prev)) : blank(it);
-  fixing = it.mode !== "check" || (!!prev && prev.action !== "confirmed");
+  cur = prev ? JSON.parse(JSON.stringify(prev)) : it.mode === "check" ? fromAI(it) : blank(it);
   t0 = performance.now();
   show(["photo", "form", "foot"]); head();
-  $("part").textContent = (it.mode === "check" ? "Part 2: check the AI" : "Part 1: no AI shown") + (prev ? " · answered" : "") + (only === "flag" ? " · flagged" : "");
+  $("part").textContent = (it.mode === "check" ? "AI suggestion filled in" : "No AI shown") + (prev ? " · answered" : "") + (only === "flag" ? " · flagged" : "");
   loadPhoto();
   for (let k = idx + 1; k <= idx + 3 && k < items.length; k++) imgUrl(items[k]).catch(() => {});
   draw(); $("form").scrollTop = 0;
@@ -231,41 +231,26 @@ function loadPhoto() {
   imgUrl(it).then(u => { if (items[idx] && items[idx].id === my) { im.src = u; $("tip").textContent = "tap to zoom"; } })
             .catch(() => { if (items[idx] && items[idx].id === my) $("tip").textContent = "photo did not load - check the internet, then tap here"; });
 }
-const chips = (g, opts, on) => `<div class="chips">` + opts.map(o =>
-  `<button type="button" class="chip${on(o.id) ? " on" : ""}" data-g="${g}" data-v="${esc(o.id)}">${esc(o.label)}</button>`).join("") + `</div>`;
-function aiCard(ai) {
-  const parts = (ai.regions || []).map(r => lab(cfg.regions, r)).join(", ") || "none";
-  const sg = Object.entries(ai.signs || {});
-  return `<div class="ai"><div class="lab">AI answer - is all of this right?</div><div class="dx">${esc(lab(cfg.diagnoses, ai.diagnosis))}</div>` +
-    `<p>Parts seen: <b>${esc(parts)}</b></p>` +
-    (sg.length ? `<ul>` + sg.map(([s, v]) => `<li class="${v === "present" ? "p" : "a"}">${esc(cfg.signs[s] || s)}: ${v === "present" ? "PRESENT" : "absent"}</li>`).join("") + `</ul>` : "") +
-    `<p>Photo quality: <b>${esc(lab(cfg.quality, ai.quality))}</b></p></div>`;
-}
+const chips = (g, opts, on, sug) => `<div class="chips">` + opts.map(o =>
+  `<button type="button" class="chip${on(o.id) ? " on" : ""}${sug && sug(o.id) ? " sug" : ""}" data-g="${g}" data-v="${esc(o.id)}">${esc(o.label)}</button>`).join("") + `</div>`;
 function draw() {
-  const it = items[idx], miss = missing(), rej = !!cur.reject;
+  const it = items[idx], miss = missing(), rej = !!cur.reject, ai = it.mode === "check" ? fromAI(it) : null;
   let h = "";
-  if (it.mode === "check" && !fixing) h = aiCard(it.ai);
-  else {
-    if (it.mode === "check") h += `<p class="note">Change what the AI got wrong, then save.</p>`;
-    h += `<div class="${rej ? "off" : ""}">`;
-    h += `<h2>Parts you can see clearly <small>(tap all)</small></h2>` + chips("regions", cfg.regions, v => cur.regions.includes(v));
-    h += `<h2>Your diagnosis</h2>` + chips("diagnosis", cfg.diagnoses, v => cur.diagnosis === v);
-    if (!noSigns()) {
-      const sg = asked();
-      if (sg.length) h += `<h2>Signs in this photo</h2>` + sg.map(s =>
-        `<div class="sign"><span>${esc(cfg.signs[s] || s)}</span>` +
-        ["present", "absent"].map(v => `<button type="button" class="chip${cur.signs[s] === v ? " on" : ""}" data-g="sign" data-s="${esc(s)}" data-v="${v}">${v === "present" ? "Present" : "Absent"}</button>`).join("") + `</div>`).join("");
-      h += `<h2>Photo quality</h2>` + chips("quality", cfg.quality, v => cur.quality === v);
-    }
-    h += `</div><h2>Cannot use this photo?</h2><div class="small">` + chips("reject", cfg.reject, v => cur.reject === v) + `</div>`;
+  if (ai) h += `<p class="note"><b>The AI suggestion is filled in</b> (marked AI). Check every line and change what is wrong.</p>`;
+  h += `<div class="${rej ? "off" : ""}">`;
+  h += `<h2>Parts you can see clearly <small>(tap all)</small></h2>` + chips("regions", cfg.regions, v => cur.regions.includes(v), ai && (v => ai.regions.includes(v)));
+  h += `<h2>Your diagnosis</h2>` + chips("diagnosis", cfg.diagnoses, v => cur.diagnosis === v, ai && (v => ai.diagnosis === v));
+  if (!noSigns()) {
+    const sg = asked();
+    if (sg.length) h += `<h2>Signs in this photo</h2>` + sg.map(s =>
+      `<div class="sign"><span>${esc(cfg.signs[s] || s)}</span>` +
+      ["present", "absent"].map(v => `<button type="button" class="chip${cur.signs[s] === v ? " on" : ""}${ai && ai.signs[s] === v ? " sug" : ""}" data-g="sign" data-s="${esc(s)}" data-v="${v}">${v === "present" ? "Present" : "Absent"}</button>`).join("") + `</div>`).join("");
+    h += `<h2>Photo quality</h2>` + chips("quality", cfg.quality, v => cur.quality === v, ai && (v => ai.quality === v));
   }
+  h += `</div><h2>Cannot use this photo?</h2><div class="small">` + chips("reject", cfg.reject, v => cur.reject === v) + `</div>`;
   $("form").innerHTML = h;
-  const f = $("foot");
-  if (it.mode === "check" && !fixing)
-    f.innerHTML = `<button data-a="back">&#9664;</button><button class="alt" data-a="fix">Fix it</button><button class="main" data-a="ok">&#10003; All correct</button>`;
-  else
-    f.innerHTML = `<button data-a="back">&#9664;</button><button data-a="flag" class="${cur.flag ? "on" : ""}">&#9873;</button>` +
-      `<button class="main" data-a="save" ${miss ? "disabled" : ""}>${miss ? "Still needed: " + miss : rej ? "Save as not usable &#9654;" : "Save &amp; next &#9654;"}</button>`;
+  $("foot").innerHTML = `<button data-a="back">&#9664;</button><button data-a="flag" class="${cur.flag ? "on" : ""}">&#9873;</button>` +
+    `<button class="main" data-a="save" ${miss ? "disabled" : ""}>${miss ? "Still needed: " + miss : rej ? "Save as not usable &#9654;" : "Save &amp; next &#9654;"}</button>`;
 }
 $("form").addEventListener("click", e => {
   const b = e.target.closest("[data-g]"); if (!b) return;
@@ -283,14 +268,13 @@ $("foot").addEventListener("click", e => {
   const a = b.dataset.a, it = items[idx];
   if (a === "back") { if (idx > 0) { idx--; render(); } }
   else if (a === "flag") { cur.flag = !cur.flag; draw(); }
-  else if (a === "fix") { cur = fromAI(it); fixing = true; draw(); }
-  else if (a === "ok") { cur = fromAI(it); save("confirmed"); }
   else if (a === "save") {
     if (it.mode !== "check") return save("labelled");
-    const x = fromAI(it), same = !cur.reject && x.diagnosis === cur.diagnosis && x.quality === cur.quality &&
-      JSON.stringify([...x.regions].sort()) === JSON.stringify([...cur.regions].sort()) &&
-      JSON.stringify(Object.entries(x.signs).sort()) === JSON.stringify(Object.entries(cur.signs).sort());
-    save(same ? "confirmed" : "edited");
+    // "edited" = the vet changed or removed something the AI suggested; filling what the AI left open is not an edit
+    const x = fromAI(it), set = l => JSON.stringify([...l].sort());
+    const changed = x.diagnosis !== cur.diagnosis || (!!x.quality && x.quality !== cur.quality) ||
+      (x.regions.length > 0 && set(x.regions) !== set(cur.regions)) || Object.entries(x.signs).some(([sg, v]) => cur.signs[sg] !== v);
+    save(changed ? "edited" : "confirmed");
   }
 });
 function save(action) {
@@ -318,10 +302,13 @@ function screen(html) { show(["screen"]); $("screen").innerHTML = html; head(); 
 function intro(mode) {
   const n = items.filter(x => x.mode === mode).length;
   screen(mode === "check" ?
-    `<h1>Part 2: check the AI (${n} photos)</h1><ul><li>Each photo shows the AI answer.</li><li>Tap <b>All correct</b> only if every line is right.</li>` +
-    `<li>If anything is wrong, tap <b>Fix it</b> and change it.</li><li>Some AI answers are wrong on purpose, so please look at each photo.</li></ul>` +
-    `<button class="big" id="go">Start part 2</button>` :
-    `<h1>Part 1: your own answer (${n} photos)</h1><ul><li>No AI answer is shown. Nothing is filled in for you.</li>` +
+    `<h1>Review the AI suggestion (${n} photos)</h1><ul><li>Each photo opens with the AI suggestion already selected (marked <b>AI</b>).</li>` +
+    `<li>Please look at the photo and change anything that is wrong. Tap the photo to zoom.</li>` +
+    `<li>What the AI left open (for example the photo quality) you tap yourself.</li>` +
+    `<li>A few suggestions are wrong on purpose, so every photo needs a look.</li>` +
+    `<li>Answers save by themselves. You can stop at any time and continue later from the same link.</li></ul>` +
+    `<button class="big" id="go">Start</button>` :
+    `<h1>Your own answer (${n} photos)</h1><ul><li>No AI answer is shown. Nothing is filled in for you.</li>` +
     `<li>For each photo tap: the parts you can see clearly, your diagnosis, each sign (present or absent), and the photo quality.</li>` +
     `<li>Tap the photo to zoom.</li><li>Answers save by themselves. You can stop at any time and continue later from the same link.</li></ul>` +
     `<button class="big" id="go">Start</button>`);

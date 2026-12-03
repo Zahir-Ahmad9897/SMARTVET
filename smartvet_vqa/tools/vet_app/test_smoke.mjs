@@ -1,7 +1,7 @@
 // Smoke test of the vet page in a real headless browser (Edge or Chrome), with made-up photos and a fake Hugging Face.
 //   node tools/vet_app/test_smoke.mjs            (set BROWSER=<path to msedge.exe / chrome> if it is not found)
 // Checks: the key leaves the address bar, part 1 (blind) cannot be saved until every answer is tapped, reject,
-// part 2 (AI shown) confirm and fix, and the save request sent to Hugging Face.
+// AI-suggested photos (pre-selected, editable, open answers still required), and the save request sent to Hugging Face.
 import { spawn } from "node:child_process";
 import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import os from "node:os";
 import { fileURLToPath } from "node:url";
@@ -13,7 +13,7 @@ const cfg = fs.readFileSync(path.join(here, "config.json"), "utf8");
 const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==", "base64");
 const manifest = JSON.stringify({ version: 3, items: [
   { n: 0, id: "a", img: "img/a.jpg", mode: "blind" }, { n: 1, id: "b", img: "img/b.jpg", mode: "blind" },
-  { n: 2, id: "c", img: "img/c.jpg", mode: "check", ai: { diagnosis: "LSD", regions: ["skin"], quality: "fair", signs: { skin_nodules: "present", skin_crusts_scabs: "absent", skin_ulcer_necrosis: "absent", hair_loss: "absent", swollen_lymph_nodes: "absent" } } },
+  { n: 2, id: "c", img: "img/c.jpg", mode: "check", ai: { diagnosis: "LSD", regions: ["skin"], quality: "", signs: { skin_nodules: "present", skin_crusts_scabs: "absent", skin_ulcer_necrosis: "absent", hair_loss: "absent" } } },
   { n: 3, id: "d", img: "img/d.jpg", mode: "check", ai: { diagnosis: "FMD", regions: ["mouth"], quality: "good", signs: { mouth_vesicles: "present", mouth_erosions: "present", drooling_saliva: "absent", nasal_discharge: "absent" } } }] });
 const server = http.createServer((q, s) => {
   const u = q.url.split("?")[0];
@@ -64,11 +64,18 @@ try {
   ok((await main()).startsWith("on:"), "save is enabled when everything is answered");
   await tap("#foot .main"); await wait(`document.querySelector("#count").textContent.startsWith("1 /")`, "first photo saved");
   await tap(`[data-g="reject"][data-v="not_cattle"]`); ok((await main()).includes("not usable"), "reject enables save"); await tap("#foot .main");
-  await wait(`!!document.querySelector("#go")`, "part 2 intro"); await tap("#go");
-  await wait(`!!document.querySelector(".ai")`, "AI card shown");
-  ok((await ev(`document.querySelector(".ai").textContent`)).includes("Lumpy skin"), "check photo shows the AI diagnosis");
-  await tap(`[data-a="ok"]`); await wait(`document.querySelector("#count").textContent.startsWith("3 /")`, "confirm saved");
-  await tap(`[data-a="fix"]`); await tap(`[data-g="diagnosis"][data-v="Healthy"]`); await tap("#foot .main");
+  await wait(`!!document.querySelector("#go")`, "AI review intro");
+  ok((await ev(`document.querySelector("#screen").textContent`)).includes("wrong on purpose"), "intro says that some suggestions are wrong on purpose");
+  await tap("#go"); await wait(`!!document.querySelector("#form .note")`, "AI photo shown");
+  ok(await ev(`document.querySelector('[data-g="diagnosis"][data-v="LSD"]').className.includes("on") && document.querySelector('[data-g="diagnosis"][data-v="LSD"]').className.includes("sug")`), "AI diagnosis is pre-selected and marked AI");
+  ok(await ev(`document.querySelector('[data-g="sign"][data-s="skin_nodules"][data-v="present"]').className.includes("on")`), "AI signs are pre-selected");
+  ok((await main()).includes("1 sign"), "a sign the AI left open must still be tapped");
+  await tap(`[data-g="sign"][data-s="swollen_lymph_nodes"][data-v="absent"]`);
+  ok((await main()).includes("photo quality"), "photo quality is not pre-filled when the AI has none");
+  await tap(`[data-g="quality"][data-v="fair"]`); await tap("#foot .main");
+  await wait(`document.querySelector("#count").textContent.startsWith("3 /")`, "accepted suggestion saved");
+  ok((await main()).startsWith("on:"), "a complete AI suggestion can be saved with one tap");
+  await tap(`[data-g="diagnosis"][data-v="Healthy"]`); await tap("#foot .main");
   await wait(`document.querySelector("#screen").textContent.includes("All photos are done")`, "end screen");
   await ev(`flush()`); await wait(`window.__commits.length > 0 && !saving`, "save request sent");
   const d = await ev(`(()=>{ const c = window.__commits[window.__commits.length-1]; const lines = c.body.split("\\n").map(JSON.parse);
@@ -77,8 +84,8 @@ try {
   ok(d.path === "answers/vetA/c000.json", "answers go to answers/<rater>/c000.json");
   ok(d.ans.a.action === "labelled" && d.ans.a.signs.skin_nodules === "present" && d.ans.a.regions[0] === "skin" && d.ans.a.mv === 3, "blind answer stored");
   ok(d.ans.b.action === "rejected" && d.ans.b.reject === "not_cattle" && !d.ans.b.diagnosis, "rejected photo stored without labels");
-  ok(d.ans.c.action === "confirmed" && d.ans.c.diagnosis === "LSD", "confirmed AI answer stored");
-  ok(d.ans.d.action === "edited" && d.ans.d.diagnosis === "Healthy" && d.ans.d.signs.mouth_vesicles === "present", "fixed AI answer stored as edited");
+  ok(d.ans.c.action === "confirmed" && d.ans.c.diagnosis === "LSD" && d.ans.c.quality === "fair" && d.ans.c.signs.swollen_lymph_nodes === "absent", "accepted AI suggestion stored as confirmed, plus the answers the vet added");
+  ok(d.ans.d.action === "edited" && d.ans.d.diagnosis === "Healthy" && d.ans.d.signs.mouth_vesicles === "present", "changed AI suggestion stored as edited");
   ok(d.sync.includes("saved"), "status shows saved");
   ok(errors.length === 0, "no script errors" + (errors.length ? ": " + errors.join(" | ") : ""));
   fs.writeFileSync(path.join(prof, "answers.json"), JSON.stringify(d.ans));

@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<title>SmartVet vet check</title>
+<style>
+  :root { --bg:#f4f6f3; --panel:#fff; --line:#dfe5dd; --text:#1f2a24; --mute:#66726a; --brand:#0f766e; --brand2:#14b8a6;
+          --ok:#15803d; --warn:#b45309; --bad:#b91c1c; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { height:100%; }
+  body { margin:0; font:16px/1.4 system-ui, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text);
+         display:flex; flex-direction:column; overscroll-behavior:none; }
+  header { background:var(--brand); color:#fff; padding:8px 12px; padding-top:calc(8px + env(safe-area-inset-top)); }
+  .top { display:flex; align-items:center; gap:10px; font-size:14px; }
+  .top b { font-size:16px; }
+  .top .grow { flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; opacity:.9; }
+  .sync { font-size:12px; padding:2px 8px; border-radius:99px; border:1px solid #ffffff66; white-space:nowrap; }
+  .sync.bad { background:#fff; color:var(--bad); border-color:#fff; font-weight:600; }
+  #menu { background:none; border:0; color:#fff; font-size:22px; line-height:1; padding:4px 6px; }
+  .bar { height:6px; background:#ffffff33; border-radius:99px; overflow:hidden; margin-top:6px; }
+  .bar > div { height:100%; width:0; background:#a7f3d0; transition:width .3s; }
+  #photo { background:#111; height:42vh; min-height:200px; overflow:hidden; position:relative; flex:none; touch-action:pan-x pan-y; }
+  #photo img { width:100%; height:100%; object-fit:contain; display:block; }
+  #photo.zoom { overflow:auto; }
+  #photo.zoom img { width:280%; height:auto; object-fit:unset; }
+  #photo .tip { position:absolute; right:8px; bottom:8px; font-size:12px; color:#fff; background:#0009; padding:2px 8px; border-radius:99px; pointer-events:none; }
+  #photo.zoom .tip { position:sticky; float:right; }
+  #photo .msg { color:#fff; padding:20px; text-align:center; }
+  #form { flex:1; overflow-y:auto; padding:10px 12px 16px; -webkit-overflow-scrolling:touch; }
+  h2 { font-size:13px; margin:14px 0 6px; color:var(--mute); text-transform:uppercase; letter-spacing:.04em; font-weight:700; }
+  h2 small { text-transform:none; letter-spacing:0; font-weight:400; }
+  h2.miss { color:var(--bad); }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { flex:1 1 auto; min-height:48px; padding:8px 14px; font:inherit; font-weight:600; color:var(--text); background:var(--panel);
+          border:2px solid var(--line); border-radius:12px; }
+  .chip.on { background:var(--brand); border-color:var(--brand); color:#fff; }
+  .sign { display:flex; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid var(--line); }
+  .sign span { flex:1; }
+  .sign .chip { flex:none; min-width:84px; padding:8px 10px; }
+  .sign .chip.on[data-v="present"] { background:var(--warn); border-color:var(--warn); }
+  .sign .chip.on[data-v="absent"] { background:var(--ok); border-color:var(--ok); }
+  .off { opacity:.35; pointer-events:none; }
+  .small .chip { min-height:40px; font-weight:500; font-size:14px; }
+  .small .chip.on { background:var(--bad); border-color:var(--bad); }
+  .ai { background:var(--panel); border:2px solid var(--brand2); border-radius:14px; padding:12px 14px; margin-top:6px; }
+  .ai .lab { font-size:12px; color:var(--mute); text-transform:uppercase; letter-spacing:.04em; font-weight:700; }
+  .ai .dx { font-size:26px; font-weight:800; margin:2px 0 8px; }
+  .ai p { margin:6px 0; }
+  .ai ul { margin:4px 0 6px; padding-left:20px; }
+  .ai li.p { font-weight:700; color:var(--warn); }
+  .ai li.a { color:var(--mute); }
+  .note { background:#fef3c7; border-radius:10px; padding:8px 12px; margin:6px 0 0; font-size:14px; }
+  footer { display:flex; gap:8px; padding:8px 12px; padding-bottom:calc(8px + env(safe-area-inset-bottom)); background:var(--panel); border-top:1px solid var(--line); }
+  footer button { min-height:54px; border-radius:14px; border:2px solid var(--line); background:var(--panel); font:inherit; font-weight:700; color:var(--text); padding:0 14px; }
+  footer .main { flex:1; background:var(--ok); border-color:var(--ok); color:#fff; font-size:17px; }
+  footer .main:disabled { background:#e7ebe6; border-color:#e7ebe6; color:var(--mute); font-size:14px; font-weight:600; }
+  footer .alt { flex:1; }
+  footer .on { background:#fef3c7; border-color:var(--warn); }
+  .screen { flex:1; overflow-y:auto; padding:22px 18px; }
+  .screen h1 { font-size:22px; margin:0 0 10px; }
+  .screen li { margin:8px 0; }
+  .big { display:block; width:100%; min-height:56px; margin-top:16px; border:0; border-radius:14px; background:var(--brand); color:#fff; font:inherit; font-size:18px; font-weight:700; }
+  .plain { display:block; width:100%; min-height:48px; margin-top:10px; border:2px solid var(--line); border-radius:14px; background:var(--panel); font:inherit; font-weight:600; color:var(--text); }
+  .hide { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><b id="count">SmartVet</b><span class="grow" id="part"></span><span class="sync" id="sync"></span><button id="menu" aria-label="Menu">&#9776;</button></div>
+  <div class="bar"><div id="bar"></div></div>
+</header>
+<div id="photo" class="hide"><img id="img" alt="Photo to label"><span class="tip" id="tip">tap to zoom</span></div>
+<div id="form" class="hide"></div>
+<div id="screen" class="screen"><h1>Loading...</h1></div>
+<footer id="foot" class="hide"></footer>
+
+<script>
+"use strict";
+// SmartVet vet labelling page. Opened by one link that carries the settings after "#":
+//   #r=<HF repo>&k=<HF token for that repo only>&v=<rater name>[&t=datasets|models]
+// (#base=<url> = test mode: files are read from that folder, answers stay in this browser.)
+// Photos, manifest.json and config.json are read from the private Hugging Face repo; answers are saved there as
+// answers/<rater>/cNNN.json (50 photos per file). Nothing is typed. Part 1 (mode "blind") shows no AI answer;
+// part 2 (mode "check") shows the AI answer and the vet confirms or fixes it.
+const $ = id => document.getElementById(id);
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+(function readLink() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get("r") || h.get("base")) {
+    LS.set("vet_link", { r: h.get("r") || "", k: h.get("k") || "", v: (h.get("v") || "vet1").replace(/[^A-Za-z0-9_-]/g, ""),
+                         t: h.get("t") === "models" ? "models" : "datasets", base: h.get("base") || "" });
+    history.replaceState(null, "", location.pathname + location.search);     // the key leaves the address bar
+  }
+})();
+const S = LS.get("vet_link", null);
+const CHUNK = 50;
+let cfg = null, items = [], mver = 0, done = {}, idx = 0, cur = null, fixing = false, only = null, t0 = 0;
+let NS = "", root = "", api = "", dirty = new Set(), rev = {}, saving = false, timer = null, since = 0, syncErr = "";
+
+const auth = () => (S && S.k) ? { Authorization: "Bearer " + S.k } : {};
+async function getJSON(p) {
+  const r = await fetch(root + p, { headers: auth(), cache: "no-store" });
+  if (!r.ok) { const e = new Error(p + ": HTTP " + r.status); e.status = r.status; throw e; }
+  return r.json();
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const lab = (list, id) => { const o = list.find(x => x.id === id); return o ? o.label : id; };
+function b64(s) { const u = new TextEncoder().encode(s); let o = ""; for (let i = 0; i < u.length; i += 8192) o += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(o); }
+
+// ---------- photos (kept on the phone after the first load) ----------
+const urls = new Map();
+async function imgUrl(it) {
+  if (urls.has(it.id)) return urls.get(it.id);
+  const u = root + it.img; let resp = null, c = null;
+  try { c = await caches.open("vet-img-v1"); resp = await c.match(u); } catch (e) {}
+  if (!resp) {
+    resp = await fetch(u, { headers: auth() });
+    if (!resp.ok) throw new Error("photo: HTTP " + resp.status);
+    if (c) try { await c.put(u, resp.clone()); } catch (e) {}
+  }
+  const url = URL.createObjectURL(await resp.blob());
+  urls.set(it.id, url);
+  if (urls.size > 12) { const k = urls.keys().next().value; URL.revokeObjectURL(urls.get(k)); urls.delete(k); }
+  return url;
+}
+
+// ---------- saving to Hugging Face ----------
+function setSync() {
+  const el = $("sync");
+  el.className = "sync" + (syncErr ? " bad" : "");
+  el.textContent = S.base ? "test mode" : syncErr ? syncErr : saving ? "saving..." : dirty.size ? "not saved yet" : "saved ✓";
+}
+function markDirty(n) {
+  const c = Math.floor(n / CHUNK);
+  dirty.add(c); rev[c] = (rev[c] || 0) + 1; LS.set(NS + "_dirty", [...dirty]);
+  since++; clearTimeout(timer);
+  if (since >= 5) flush(); else timer = setTimeout(flush, 8000);
+  setSync();
+}
+async function flush(leaving) {
+  if (S.base || !dirty.size || saving) return;
+  saving = true; since = 0; clearTimeout(timer); setSync();
+  const ks = [...dirty], seen = {}; ks.forEach(c => seen[c] = rev[c] || 0);
+  const lines = [{ key: "header", value: { summary: `vet answers ${S.v}: ${Object.keys(done).length} photos` } }];
+  for (const c of ks) {
+    const o = {};
+    for (const a of Object.values(done)) if (Math.floor(a.n / CHUNK) === c) o[a.id] = a;
+    lines.push({ key: "file", value: { path: `answers/${S.v}/c${String(c).padStart(3, "0")}.json`, content: b64(JSON.stringify(o)), encoding: "base64" } });
+  }
+  const body = lines.map(x => JSON.stringify(x)).join("\n");
+  try {
+    const r = await fetch(api + "/commit/main", { method: "POST", headers: { ...auth(), "Content-Type": "application/x-ndjson" },
+                                                  body, keepalive: !!leaving && body.length < 60000 });
+    if (!r.ok) { const e = new Error("HTTP " + r.status); e.status = r.status; throw e; }
+    ks.forEach(c => { if ((rev[c] || 0) === seen[c]) dirty.delete(c); });
+    LS.set(NS + "_dirty", [...dirty]); syncErr = "";
+  } catch (e) {
+    syncErr = (e.status === 401 || e.status === 403) ? "link expired" : navigator.onLine === false ? "offline - kept on phone" : "not saved - will retry";
+    timer = setTimeout(flush, 30000);
+  }
+  saving = false; setSync();
+  if (!syncErr && dirty.size) timer = setTimeout(flush, 2000);
+}
+async function pullRemote() {              // answers saved earlier (also from another phone) come back
+  if (S.base) return;
+  const r = await fetch(`${api}/tree/main/answers/${S.v}`, { headers: auth() });
+  if (!r.ok) return;
+  for (const f of await r.json()) {
+    if (f.type !== "file" || !/\.json$/.test(f.path)) continue;
+    const o = await getJSON(f.path);
+    for (const [id, a] of Object.entries(o)) if (!done[id] || (a.t || 0) > (done[id].t || 0)) done[id] = a;
+  }
+  LS.set(NS + "_done", done);
+}
+addEventListener("online", () => flush());
+document.addEventListener("visibilitychange", () => { if (document.hidden) flush(true); });
+addEventListener("pagehide", () => flush(true));
+
+// ---------- one photo ----------
+const blank = it => ({ id: it.id, n: it.n, mode: it.mode, reject: "", regions: [], diagnosis: "", quality: "", signs: {}, flag: false });
+const fromAI = it => ({ ...blank(it), regions: [...(it.ai.regions || [])], diagnosis: it.ai.diagnosis || "", quality: it.ai.quality || "", signs: { ...(it.ai.signs || {}) } });
+const asked = () => [...new Set(cfg.regions.filter(r => cur.regions.includes(r.id)).flatMap(r => r.signs))];
+const noSigns = () => cur.diagnosis === "unsure" && !cfg.signs_when_unsure;
+function missing() {
+  if (cur.reject) return "";
+  if (!cur.regions.length) return "which parts you can see";
+  if (!cur.diagnosis) return "the diagnosis";
+  if (noSigns()) return "";
+  const left = asked().filter(s => !cur.signs[s]).length;
+  if (left) return left + (left === 1 ? " sign" : " signs");
+  if (!cur.quality) return "the photo quality";
+  return "";
+}
+const answered = k => !!done[items[k].id];
+const wanted = k => only === "flag" ? !!(done[items[k].id] && done[items[k].id].flag) : !answered(k);
+function nextIndex(from) { for (let k = from; k < items.length; k++) if (wanted(k)) return k; return -1; }
+
+function show(which) { for (const id of ["photo", "form", "foot", "screen"]) $(id).classList.toggle("hide", !which.includes(id)); }
+function head() {
+  const n = Object.keys(done).length;
+  $("count").textContent = items.length ? `${n} / ${items.length}` : "SmartVet";
+  $("bar").style.width = items.length ? (100 * n / items.length) + "%" : "0";
+}
+function render() {
+  const it = items[idx];
+  if (!it) return endScreen();
+  if (!LS.get(NS + "_intro_" + it.mode, false)) return intro(it.mode);
+  const prev = done[it.id];
+  cur = prev ? JSON.parse(JSON.stringify(prev)) : blank(it);
+  fixing = it.mode !== "check" || (!!prev && prev.action !== "confirmed");
+  t0 = performance.now();
+  show(["photo", "form", "foot"]); head();
+  $("part").textContent = (it.mode === "check" ? "Part 2: check the AI" : "Part 1: no AI shown") + (prev ? " · answered" : "") + (only === "flag" ? " · flagged" : "");
+  loadPhoto();
+  for (let k = idx + 1; k <= idx + 3 && k < items.length; k++) imgUrl(items[k]).catch(() => {});
+  draw(); $("form").scrollTop = 0;
+}
+function loadPhoto() {
+  const it = items[idx], ph = $("photo"), im = $("img"), my = it.id;
+  ph.classList.remove("zoom"); im.removeAttribute("src"); $("tip").textContent = "loading photo...";
+  imgUrl(it).then(u => { if (items[idx] && items[idx].id === my) { im.src = u; $("tip").textContent = "tap to zoom"; } })
+            .catch(() => { if (items[idx] && items[idx].id === my) $("tip").textContent = "photo did not load - check the internet, then tap here"; });
+}
+const chips = (g, opts, on) => `<div class="chips">` + opts.map(o =>
+  `<button type="button" class="chip${on(o.id) ? " on" : ""}" data-g="${g}" data-v="${esc(o.id)}">${esc(o.label)}</button>`).join("") + `</div>`;
+function aiCard(ai) {
+  const parts = (ai.regions || []).map(r => lab(cfg.regions, r)).join(", ") || "none";
+  const sg = Object.entries(ai.signs || {});
+  return `<div class="ai"><div class="lab">AI answer - is all of this right?</div><div class="dx">${esc(lab(cfg.diagnoses, ai.diagnosis))}</div>` +
+    `<p>Parts seen: <b>${esc(parts)}</b></p>` +
+    (sg.length ? `<ul>` + sg.map(([s, v]) => `<li class="${v === "present" ? "p" : "a"}">${esc(cfg.signs[s] || s)}: ${v === "present" ? "PRESENT" : "absent"}</li>`).join("") + `</ul>` : "") +
+    `<p>Photo quality: <b>${esc(lab(cfg.quality, ai.quality))}</b></p></div>`;
+}
+function draw() {
+  const it = items[idx], miss = missing(), rej = !!cur.reject;
+  let h = "";
+  if (it.mode === "check" && !fixing) h = aiCard(it.ai);
+  else {
+    if (it.mode === "check") h += `<p class="note">Change what the AI got wrong, then save.</p>`;
+    h += `<div class="${rej ? "off" : ""}">`;
+    h += `<h2>Parts you can see clearly <small>(tap all)</small></h2>` + chips("regions", cfg.regions, v => cur.regions.includes(v));
+    h += `<h2>Your diagnosis</h2>` + chips("diagnosis", cfg.diagnoses, v => cur.diagnosis === v);
+    if (!noSigns()) {
+      const sg = asked();
+      if (sg.length) h += `<h2>Signs in this photo</h2>` + sg.map(s =>
+        `<div class="sign"><span>${esc(cfg.signs[s] || s)}</span>` +
+        ["present", "absent"].map(v => `<button type="button" class="chip${cur.signs[s] === v ? " on" : ""}" data-g="sign" data-s="${esc(s)}" data-v="${v}">${v === "present" ? "Present" : "Absent"}</button>`).join("") + `</div>`).join("");
+      h += `<h2>Photo quality</h2>` + chips("quality", cfg.quality, v => cur.quality === v);
+    }
+    h += `</div><h2>Cannot use this photo?</h2><div class="small">` + chips("reject", cfg.reject, v => cur.reject === v) + `</div>`;
+  }
+  $("form").innerHTML = h;
+  const f = $("foot");
+  if (it.mode === "check" && !fixing)
+    f.innerHTML = `<button data-a="back">&#9664;</button><button class="alt" data-a="fix">Fix it</button><button class="main" data-a="ok">&#10003; All correct</button>`;
+  else
+    f.innerHTML = `<button data-a="back">&#9664;</button><button data-a="flag" class="${cur.flag ? "on" : ""}">&#9873;</button>` +
+      `<button class="main" data-a="save" ${miss ? "disabled" : ""}>${miss ? "Still needed: " + miss : rej ? "Save as not usable &#9654;" : "Save &amp; next &#9654;"}</button>`;
+}
+$("form").addEventListener("click", e => {
+  const b = e.target.closest("[data-g]"); if (!b) return;
+  const g = b.dataset.g, v = b.dataset.v;
+  if (g === "regions") {
+    if (v === "other") cur.regions = cur.regions.includes("other") ? [] : ["other"];
+    else { cur.regions = cur.regions.filter(r => r !== "other"); cur.regions = cur.regions.includes(v) ? cur.regions.filter(r => r !== v) : [...cur.regions, v]; }
+    const keep = asked(); for (const s of Object.keys(cur.signs)) if (!keep.includes(s)) delete cur.signs[s];
+  } else if (g === "sign") cur.signs[b.dataset.s] = v;
+  else cur[g] = cur[g] === v && g === "reject" ? "" : v;
+  const top = $("form").scrollTop; draw(); $("form").scrollTop = top;
+});
+$("foot").addEventListener("click", e => {
+  const b = e.target.closest("[data-a]"); if (!b || b.disabled) return;
+  const a = b.dataset.a, it = items[idx];
+  if (a === "back") { if (idx > 0) { idx--; render(); } }
+  else if (a === "flag") { cur.flag = !cur.flag; draw(); }
+  else if (a === "fix") { cur = fromAI(it); fixing = true; draw(); }
+  else if (a === "ok") { cur = fromAI(it); save("confirmed"); }
+  else if (a === "save") {
+    if (it.mode !== "check") return save("labelled");
+    const x = fromAI(it), same = !cur.reject && x.diagnosis === cur.diagnosis && x.quality === cur.quality &&
+      JSON.stringify([...x.regions].sort()) === JSON.stringify([...cur.regions].sort()) &&
+      JSON.stringify(Object.entries(x.signs).sort()) === JSON.stringify(Object.entries(cur.signs).sort());
+    save(same ? "confirmed" : "edited");
+  }
+});
+function save(action) {
+  const it = items[idx], old = done[it.id];
+  const a = { ...cur, action, mv: mver, sec: Math.min(900, Math.round((performance.now() - t0) / 1000) + ((old && old.sec) || 0)), t: Date.now() };
+  if (a.reject) { a.action = "rejected"; a.regions = []; a.diagnosis = ""; a.quality = ""; a.signs = {}; }
+  else if (noSigns()) { a.signs = {}; a.quality = ""; }
+  done[it.id] = a; LS.set(NS + "_done", done); markDirty(it.n);
+  const k = nextIndex(idx + 1);
+  idx = k >= 0 ? k : (only ? idx + 1 : nextIndex(0));
+  if (idx < 0 || idx >= items.length) { idx = items.length; }
+  render();
+}
+$("photo").addEventListener("click", e => {
+  const ph = $("photo"), im = $("img");
+  if (!im.getAttribute("src")) { loadPhoto(); return; }
+  if (ph.classList.contains("zoom")) { ph.classList.remove("zoom"); return; }
+  const r = ph.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+  ph.classList.add("zoom");
+  ph.scrollLeft = fx * ph.scrollWidth - r.width / 2; ph.scrollTop = fy * ph.scrollHeight - r.height / 2;
+});
+
+// ---------- other screens ----------
+function screen(html) { show(["screen"]); $("screen").innerHTML = html; head(); }
+function intro(mode) {
+  const n = items.filter(x => x.mode === mode).length;
+  screen(mode === "check" ?
+    `<h1>Part 2: check the AI (${n} photos)</h1><ul><li>Each photo shows the AI answer.</li><li>Tap <b>All correct</b> only if every line is right.</li>` +
+    `<li>If anything is wrong, tap <b>Fix it</b> and change it.</li><li>Some AI answers are wrong on purpose, so please look at each photo.</li></ul>` +
+    `<button class="big" id="go">Start part 2</button>` :
+    `<h1>Part 1: your own answer (${n} photos)</h1><ul><li>No AI answer is shown. Nothing is filled in for you.</li>` +
+    `<li>For each photo tap: the parts you can see clearly, your diagnosis, each sign (present or absent), and the photo quality.</li>` +
+    `<li>Tap the photo to zoom.</li><li>Answers save by themselves. You can stop at any time and continue later from the same link.</li></ul>` +
+    `<button class="big" id="go">Start</button>`);
+  $("go").onclick = () => { LS.set(NS + "_intro_" + mode, true); render(); };
+}
+function endScreen() {
+  const flags = Object.values(done).filter(a => a.flag).length;
+  screen(`<h1>${only === "flag" ? "No more flagged photos" : "All photos are done. Thank you."}</h1><p id="endsync"></p>` +
+    (flags ? `<button class="plain" id="fl">Look at flagged photos (${flags})</button>` : "") +
+    `<button class="plain" id="first">Go back to the first photo</button><button class="plain" id="now">Save now</button>`);
+  $("endsync").textContent = S.base ? "Test mode: answers are only in this browser." : dirty.size ? "Some answers are still being saved. Keep this page open with the internet on." : "Everything is saved.";
+  if (flags) $("fl").onclick = () => { only = "flag"; idx = Math.max(0, nextIndex(0)); render(); };
+  $("first").onclick = () => { only = null; idx = 0; render(); };
+  $("now").onclick = () => flush().then(endScreen);
+  flush();
+}
+$("menu").onclick = () => {
+  if (!items.length) return;
+  const n = Object.keys(done).length, flags = Object.values(done).filter(a => a.flag).length;
+  screen(`<h1>Menu</h1><p>${n} of ${items.length} photos answered. ${flags} flagged.</p>` +
+    `<button class="big" id="m1">Continue with the next unanswered photo</button>` +
+    (flags ? `<button class="plain" id="m2">Look at flagged photos (${flags})</button>` : "") +
+    `<button class="plain" id="m3">Save now</button><button class="plain" id="m4">Download a copy of my answers</button>`);
+  $("m1").onclick = () => { only = null; const k = nextIndex(0); idx = k >= 0 ? k : items.length; render(); };
+  if (flags) $("m2").onclick = () => { only = "flag"; idx = nextIndex(0); render(); };
+  $("m3").onclick = () => flush();
+  $("m4").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(done)], { type: "application/json" })); a.download = `vet_answers_${S.v}.json`; a.click(); };
+};
+
+// ---------- start ----------
+async function start() {
+  if (!S || (!S.r && !S.base)) return screen(`<h1>SmartVet vet check</h1><p>Please open the link that was sent to you. This page needs that link the first time.</p>`);
+  root = S.base ? S.base.replace(/\/?$/, "/") : `https://huggingface.co/${S.t === "models" ? "" : S.t + "/"}${S.r}/resolve/main/`;
+  api = `https://huggingface.co/api/${S.t}/${S.r}`;
+  NS = "vet_" + (S.base || S.r) + "_" + S.v;
+  done = LS.get(NS + "_done", {}); dirty = new Set(LS.get(NS + "_dirty", []));
+  try {
+    const [c, m] = await Promise.all([getJSON("config.json"), getJSON("manifest.json")]);
+    LS.set(NS + "_cfg", c); LS.set(NS + "_man", m);
+  } catch (e) {
+    if (e.status === 401 || e.status === 403) return screen(`<h1>This link no longer works</h1><p>Please ask for a new link.</p>`);
+    if (!LS.get(NS + "_man", null)) return screen(`<h1>Could not load the photos list</h1><p>Check the internet connection and open the link again.</p><p style="color:#66726a">${esc(e.message)}</p>`);
+  }
+  cfg = LS.get(NS + "_cfg", null); const man = LS.get(NS + "_man", null);
+  items = man.items; mver = man.version || 0;
+  try { await Promise.race([pullRemote(), new Promise(r => setTimeout(r, 6000))]); } catch (e) {}
+  setSync();
+  const k = nextIndex(0); idx = k >= 0 ? k : items.length;
+  render(); flush();
+}
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
+start();
+</script>
+</body>
+</html>

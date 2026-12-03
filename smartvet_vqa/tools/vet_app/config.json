@@ -1,0 +1,41 @@
+{
+  "status": "DRAFT sign list - the project veterinarian must correct it before labelling starts",
+  "signs_when_unsure": false,
+  "regions": [
+    {"id": "mouth", "label": "Mouth / muzzle", "signs": ["mouth_vesicles", "mouth_erosions", "drooling_saliva", "nasal_discharge"]},
+    {"id": "feet", "label": "Feet / hooves", "signs": ["hoof_lesions", "lameness_posture"]},
+    {"id": "skin", "label": "Skin / body", "signs": ["skin_nodules", "skin_crusts_scabs", "skin_ulcer_necrosis", "hair_loss", "swollen_lymph_nodes"]},
+    {"id": "eye", "label": "Eye", "signs": ["eye_discharge"]},
+    {"id": "other", "label": "None of these", "signs": []}
+  ],
+  "signs": {
+    "mouth_vesicles": "Blisters in the mouth or on the muzzle",
+    "mouth_erosions": "Raw sores / erosions in the mouth",
+    "drooling_saliva": "Drooling, ropey saliva",
+    "nasal_discharge": "Nasal discharge",
+    "hoof_lesions": "Sores between or around the hooves",
+    "lameness_posture": "Lame stance / not bearing weight",
+    "skin_nodules": "Raised skin nodules (lumps)",
+    "skin_crusts_scabs": "Crusts or scabs",
+    "skin_ulcer_necrosis": "Ulcers or dead skin",
+    "hair_loss": "Hair loss",
+    "swollen_lymph_nodes": "Swollen lymph nodes",
+    "eye_discharge": "Eye discharge"
+  },
+  "diagnoses": [
+    {"id": "FMD", "label": "FMD"},
+    {"id": "LSD", "label": "Lumpy skin"},
+    {"id": "Healthy", "label": "Healthy"},
+    {"id": "other", "label": "Other disease"},
+    {"id": "unsure", "label": "Cannot say"}
+  ],
+  "quality": [
+    {"id": "good", "label": "Good"},
+    {"id": "fair", "label": "Fair"},
+    {"id": "poor", "label": "Poor"}
+  ],
+  "reject": [
+    {"id": "not_cattle", "label": "Not cattle"},
+    {"id": "unreadable", "label": "Too unclear to judge"}
+  ]
+}

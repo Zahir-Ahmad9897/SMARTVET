@@ -25,15 +25,23 @@ try {
   await send("Page.navigate", { url: `${page}#r=${repo}&k=${tok}&v=selftest` });
   if (!await wait(`!!document.querySelector("#go") || /no longer works|Could not load/.test(document.querySelector("#screen").textContent)`, "first screen")) throw new Error("page did not start");
   const first = await ev(`document.querySelector("#screen").textContent`);
-  ok(first.includes("Part 1"), "manifest and sign list loaded from the private repo (" + (Date.now() - t0) + " ms): " + first.slice(0, 60));
+  ok(/\(\d+ photos\)/.test(first), "manifest and sign list loaded from the private repo (" + (Date.now() - t0) + " ms): " + first.slice(0, 60));
   ok(await ev(`location.hash === ""`), "key removed from the address bar");
   await tap("#go");
   const t1 = Date.now();
   const got = await wait(`(()=>{const i=document.querySelector("#img"); return i.complete && i.naturalWidth > 50;})()`, "first private photo");
   ok(got, "first private photo shown" + (got ? ` (${Date.now() - t1} ms, ${await ev(`document.querySelector("#img").naturalWidth+"x"+document.querySelector("#img").naturalHeight`)} px)` : ""));
-  ok(await ev(`document.querySelectorAll("#form .chip.on").length === 0 && !document.querySelector(".ai")`), "no AI answer and nothing pre-selected");
-  const total = await ev(`items.length`);
-  await tap(`[data-g="regions"][data-v="other"]`); await tap(`[data-g="diagnosis"][data-v="unsure"]`); await tap(`[data-a="flag"]`); await tap("#foot .main");
+  const mode = await ev(`items[idx].mode`), total = await ev(`items.length`);
+  if (mode === "check") ok(await ev(`document.querySelectorAll("#form .chip.on.sug").length > 0`), "AI suggestion is pre-selected and marked AI: " + await ev(`[...document.querySelectorAll("#form .chip.on.sug")].map(b => b.textContent).join(", ")`));
+  else ok(await ev(`document.querySelectorAll("#form .chip.on").length === 0`), "blind photo: nothing pre-selected");
+  // fill only what is still open, the way a vet would, then flag the photo so the test answer is easy to spot
+  await ev(`(()=>{ if (!document.querySelector('[data-g="regions"].on')) document.querySelector('[data-g="regions"][data-v="other"]').click(); })()`);
+  await ev(`(()=>{ if (!document.querySelector('[data-g="diagnosis"].on')) document.querySelector('[data-g="diagnosis"][data-v="Healthy"]').click(); })()`);
+  await ev(`(()=>{ for (const r of [...document.querySelectorAll("#form .sign")]) if (!r.querySelector(".on")) { const s = r.querySelector('[data-v="absent"]').dataset.s; document.querySelector('[data-g="sign"][data-s="' + s + '"][data-v="absent"]').click(); } })()`);
+  await ev(`(()=>{ const q = document.querySelector('[data-g="quality"][data-v="fair"]'); if (q && !document.querySelector('[data-g="quality"].on')) q.click(); })()`);
+  await tap(`[data-a="flag"]`);
+  ok(await ev(`!document.querySelector("#foot .main").disabled`), "photo can be saved after filling what was open");
+  await tap("#foot .main");
   await wait(`document.querySelector("#count").textContent.startsWith("1 /")`, "answer stored on the device");
   await ev(`flush()`);
   const saved = await wait(`!saving && dirty.size === 0 && document.querySelector("#sync").textContent.includes("saved")`, "save to Hugging Face");
@@ -42,7 +50,7 @@ try {
   await wait(`(()=>{const i=document.querySelector("#img"); return i.complete && i.naturalWidth > 50;})()`, "second photo");
   ok(true, `second photo shown (${Date.now() - t2} ms after the save; it was fetched ahead)`);
   ok(errors.length === 0, "no script errors" + (errors.length ? ": " + errors.join(" | ") : ""));
-  console.log("photos in the list:", total);
+  console.log("photos in the list:", total, "| mode of the first photo:", mode);
   ws.close();
 } catch (e) { ok(false, "test stopped: " + e.message); }
 proc.kill();

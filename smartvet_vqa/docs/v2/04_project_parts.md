@@ -122,11 +122,64 @@ Remaining:
 - Update SRS and the out-of-date root README.
 - Write the paper.
 
-## Suggested order
+## Steps to the finished architecture (22 steps, 6 phases)
 
-1. Part 2: send the blind pack to the vet; write the label-blind teacher notebook.
-2. Part 7: time a stock small VLM on the phone. Part 6: runtime spike.
-3. Parts 3 and 5: stage 1 (shared encoder, visibility and sign heads) on silver labels.
-4. Part 6: stages 2 and 3.
-5. Parts 3, 4, 7: export, calibration, device table.
-6. Part 8: experiments E1-E10 on gold labels, then the paper.
+"You" = Zahir runs it (phone or Kaggle); the code is written first. Mark a step DONE here with the date when it is finished.
+
+### Phase A: labels and data
+
+| # | Step | Produces | Waits for vet |
+|---|---|---|---|
+| 1 | Draft the sign and region list; the vet corrects it | Fixed list of 6-8 signs and the regions (mouth, feet, skin) | no |
+| 2 | Mobile vet link (tap only), send the blind pack. Page built and smoke-tested 2026-12-03 (`tools/vet_app/`); still to do: HF repo, token, upload, real-phone check, vet corrects the sign list | Blind labelling started | no |
+| 3 | Save the phone timing of 2026-12-02 in `results/phone_test/`; correct the design file (Qwen3-0.6B, phone reports 3.6 GB RAM) | Decoder choice recorded | no |
+| 4 | Check the new Mendeley FMD-LSD set (1,683 photos): duplicates, wrong labels, non-cattle | More FMD photos, clean count per class | no |
+| 5 | Lock the splits; choose one source to hold out completely | Final split file | no |
+| 6 | Label-blind teacher notebook (Kaggle) | Silver sign and visibility labels | no |
+
+### Phase B: vision side
+
+| # | Step | Produces | Waits for vet |
+|---|---|---|---|
+| 7 | Stage 1 training (Kaggle): shared encoder with visibility, sign and diagnosis heads | The vision model | no |
+| 8 | Three-state rule (A4) and "no healthy when a needed region is hidden" (A5) | Decision logic of the new design | no |
+| 9 | Gate as a head on the same encoder, compared with the 07i gate pack | One encoder, or a measured reason for two | no |
+| 10 | Calibration size curve and triage thresholds (Kaggle, E4) | How tight the 3% miss bound is | no |
+
+### Phase C: language side
+
+| # | Step | Produces | Waits for vet |
+|---|---|---|---|
+| 11 | Runtime test (phone): feed about 80 random vectors to Qwen3-0.6B in the app | llama.cpp works, or ExecuTorch is needed | no |
+| 12 | Training text from sign states and label-blind descriptions | Question-answer data with no label leak | no |
+| 13 | Gradient-path unit test (A9), then stage 2 (Kaggle): projector, 64 visual tokens | Decoder reads the encoder features | no |
+| 14 | Stage 3 (Kaggle): decoder with flipped-token batches (A8) | Decoder follows the sign tokens | no |
+| 15 | Consistency check with template fallback (A12) | No shown answer contradicts the decision | no |
+
+### Phase D: on the phone
+
+| # | Step | Produces | Waits for vet |
+|---|---|---|---|
+| 16 | Quantise, export, calibrate thresholds on the exported model (D6) | Phone pack of the new model | no |
+| 17 | New model path in the app: decision first, explanation streamed (A14) | App with the full architecture | no |
+| 18 | Device table (phone, E6) | Measured phone numbers | no |
+
+### Phase E: proof
+
+| # | Step | Produces | Waits for vet |
+|---|---|---|---|
+| 19 | Gold evaluation: sign and visibility accuracy, region removal test (E2) | Evidence for the "not assessable" state | **yes** |
+| 20 | Flip test (E1) and contradiction audit (E3) | Evidence that text follows the tokens and never overrides | no for the run; the vet checks a sample of the automatic scoring |
+| 21 | Baselines and ablations (E9, E10), image controls (E8), unseen-source recalibration (E5) | Comparison tables | no for the runs; final sign numbers need gold |
+
+### Phase F: paper
+
+| # | Step | Produces | Waits for vet |
+|---|---|---|---|
+| 22 | Citation walk and direct Scholar searches, then the paper | Claims checked against the literature | search: no; final numbers: yes |
+
+Dependencies: 7 needs 6; 13 needs 7 and 12; 14 needs 13; 17 needs 11 and 16. Steps 10, 11 and the search in 22 can run at any time.
+
+Two points where the plan may change:
+- Step 11 fails (llama.cpp does not take the vectors): the decoder moves to ExecuTorch; steps 16 and 17 take longer.
+- Step 20 fails (text follows the image, not the tokens): fallback is a decoder that sees the tokens only.

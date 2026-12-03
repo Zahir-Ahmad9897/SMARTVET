@@ -2,9 +2,11 @@
 
 One link opens the page on the vet's phone. Nothing is typed. Answers save by themselves to a private Hugging Face repo.
 
-- **Part 1, blind (gold test labels):** no AI answer is shown and nothing is pre-selected. The vet taps the parts that are visible, the diagnosis, each sign (present / absent) and the photo quality. Signs of a part that was not marked visible are stored as "not assessable".
-- **Part 2, check the AI (training labels only):** the AI answer is shown. The vet taps "All correct" or "Fix it". A small share of AI answers is made wrong on purpose (`private/traps.csv`) to measure how carefully they are checked. These labels are never used as a test set.
-- Round 1 (Nov 2026) pre-filled the signs and 0 of 2,834 cells were changed. That is why part 1 is blind.
+- **Mode `check` (used for all photos since 2026-12-03, owner's decision):** the photo opens with the AI suggestion already selected and marked "AI". The vet changes what is wrong and taps what the AI left open (always the photo quality; sometimes a body part or a sign). One tap on "Save & next" accepts the rest.
+- **Mode `blind` (still supported, not used now):** no AI answer, nothing pre-selected.
+- **Attention checks:** about 5% of the suggestions get a wrong diagnosis on purpose (`private/traps.csv`, never uploaded). The intro screen tells the vet. `pull_labels.py` reports how many were corrected; a photo where the wrong suggestion was accepted must be dropped.
+- **What the labels are:** AI-assisted vet labels. Round 1 (Nov 2026) pre-filled the signs and 0 of 2,834 cells were changed, so report the edit rate, seconds per photo and the catch rate with every result. They are not blind labels.
+- Answers are sent to Hugging Face every 10 photos, after 20 s without a tap, and when the page is closed.
 
 ## Files
 
@@ -12,6 +14,7 @@ One link opens the page on the vet's phone. Nothing is typed. Answers save by th
 |---|---|
 | `index.html`, `manifest.webmanifest`, `sw.js`, `icon.svg` | the page (published by GitHub Pages; holds no photos, labels or key) |
 | `config.json` | body parts, signs, diagnoses. DRAFT until the vet corrects it. Copied into the pack |
+| `ai_from_round1.py` | turns `vet_pack/ai_suggestions.csv` into the AI answers file for `build_pack.py` |
 | `build_pack.py` | builds the upload folder: resized photos, `manifest.json`, `config.json` |
 | `pull_labels.py` | copies the answers from Hugging Face into `outputs/vet_labels/*.csv` |
 | `test_smoke.mjs` | headless-browser test with made-up photos: `node tools/vet_app/test_smoke.mjs` |
@@ -22,9 +25,11 @@ One link opens the page on the vet's phone. Nothing is typed. Answers save by th
 1. Create a **private dataset repo** on Hugging Face, for example `<user>/smartvet-vet-review`. It holds only the vet photos and answers.
 2. Build and upload the pack:
    ```
-   python tools/vet_app/build_pack.py blind --sheet vet_pack/vet_sheet.csv --images vet_pack/images --order-by vet_pack/ai_suggestions.csv --out outputs/vet_app_pack
+   python tools/vet_app/ai_from_round1.py --ai vet_pack/ai_suggestions.csv --out outputs/vet_app_pack/ai_answers_round1.csv
+   python tools/vet_app/build_pack.py check --ai outputs/vet_app_pack/ai_answers_round1.csv --images vet_pack/images --out outputs/vet_app_pack
    hf upload <user>/smartvet-vet-review outputs/vet_app_pack/upload . --repo-type dataset
    ```
+   (`--trap-rate 0` turns the attention checks off. A blind pack: `build_pack.py blind --sheet ... --images ...`.)
 3. Create a **fine-grained token** with read and write access to **that repo only**.
 4. The link for the vet (one line; `v` = a short name for this vet, letters and digits only):
    ```
@@ -38,12 +43,13 @@ One link opens the page on the vet's phone. Nothing is typed. Answers save by th
 - Answers are saved on the phone at once and sent to Hugging Face every few photos and when the page is closed (`answers/<rater>/cNNN.json`, 50 photos per file). Offline answers are sent when the internet is back.
 - Get the answers: `python tools/vet_app/pull_labels.py --repo <user>/smartvet-vet-review --traps outputs/vet_app_pack/private/traps.csv`
 
-## Adding part 2 later
+## Adding more photos later
 
-When AI answers exist for more photos (label-blind teacher + the disease model), add them to the same pack folder and upload again. Earlier items keep their numbers.
+Make an AI answers file for the new photos (label-blind teacher + the disease model; columns in the `build_pack.py` header), add them to the same pack folder and upload again. Earlier items keep their numbers.
 ```
 python tools/vet_app/build_pack.py check --ai <ai_answers.csv> --images <folder> --out outputs/vet_app_pack
 ```
+Use `v=test` in the link for your own trials and delete `answers/test/` afterwards; the vet uses `v=vet1`.
 
 ## Tests
 

@@ -54,7 +54,7 @@ A change needs a dated line in section 9, written before the run that uses it.
 | ID | Condition |
 |---|---|
 | D1 | Training sign and visibility labels are silver: a label-blind teacher sees only the photo and one fixed question per sign or region, never the folder label. |
-| D2 | Test sign and visibility labels are gold: the veterinarian labels blind (no AI answer shown, nothing pre-filled). The sheet of 2026-11-29 is not gold for signs (0 of 2,834 sign cells differ from the pre-fill, EXPERIMENTAL RESULT). |
+| D2 | Test sign and visibility labels are **AI-assisted vet labels** (decision of Zahir Ahmad, 2026-12-03, to save the veterinarian's time): the page opens with the AI suggestion pre-selected and the veterinarian changes what is wrong. They are always reported under that name, never as blind or independent labels. Every table that uses them also reports: the share of photos the vet edited, the median seconds per photo, and the share of planted wrong suggestions the vet corrected. A photo where a planted wrong suggestion was accepted is dropped. The sheet of 2026-11-29 stays unusable for signs (0 of 2,834 sign cells differ from the pre-fill, EXPERIMENTAL RESULT). |
 | D3 | No test photo, external test photo or gold label is used for any choice: model, thresholds, prompts or early stopping. |
 | D4 | Near-duplicates (also rotated and mirrored copies) stay in one split. External splits are the fixed ones in HF `nb07c_D/splits_external.csv`. |
 | D5 | One whole source is held out and never used for training or calibration. It is used only for the unseen-source rows. |
@@ -98,7 +98,7 @@ A claim about the decoder is allowed only if the full model beats baseline (a) o
 | G1 | Disease -> healthy miss <= 3% on internal and external test, 5 splits | EXPERIMENTAL RESULT: external 1.4 +/- 0.9%, held 5/5 (07c-H, old heads) |
 | G2 | Unseen-source miss always reported next to G1 | EXPERIMENTAL RESULT: unseen Zenodo 9.7%. Limitation |
 | G3 | Gate: cattle wrongly rejected <= 2% internal, <= 3% external | Not met: 1.8% / 4.9% (07i v2, separate gate pack) |
-| G4 | Sign and visibility accuracy on gold labels reported | Blocked: waits for blind vet labels |
+| G4 | Sign and visibility accuracy on the AI-assisted vet labels reported, with the three checks of D2 | Blocked: waits for the vet |
 | G5 | 0 shown answers contradict the DECISION (after A12) | UNVERIFIED |
 | G6 | Target phone (Redmi 12C class, 6 GB): decision <= 2 s, full answer <= 20 s, measured | Decision part: 978 ms + gate 380 ms EXPERIMENTAL RESULT. Decoder UNVERIFIED |
 | G7 | Phone output = notebook output on the check photos (>= 98% same decision) | EXPERIMENTAL RESULT for the vision part. UNVERIFIED for [P] and [L] |
@@ -132,8 +132,10 @@ The words "novel" and "first" are not used before that extra search is done.
 - llama.cpp may not accept projector vectors directly (UNVERIFIED). Fallback: the whole model in ExecuTorch. Test in a small spike before stage 3.
 - No published phone number exists for this class of phone; all speed targets are targets.
 - One veterinarian: no agreement score unless a second vet labels about 60 photos.
+- The test labels are AI-assisted (D2). A reviewer can say the vet only agreed with the AI, which makes sign accuracy look better than it is. Answer: the planted-error catch rate and the edit rate. Stronger answer, optional: a blind subset of about 60 photos (the page supports it, mode `blind`).
 
 ## 9. Change log
 
 - 2026-12-03 v1: file created. No-retrieval rule replaces the template bank of `02_module_design.md` 5.2.
 - 2026-12-03 v2: after the literature search. Added the visibility head and A4/A5, flipped-token training (A8), shared encoder (A3), 64 visual tokens (A6), decoder chosen by phone timing between 360M and 0.6B (A7), advice as fixed vet-checked text (A10, replaces "decoder generates knowledge answers" of v1), experiments E1-E10, gate G8. The old ablation ladder is replaced by E9 and E10.
+- 2026-12-03 v3: D2 changed from blind vet labels to AI-assisted vet labels with attention checks (owner's decision, to save the vet's time). G4 and the risk list follow.

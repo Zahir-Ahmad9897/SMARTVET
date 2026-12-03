@@ -31,7 +31,7 @@ smartvet_min/
 │   ├── app/src/test/         JVM unit tests
 │   └── ci/phone_app.yml      CI copy; the live one is .github/workflows/ in the GitHub repo
 ├── tools/vet_review.html     static vet review tool (blind mode by default, ?blind=0 = old mode); reads/writes HF
-├── tools/vet_app/            phone page for the vet (tap only; part 1 blind, part 2 checks the AI): index.html, config.json (sign list, DRAFT),
+├── tools/vet_app/            phone page for the vet (tap only; AI suggestion pre-selected, vet edits): index.html, config.json (sign list, DRAFT),
 │                             build_pack.py, pull_labels.py, test_smoke.mjs, README.md; published by GitHub Pages at /SMARTVET/vet/
 ├── results/                  small result tables (CSV/JSON) and phone_test/ device reports
 ├── docs/                     README.md is the index; v2/ = SRS draft, module design, 03_frozen_architecture.md (strict conditions, wins over 02), 04_project_parts.md (8 parts: done / remaining, keep updated), device protocol;

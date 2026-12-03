@@ -40,7 +40,7 @@ Done:
 
 Remaining:
 - Vet fixes the sign list and the region list (mouth, feet, skin) before any labelling.
-- Blind vet labels: signs, visibility, quality, diagnosis on the 218 photos plus fresh photos (D2).
+- AI-assisted vet labels (suggestion pre-selected, vet edits; D2): signs, visibility, quality, diagnosis on the 224 photos, later the other photos.
 - Second vet on about 60 photos for an agreement score.
 - Label-blind teacher notebook for silver sign and visibility labels (D1). Does not wait for the vet.
 
@@ -131,7 +131,7 @@ Remaining:
 | # | Step | Produces | Waits for vet |
 |---|---|---|---|
 | 1 | Draft the sign and region list; the vet corrects it | Fixed list of 6-8 signs and the regions (mouth, feet, skin) | no |
-| 2 | Mobile vet link (tap only), send the blind pack. Page built and smoke-tested 2026-12-03 (`tools/vet_app/`); private HF repo `zahir9897/smartvet-vet-review` holds the 224 blind photos, live test passed; still to do: one-repo token for the link, real-phone check, vet corrects the sign list | Blind labelling started | no |
+| 2 | Mobile vet link (tap only). Built, published and live-tested 2026-12-03 (`tools/vet_app/`); private HF repo `zahir9897/smartvet-vet-review` holds 224 photos with the AI suggestion pre-selected (owner's decision; 8 planted wrong suggestions); the owner's phone loaded a photo and saved an answer with the one-repo token. Still to do: vet corrects the sign list, then send the link | AI-assisted labelling started | no |
 | 3 | Save the phone timing of 2026-12-02 in `results/phone_test/`; correct the design file (Qwen3-0.6B, phone reports 3.6 GB RAM) | Decoder choice recorded | no |
 | 4 | Check the new Mendeley FMD-LSD set (1,683 photos): duplicates, wrong labels, non-cattle | More FMD photos, clean count per class | no |
 | 5 | Lock the splits; choose one source to hold out completely | Final split file | no |

@@ -45,6 +45,8 @@ When AI answers exist for more photos (label-blind teacher + the disease model),
 python tools/vet_app/build_pack.py check --ai <ai_answers.csv> --images <folder> --out outputs/vet_app_pack
 ```
 
-## Not tested yet
+## Tests
 
-The smoke test uses a fake Hugging Face. Loading private photos and saving with a real token, and use on a real phone, are UNVERIFIED until the first real link is tried.
+- `node tools/vet_app/test_smoke.mjs`: made-up photos and a fake Hugging Face (18 checks).
+- `HF_TOKEN=<token> node tools/vet_app/test_live.mjs <user>/<repo>`: the published page against the real private repo, as rater "selftest". Passed on 2026-12-03 with `zahir9897/smartvet-vet-review` (list 3.7 s, first photo 3.1 s, save ok, on a computer connection). Delete `answers/selftest/` afterwards.
+- UNVERIFIED: use on a real phone, and a link with a fine-grained (one-repo) token. Try the real link on a phone before sending it.

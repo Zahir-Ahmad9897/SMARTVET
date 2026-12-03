@@ -56,6 +56,7 @@ smartvet_min/
 - Hugging Face (account `zahir9897`):
   - `cattle-lsd-fmd-vqa`: internal dataset.
   - `smartvet-cnn-baselines`: `results/splits.csv`.
+  - `smartvet-vet-review` (dataset repo, private): photos and answers of the phone vet page (`tools/vet_app/`).
   - `smartvet-sg-results` (model repo, private): one folder per notebook (`nb07b/`, `nb07c_D/`, `nb07c_H/phone_pack_v2.zip`, `nb07i_v2/gate_pack_v1.zip`, ...), plus vet review saves.
 - Kaggle (account `zahirahmad1111`): notebooks run there (GPU T4 x2, internet on, secret `HF_TOKEN`); dataset `vet-sheet`.
 - Status check (not run while this map was written; needs a Hugging Face login):

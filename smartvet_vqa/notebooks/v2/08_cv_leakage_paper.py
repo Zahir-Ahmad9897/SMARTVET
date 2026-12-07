@@ -1,6 +1,6 @@
 # %% [markdown]
 # # Notebook 08: how much do copies and shortcuts inflate cattle disease classifiers? (computer-vision paper)
-# **Settings:** GPU **T4 x2**, Internet ON, Kaggle Secret `HF_TOKEN` (a token that can write to `zahir9897/smartvet-sg-results`). Run with **Save Version -> Save & Run All (Commit)**. Everything is saved to Hugging Face `smartvet-sg-results/nb08_cv_paper_v1/` while it runs.
+# **Settings:** GPU **T4 x2**, Internet ON, Kaggle Secret `HF_TOKEN` (a token that can write to `zahir9897/smartvet-sg-results`). If the GitHub repo SMARTVET is private, also a Kaggle Secret `GITHUB_TOKEN` (read access to that repo). Run with **Save Version -> Save & Run All (Commit)**. Everything is saved to Hugging Face `smartvet-sg-results/nb08_cv_paper_v1/` while it runs.
 #
 # **Scope:** image classifiers only (FMD, LSD, Healthy). No sign layer, no decoder, no chat.
 #
@@ -30,10 +30,25 @@ import os, sys, json, subprocess, time, glob, shutil
 os.environ['SMARTVET_WORK'] = '/tmp/smartvet'      # downloaded images go here, not into the saved notebook output
 subprocess.run('pip install -q timm imagehash fvcore', shell=True)
 subprocess.run('rm -rf /kaggle/working/SMARTVET', shell=True)
-subprocess.run(['git', 'clone', '--depth', '1', 'https://github.com/Zahir-Ahmad9897/SMARTVET', '/kaggle/working/SMARTVET'], check=True)
+from kaggle_secrets import UserSecretsClient
+def clone_repo(dst, url='https://github.com/Zahir-Ahmad9897/SMARTVET'):
+    """Clone the code. A private repo needs the Kaggle secret GITHUB_TOKEN (read access to the repo is enough)."""
+    import base64
+    env = dict(os.environ, GIT_TERMINAL_PROMPT='0')
+    try: gh = (UserSecretsClient().get_secret('GITHUB_TOKEN') or '').strip()
+    except Exception: gh = ''
+    if gh:                                         # sent as a request header: not printed, not written into the cloned folder
+        b64 = base64.b64encode(f'x-access-token:{gh}'.encode()).decode()
+        env.update(GIT_CONFIG_COUNT='1', GIT_CONFIG_KEY_0='http.https://github.com/.extraheader', GIT_CONFIG_VALUE_0=f'AUTHORIZATION: basic {b64}')
+    r = subprocess.run(['git', 'clone', '--depth', '1', url, dst], env=env, capture_output=True, text=True)
+    if r.returncode:
+        why = 'the secret GITHUB_TOKEN was used but GitHub refused it (wrong, expired, or no access to this repo)' if gh else 'no secret GITHUB_TOKEN was found'
+        raise RuntimeError(f'git clone failed: {why}. Make the GitHub repo SMARTVET public, OR add a Kaggle secret GITHUB_TOKEN '
+                           '(GitHub token with read access to SMARTVET) and switch it on for this notebook. Internet must be ON.')
+    print('code cloned', '(with GITHUB_TOKEN)' if gh else '(public repo)')
+clone_repo('/kaggle/working/SMARTVET')
 ROOT = '/kaggle/working/SMARTVET/smartvet_vqa'
 sys.path.insert(0, ROOT)
-from kaggle_secrets import UserSecretsClient
 os.environ['HF_TOKEN'] = UserSecretsClient().get_secret('HF_TOKEN')
 
 TAG = 'v1'                                         # change it when a training setting below changes

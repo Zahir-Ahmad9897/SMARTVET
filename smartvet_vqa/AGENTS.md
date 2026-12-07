@@ -56,7 +56,7 @@ smartvet_min/
 
 ## Remote state
 
-- GitHub `Zahir-Ahmad9897/SMARTVET`: this folder lives there as `smartvet_vqa/`. Kaggle notebooks clone it, so push package changes before a Kaggle run. The local FYP git repo has no remote. How this folder is copied to GitHub: UNVERIFIED, ask the user.
+- GitHub `Zahir-Ahmad9897/SMARTVET`: this folder lives there as `smartvet_vqa/`. Kaggle notebooks clone it, so push package changes before a Kaggle run. The repo is private (checked 2026-12-07): a Kaggle run needs the secret `GITHUB_TOKEN` (read access to the repo); notebook 08 reads it, notebooks 07* clone without it and fail while the repo is private. The local FYP git repo has no remote. How this folder is copied to GitHub: UNVERIFIED, ask the user.
 - GitHub release `smartvet-app`: `SmartVet.apk`, `version.json`, `cards.json`, MiniLM files (built by CI, versionName 0.7.<run>).
 - Hugging Face (account `zahir9897`):
   - `cattle-lsd-fmd-vqa`: internal dataset.

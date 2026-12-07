@@ -12,17 +12,19 @@ smartvet_min/
 ├── smartvet/                 Python package, imported by the Kaggle notebooks
 │   ├── config.py             paths (WORK = /kaggle/working or ./outputs), HF data repo, SEED=42, CLASSES
 │   ├── gate.py               species gate decision (pure numpy); mirrored in phone_app SpeciesGate.kt
-│   ├── data/                 load (HF -> table), clean (crop, text mask, phone_* steps), dedup, split, external sets, silver signs
-│   ├── model/                features, heads, sign bottleneck / PriorHead, training loop
-│   ├── eval/                 shortcut baselines, grounding, abstention, stats (bootstrap, McNemar, Holm), safety (recall-first decide)
+│   ├── data/                 load (HF -> table), clean (crop, text mask, phone_* steps), dedup, split, external sets, silver signs, cache (uint8 image cache for notebook 08)
+│   ├── model/                features, heads, sign bottleneck / PriorHead, training loop, cvtrain (full fine-tuning jobs, one worker process per GPU)
+│   ├── eval/                 shortcut baselines, grounding, abstention, stats (bootstrap, McNemar, Holm), safety (recall-first decide);
+│   │                         for the CV paper: metrics (all metrics of one test set), leak (copy links, folds, planted copies, job plan), audit (paper tables)
 │   ├── device/               ONNX export: disease model (export.py), species gate (gate_export.py)
 │   └── review/vet_sheet.py   build and read the vet gold-label sheet
 ├── configs/
 │   ├── cattle/signs.json     clinical signs per class (the species "pack")
 │   └── gate/species.json     gate species, routes, false-reject targets, prompts
-├── tests/                    pytest: test_core.py (package), test_gate.py (gate)
+├── tests/                    pytest: test_core.py (package), test_gate.py (gate), test_paper.py (notebook 08 code, with fake results and one tiny CPU training job)
 ├── notebooks/
-│   ├── v2/                   current Kaggle notebooks 06 -> 07c_A..H -> 07i; each .ipynb has a .py twin with the same cells
+│   ├── v2/                   current Kaggle notebooks 06 -> 07c_A..H -> 07i; 08_cv_leakage_paper (CV evaluation paper: copies, shortcuts, 5 models, both GPUs);
+│   │                         each .ipynb has a .py twin with the same cells
 │   ├── 01..05_*.ipynb        older experiments (CNN baselines, VLM, notebook 05 dual GPU)
 │   └── kernel-metadata.json  Kaggle push metadata (old, points to notebook 03)
 ├── phone_app/                Android app (Kotlin + llama.cpp JNI); README.md has the history by version (latest 0.7)
@@ -31,10 +33,13 @@ smartvet_min/
 │   ├── app/src/test/         JVM unit tests
 │   └── ci/phone_app.yml      CI copy; the live one is .github/workflows/ in the GitHub repo
 ├── tools/vet_review.html     static vet review tool (blind mode by default, ?blind=0 = old mode); reads/writes HF
+├── tools/py2nb.py            makes the .ipynb twin of a notebooks/v2 .py file
+├── tools/dryrun_nb08.py      runs cells 4-11 of notebook 08 on made-up photos, CPU only (checks the code, not the numbers)
 ├── tools/vet_app/            phone page for the vet (tap only; AI suggestion pre-selected, vet edits): index.html, config.json (sign list, DRAFT),
 │                             build_pack.py, pull_labels.py, test_smoke.mjs, README.md; published by GitHub Pages at /SMARTVET/vet/
 ├── results/                  small result tables (CSV/JSON) and phone_test/ device reports
-├── docs/                     README.md is the index; v2/ = SRS draft, module design, 03_frozen_architecture.md (strict conditions, wins over 02), 04_project_parts.md (8 parts: done / remaining, keep updated), device protocol;
+├── docs/                     README.md is the index; v2/ = SRS draft, module design, 03_frozen_architecture.md (strict conditions, wins over 02), 04_project_parts.md (8 parts: done / remaining, keep updated),
+│                             05_cv_paper_plan.md (the computer-vision evaluation paper: what notebook 08 gives, what is still missing), device protocol;
 │                             superpowers/ = app design specs and plans; data/ = archived benchmark tables
 ├── smartvet-doctor-ui/       older Next.js vet review portal (see docs/Review_Portal.md)
 └── README.md                 root readme (out of date: still points to notebook 05 as current)
@@ -57,7 +62,7 @@ smartvet_min/
   - `cattle-lsd-fmd-vqa`: internal dataset.
   - `smartvet-cnn-baselines`: `results/splits.csv`.
   - `smartvet-vet-review` (dataset repo, private): photos and answers of the phone vet page (`tools/vet_app/`).
-  - `smartvet-sg-results` (model repo, private): one folder per notebook (`nb07b/`, `nb07c_D/`, `nb07c_H/phone_pack_v2.zip`, `nb07i_v2/gate_pack_v1.zip`, ...), plus vet review saves.
+  - `smartvet-sg-results` (model repo, private): one folder per notebook (`nb07b/`, `nb07c_D/`, `nb07c_H/phone_pack_v2.zip`, `nb07i_v2/gate_pack_v1.zip`, `nb08_cv_paper_v1/`, ...), plus vet review saves.
 - Kaggle (account `zahirahmad1111`): notebooks run there (GPU T4 x2, internet on, secret `HF_TOKEN`); dataset `vet-sheet`.
 - Status check (not run while this map was written; needs a Hugging Face login):
   `python -c "from huggingface_hub import HfApi; print(sorted({f.split('/')[0] for f in HfApi().list_repo_files('zahir9897/smartvet-sg-results')}))"`
@@ -66,6 +71,9 @@ smartvet_min/
 
 - Python tests: `python -m pytest -q tests` (from `smartvet_min/`). On 2026-12-03, pytest was not installed locally. Notebooks run these tests on Kaggle after cloning.
 - Notebooks: upload the `.ipynb` to Kaggle and run Save Version -> Save & Run All. Results go to HF `smartvet-sg-results/<nb folder>/`.
+- Notebook twin: edit the `.py`, then `python tools/py2nb.py notebooks/v2/<name>.py` writes the `.ipynb`.
+- Notebook 08 dry run before Kaggle (needs torch and timm, a few minutes): `python tools/dryrun_nb08.py`.
+- Notebook 08 (GPU T4 x2): finished jobs are saved to HF and skipped on the next run; change `TAG` in cell 1 only when a training setting changes.
 - Android app: nothing is built locally. Push to GitHub, CI runs `gradle testDebugUnitTest` and `assembleDebug`, then publishes the release. On the phone, load the packs from the menu and run Settings -> Self-test.
 - Vet review on a computer: open `tools/vet_review.html` in a browser and give it an HF repo, zip and token.
 - Vet review on a phone: see `tools/vet_app/README.md`. Test: `node tools/vet_app/test_smoke.mjs`. Answers: `python tools/vet_app/pull_labels.py --repo <repo>` (writes `outputs/vet_labels/`).

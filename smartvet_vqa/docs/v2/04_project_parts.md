@@ -120,6 +120,7 @@ Remaining:
 - Baselines E10 (template text, stock small VLM, retrieval chat).
 - Image controls (E8) and ablations (E9).
 - Update SRS and the out-of-date root README.
+- Computer-vision evaluation paper (classifiers only): notebook 08 written and tested on CPU 2026-12-07, not yet run on Kaggle. Plan and open items: `05_cv_paper_plan.md`.
 - Write the paper.
 
 ## Steps to the finished architecture (22 steps, 6 phases)
@@ -131,7 +132,7 @@ Remaining:
 | # | Step | Produces | Waits for vet |
 |---|---|---|---|
 | 1 | Draft the sign and region list; the vet corrects it | Fixed list of 6-8 signs and the regions (mouth, feet, skin) | no |
-| 2 | Mobile vet link (tap only). Built, published and live-tested 2026-12-03 (`tools/vet_app/`); private HF repo `zahir9897/smartvet-vet-review` holds 224 photos with the AI suggestion pre-selected (owner's decision; 8 planted wrong suggestions); the owner's phone loaded a photo and saved an answer with the one-repo token. Still to do: vet corrects the sign list, then send the link | AI-assisted labelling started | no |
+| 2 | Mobile vet link (tap only). Built, published and live-tested 2026-12-03 (`tools/vet_app/`); private HF repo `zahir9897/smartvet-vet-review` holds all 2,317 photos with the AI suggestion pre-selected (owner's decision; 5% planted wrong diagnoses; the 2,093 validation and training photos were added 2026-12-03 with `ai_from_dataset.py`); the owner's phone loaded a photo and saved an answer with the one-repo token. Still to do: vet corrects the sign list, then send the link | AI-assisted labelling started | no |
 | 3 | Save the phone timing of 2026-12-02 in `results/phone_test/`; correct the design file (Qwen3-0.6B, phone reports 3.6 GB RAM) | Decoder choice recorded | no |
 | 4 | Check the new Mendeley FMD-LSD set (1,683 photos): duplicates, wrong labels, non-cattle | More FMD photos, clean count per class | no |
 | 5 | Lock the splits; choose one source to hold out completely | Final split file | no |

@@ -83,6 +83,17 @@ def rotation_embeddings(vit, paths, size=252, angles=tuple(range(0, 360, 30)), b
         out.append(F.normalize(e.float(), dim=-1).view(b, v, -1).half().cpu())
     return torch.cat(out)
 
+@torch.no_grad()
+def rotation_similarity(EMB, chunk=256):
+    """(N, N) float32 from rotation_embeddings: best cosine match between any rotated / mirrored view of one image and
+    the upright other image, made symmetric. Diagonal = -1."""
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    E = EMB.to(dev).float(); E0 = E[:, 0]; N = len(E); S = np.empty((N, N), np.float32)
+    for i in range(0, N, chunk):
+        S[i:i + chunk] = torch.einsum("avd,nd->avn", E[i:i + chunk], E0).amax(1).cpu().numpy()
+    S = np.maximum(S, S.T); np.fill_diagonal(S, -1)
+    return S
+
 class IdxDS(Dataset):
     def __init__(self, paths, idx, tf): self.paths, self.idx, self.tf = list(paths), list(idx), tf
     def __len__(self): return len(self.idx)

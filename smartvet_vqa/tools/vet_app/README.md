@@ -15,6 +15,7 @@ One link opens the page on the vet's phone. Nothing is typed. Answers save by th
 | `index.html`, `manifest.webmanifest`, `sw.js`, `icon.svg` | the page (published by GitHub Pages; holds no photos, labels or key) |
 | `config.json` | body parts, signs, diagnoses. DRAFT until the vet corrects it. Copied into the pack |
 | `ai_from_round1.py` | turns `vet_pack/ai_suggestions.csv` into the AI answers file for `build_pack.py` |
+| `ai_from_dataset.py` | AI answers for photos with no model suggestion (validation and training photos): diagnosis = dataset label, body part = `view`, signs = keyword match on the teacher text. Weaker than a model prediction; say so in any report |
 | `build_pack.py` | builds the upload folder: resized photos, `manifest.json`, `config.json` |
 | `pull_labels.py` | copies the answers from Hugging Face into `outputs/vet_labels/*.csv` |
 | `test_smoke.mjs` | headless-browser test with made-up photos: `node tools/vet_app/test_smoke.mjs` |
@@ -49,7 +50,14 @@ Make an AI answers file for the new photos (label-blind teacher + the disease mo
 ```
 python tools/vet_app/build_pack.py check --ai <ai_answers.csv> --images <folder> --out outputs/vet_app_pack
 ```
-Use `v=test` in the link for your own trials and delete `answers/test/` afterwards; the vet uses `v=vet1`.
+Done on 2026-12-03 for the other 2,093 photos (the pack now holds all 2,317):
+```
+python tools/vet_app/ai_from_dataset.py --split val --out outputs/vet_app_pack
+python tools/vet_app/build_pack.py check --ai outputs/vet_app_pack/ai_answers_val.csv --images outputs/vet_app_pack/src_images --out outputs/vet_app_pack
+```
+and the same two lines with `train`.
+
+Use `v=test` in the link for your own trials and delete `answers/test/` afterwards. Give the vet a name of their own, for example `v=doctor1` (`vet1` holds the owner's two test answers).
 
 ## Tests
 

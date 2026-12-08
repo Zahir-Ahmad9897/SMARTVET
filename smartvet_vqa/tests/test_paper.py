@@ -144,3 +144,29 @@ def test_training_job_on_cpu(tmp_path):
     assert z["test_prob"].shape == (8, 3) and z["ctrl_no_colour"].shape == (8, 3) and np.allclose(z["test_prob"].astype(float).sum(1), 1, atol=1e-2)
     assert list(z["test_idx"]) == list(range(16, 24)) and m["train_n"] == 16 and len(m["hist"]) == 1
     cvtrain.worker(str(work))                                                             # second call: nothing to do, no error
+
+def test_extra_plan():
+    """Second fold assignment, another copy rule, and the size control of the planted-copy test."""
+    T, P, S, J = _toy()
+    T = T[T.kind == "real"].drop(columns=["kind", "copy_of", "copy_type"]).reset_index(drop=True); it = (T.source == "internal").values
+    T["random5_b"] = -1; T["group5_b"] = -1; T["group5_s096"] = -1
+    T.loc[it, "random5_b"], T.loc[it, "group5_b"] = leak.make_folds(T.y.values[it], T.dup_group.values[it], 5, 7)
+    T.loc[it, "group5_s096"] = leak.make_folds(T.y.values[it], T.id.values[it], 5, 42)[1]
+    te0, tr0 = np.where(it & (T.group5 == 0).values)[0], np.where(it & (T.group5 != 0).values)[0]
+    cb = leak.control_bases(T, te0, tr0)
+    assert not set(cb) & set(te0) and (np.bincount(T.y.values[cb], minlength=3) == np.bincount(T.y.values[te0], minlength=3)).all()
+    T = leak.add_copies(T, np.r_[te0, cb])
+    S, J = leak.build_plan(T, ["m1", "m2"], [42, 43], controls=["no_colour"], pub_min=50); n0 = len(S)
+    X = leak.extra_plan(T, S, ["m1"], [42, 43], ctrl_seeds=1)
+    assert len({j["id"] for j in J + X}) == len(J) + len(X) and all(j["train"] in S and j["evals"]["test"] in S for j in X)
+    assert pd.Series([j["exp"] for j in X]).value_counts().to_dict() == {"cv2": 10, "cvrule": 5, "dosectl": 4}
+    real = (T.kind == "real").values
+    for f in range(5):
+        assert not set(T.dup_group.values[S[f"int2.group5.f{f}.tr"]]) & set(T.dup_group.values[S[f"int2.group5.f{f}.te"]])
+    assert any((S[f"int2.group5.f{f}.te"] != S[f"int.group5.f{f}.te"]).any() if len(S[f"int2.group5.f{f}.te"]) == len(S[f"int.group5.f{f}.te"]) else True for f in range(5))
+    for r in [0.1, 0.25, 0.5, 1.0]:
+        a, b = S[f"dose.mix.r{r}.tr"], S[f"dosectl.mix.r{r}.tr"]; ca, cb_ = a[~real[a]], b[~real[b]]
+        assert len(ca) == len(cb_) > 0                                               # same number of extra training photos
+        assert sorted(T.copy_type.values[ca]) == sorted(T.copy_type.values[cb_])      # same copy types
+        assert (np.bincount(T.y.values[ca], minlength=3) == np.bincount(T.y.values[cb_], minlength=3)).all()   # same classes
+        assert not set(T.copy_of.values[cb_]) & set(te0) and set(T.copy_of.values[ca]) <= set(te0)             # control: no copy of a test photo

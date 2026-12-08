@@ -55,6 +55,8 @@ TAG = 'v2'                                         # v1 = first run (our photos 
 MODELS = ['efficientnet_b0', 'resnet50', 'convnext_tiny', 'mobilenetv4_m', 'deit_small']
 SEEDS = [42, 43, 44, 45, 46]                       # five seeds (the first run, v1, had 42-44)
 K = 5                                              # folds
+EXTRA_MODELS = ['efficientnet_b0', 'deit_small']   # one CNN and one transformer for the three extra checks (cell 9c)
+FOLD_SEED_B = 7                                    # seed of the second fold assignment (the main folds use 42)
 TRAIN = {'epochs': 12, 'bs': 32, 'size': 224, 'wd': 0.05, 'label_smoothing': 0.1}
 CACHE_PX = 256
 HASH_THR = 6                                       # near copy: pHash and dHash distance <= 6 (same as 07c)
@@ -181,6 +183,7 @@ else:
         sens.append({'similarity_threshold': thr, 'pairs': len(P), **{'internal_' + k: v for k, v in leak.group_stats(g[it]).items()},
                      **{'all_' + k: v for k, v in leak.group_stats(g).items()}})
         if thr == SIM_THR: PAIRS, T['dup_group'] = P, g
+        else: T['dup_group_s%03d' % round(100 * thr)] = g               # copy groups under another rule (cell 9c)
     del SIM
     sens.append({'similarity_threshold': 'old groups (first baseline notebook), internal only',
                  **{'internal_' + k: v for k, v in leak.group_stats(T.old_group.values[it]).items()}})
@@ -200,11 +203,17 @@ else:
     G = T.dup_group.values
     T['leak_random5'] = leak.leak_types(T.random5.values, PAIRS, G); T['leak_group5'] = leak.leak_types(T.group5.values, PAIRS, G)
     T['leak_orig'] = leak.leak_types(part('split_leak'), PAIRS, G); T['leak_clean'] = leak.leak_types(part('split_clean'), PAIRS, G)
+    T['random5_b'] = -1; T['group5_b'] = -1                              # second fold assignment
+    T.loc[it, 'random5_b'], T.loc[it, 'group5_b'] = leak.make_folds(T.y.values[it], T.dup_group.values[it], K, FOLD_SEED_B)
+    for c in [c for c in T.columns if c.startswith('dup_group_s')]:      # grouped folds under the other copy rules
+        n_ = 'group5_' + c[len('dup_group_'):]; T[n_] = -1; T.loc[it, n_] = leak.make_folds(T.y.values[it], T[c].values[it], K, 42)[1]
+        T['leak_' + n_] = leak.leak_types(T[n_].values, PAIRS, G)        # test photos that still have a main-rule copy in training
     T['leak_pub_random5'] = ''
     for s in sorted(set(T.source[T.pub_random5 >= 0])):
         m = (T.source == s).values; T.loc[m, 'leak_pub_random5'] = leak.leak_types(np.where(m, T.pub_random5.values, -1), PAIRS, G)[m]
     assert (T.leak_group5[it] == '').all(), 'a copy group crosses the grouped folds'
-    T = leak.add_copies(T, np.where(it & (T.group5 == 0).values)[0])          # planted copies of the test photos of grouped fold 0
+    te0_, tr0_ = np.where(it & (T.group5 == 0).values)[0], np.where(it & (T.group5 != 0).values)[0]
+    T = leak.add_copies(T, np.r_[te0_, leak.control_bases(T, te0_, tr0_)])    # planted copies: test photos of grouped fold 0, and as many training photos (size control)
     T.drop(columns=['path']).to_csv(f'{FRO}/images.csv', index=False); PAIRS.to_csv(f'{FRO}/pairs.csv', index=False)
 real = (T.kind == 'real').values; it = real & (T.source == 'internal').values; N_REAL = int(real.sum())
 named = {'released split, test part': T.leak_orig[it & (T.split_leak == 'test').values], 'clean split, test part': T.leak_clean[it & (T.split_clean == 'test').values],
@@ -227,6 +236,8 @@ cache = build_cache(T.path.values[real], f'{WORKDIR}/cache.npy', CACHE_PX, extra
 leak.fill_copies(cache, T); cache.flush(); del cache
 np.save(f'{WORKDIR}/labels.npy', T.y.values.astype(np.int64))
 S, JOBS = leak.build_plan(T, MODELS, SEEDS, K, DOSE_RATES, TYPE_RATE, controls=cvtrain.CONTROLS)
+XJ = leak.extra_plan(T, S, EXTRA_MODELS, SEEDS, K, DOSE_RATES) if hasattr(leak, 'extra_plan') else []
+cut = next((n for n, j in enumerate(JOBS) if j['seed'] != SEEDS[0]), len(JOBS)); JOBS = JOBS[:cut] + XJ + JOBS[cut:]   # extra checks run right after the first seed
 CFG = {**TRAIN, 'n_cls': len(CLASSES), 'models': MODELS, 'cache_px': CACHE_PX, 'hash_thr': HASH_THR, 'sim_thr': SIM_THR,
        'lr': {m: cvtrain.MODELS[m]['lr'] for m in MODELS}, 'timm': {m: cvtrain.MODELS[m]['timm'] for m in MODELS}}
 if RESUMED:
@@ -347,6 +358,62 @@ try:
     if part: SKIPPED.append(f'group-counted-once table: {len(part)} (model, seed) pairs left out, not finished under both split types: {part[:6]}')
 except Exception as e: print('[group counted once] skipped:', type(e).__name__, e); SKIPPED.append(f'group-counted-once table: {type(e).__name__}')
 save_to_hf('tables'); print('elapsed', elapsed())
+
+# %% [markdown]
+# ## Cell 9c: Three extra checks (two models, to save time)
+# 1. **Second fold assignment:** the folds are made again with another seed. Does the gap stay?
+# 2. **Another copy rule:** grouped folds made with a stricter (0.96) and a looser (0.90) similarity threshold. Does the gap depend on the rule?
+# 3. **Size control for planted copies:** the same number and types of copies, but of training photos. Is the gain from seeing a copy of the test photo, or only from a bigger training set?
+
+# %% 9c. Extra checks
+def acc_table(d, by):
+    """Per-photo accuracy per group of rows, with the number of photos, so an unfinished part is easy to see."""
+    return d.groupby(by).agg(photos=('idx', 'nunique'), acc=('correct', 'mean')).reset_index()
+try:
+    runs = audit.read_runs(RUNS, [j for j in JOBS if j['exp'] in ('cv2', 'cvrule', 'dosectl')]); cvA = R['_frames']['cv']
+    cv1 = cvA[(cvA['data'] == 'internal') & (cvA.seed == SEEDS[0]) & cvA.model.isin(EXTRA_MODELS)]; n_int = int(it.sum())
+    # 1. second fold assignment
+    c2 = audit.frame(runs, T, 'cv2')
+    if len(c2):
+        A = []
+        for name, d in [(f'first (fold seed 42)', cv1), (f'second (fold seed {FOLD_SEED_B})', c2)]:
+            g, _, part = group_counted_once(d); g.insert(0, 'fold_assignment', name)
+            w = g.pivot(index='model', columns='proto', values='acc_per_photo'); g['gap_per_photo'] = g.model.map(w['random5'] - w['group5']); A.append(g)
+            if part: SKIPPED.append(f'second fold assignment, {name}: not finished for {part}')
+        A = pd.concat(A, ignore_index=True); A.to_csv(f'{TAB}/second_fold_assignment.csv', index=False)
+        print('\n=== SECOND FOLD ASSIGNMENT (training seed %d) ===\n' % SEEDS[0], A.round(4).to_string(index=False))
+    else: SKIPPED.append('second fold assignment: no finished jobs')
+    # 2. another copy rule
+    cr = audit.frame(runs, T, 'cvrule')
+    if len(cr):
+        B = acc_table(pd.concat([cv1, cr], ignore_index=True), ['model', 'proto']); B = B[B.photos == n_int]
+        rnd = B[B.proto == 'random5'].set_index('model').acc; B['gap_random_minus_this'] = B.model.map(rnd) - B.acc
+        rule = {'random5': 'none (random folds)', 'group5': f'similarity >= {SIM_THR} (main rule)'}
+        B['copy_rule'] = [rule.get(p, 'similarity >= 0.' + p[-2:]) for p in B.proto]
+        B['copy_groups'] = [T[it]['dup_group' if p == 'group5' else 'dup_group_' + p.split('_')[-1]].nunique() if p != 'random5' else n_int for p in B.proto]
+        B['share_test_photos_with_main_rule_copy_in_training'] = [float((T[it]['leak_' + p] != '').mean()) for p in B.proto]
+        B.to_csv(f'{TAB}/copy_rule_sensitivity.csv', index=False)
+        print('\n=== ANOTHER COPY RULE (training seed %d) ===\n' % SEEDS[0], B.round(4).to_string(index=False))
+    else: SKIPPED.append('copy rule check: no finished jobs (or the other thresholds gave no groups)')
+    # 3. size control for planted copies
+    dc = audit.frame(runs, T, 'dosectl'); ds = R['_frames']['dose']; C = []
+    if len(dc) and len(ds):
+        key = ['proto', 'model', 'seed']; a = ds[ds.proto.str.startswith('mix@')].set_index(key + ['idx']).correct; b = dc.set_index(key + ['idx']).correct
+        for k_ in sorted(set(a.index.droplevel('idx')) & set(b.index.droplevel('idx'))):
+            x, y_ = a.loc[k_], b.loc[k_].reindex(a.loc[k_].index); L = x.index.isin(S[f"dose.r{k_[0].split('@')[1]}.leaked"])
+            if y_.isna().any(): continue
+            C.append({'rate': float(k_[0].split('@')[1]), 'model': k_[1], 'seed': k_[2], 'n': len(x), 'n_with_copy': int(L.sum()),
+                      'acc_copies_of_test_photos': x.mean(), 'acc_copies_of_training_photos': y_.mean(), 'difference': x.mean() - y_.mean(),
+                      'difference_on_photos_with_copy': x[L].mean() - y_[L].mean() if L.any() else np.nan,
+                      'difference_on_photos_without_copy': x[~L].mean() - y_[~L].mean() if (~L).any() else np.nan})
+    if C:
+        C = pd.DataFrame(C); C.to_csv(f'{TAB}/planted_copies_control_per_seed.csv', index=False)
+        g = C.groupby(['rate', 'model']); CS = g.mean(numeric_only=True).drop(columns=['seed']).join(g.difference.std().rename('difference_sd')).join(g.size().rename('seeds')).reset_index()
+        CS.to_csv(f'{TAB}/planted_copies_control.csv', index=False)
+        print('\n=== PLANTED COPIES, SIZE CONTROL: copies of test photos against the same number of copies of training photos ===\n', CS.round(4).to_string(index=False))
+    else: SKIPPED.append('planted-copy size control: no finished pairs of jobs')
+except Exception as e: print('[extra checks] skipped:', type(e).__name__, e); SKIPPED.append(f'extra checks stopped ({type(e).__name__})')
+save_to_hf('extra checks'); print('elapsed', elapsed())
 
 # %% [markdown]
 # ## Cell 9b: A published recipe under both splits (Valerio and Ticona 2026, Vet. Sci. 13(9):962)
@@ -532,6 +599,7 @@ Jobs done: {DONE} of {len(JOBS)}. Models: {", ".join(MODELS)}. Seeds: {SEEDS}.
 - `tables/public_sets_cv.csv`, `tables/public_sets_inflation.csv`, `tables/public_to_internal.csv`: inside the public sets.
 - `tables/vet_confirmed_subset.csv`: accuracy against the vet diagnosis (AI-assisted labels).
 - `tables/efficiency.csv`: size and speed (Kaggle machine, not a phone). `gpu_utilisation.csv`: load of each GPU.
+- `tables/second_fold_assignment.csv`, `tables/copy_rule_sensitivity.csv`, `tables/planted_copies_control.csv`: the three extra checks (cell 9c).
 - `tables/published_recipe.csv`: the frozen-encoder recipe of Valerio and Ticona 2026 under random and grouped folds (cell 9b).
 - `tables/per_image_cv.csv.gz`, `tables/confusion_matrices.json`: per-photo predictions and confusion matrices.
 - `frozen/`: photos, copy groups, folds, copy pairs, job list and settings. `runs/`: raw output of every job.

@@ -179,3 +179,45 @@ def build_plan(T, models, seeds, k=5, dose_rates=(0.1, 0.25, 0.5, 1.0), type_rat
                         for m_ in models:
                             job("pub", s, p, f, m_, sd, f"pub.{s}.{p}.f{f}.tr", {"test": f"pub.{s}.{p}.f{f}.te", "int": "int.all"})
     return S, J
+
+def control_bases(T, te0, tr0, seed=0):
+    """Size control for the planted-copy test: as many TRAINING photos of each class as the test fold has.
+    Copies of these photos make the training set bigger by the same amount, but none of them is a copy of a test photo."""
+    rng = np.random.default_rng(seed + 1); y = np.asarray(T.y.values); te0, tr0 = np.asarray(te0), np.asarray(tr0); out = []
+    for c in sorted(set(y[te0])):
+        pool = tr0[y[tr0] == c]; out.append(rng.choice(pool, min(len(pool), int((y[te0] == c).sum())), replace=False))
+    return np.sort(np.concatenate(out))
+
+def extra_plan(T, S, models, seeds, k=5, dose_rates=(0.1, 0.25, 0.5, 1.0), ctrl_seeds=3, seed=0):
+    """Three extra checks, added to the sets S (changed in place). Returns the extra jobs.
+      cv2      a second fold assignment (columns random5_b, group5_b): does the gap depend on how the groups fell into folds?
+      cvrule   grouped folds made with another copy rule (columns group5_s096, group5_s090, ...): does the gap depend on the rule?
+      dosectl  planted copies of TRAINING photos, same number and copy types as the planted copies of test photos:
+               separates "a copy of the test photo is in training" from "the training set is bigger"
+    cv2 and cvrule use the first seed; dosectl uses the first `ctrl_seeds` seeds."""
+    real = (T.kind == "real").values; internal = real & (T.source == "internal").values; J = []
+    def put(name, mask_or_idx):
+        a = np.asarray(mask_or_idx); S[name] = np.sort(np.where(a)[0] if a.dtype == bool else a).astype(np.int32); return name
+    def job(exp, proto, fold, model, sd, train, test):
+        J.append({"id": f"{exp}.internal.{proto}.f{fold}.{model}.s{sd}", "exp": exp, "data": "internal", "proto": proto, "fold": fold,
+                  "model": model, "seed": int(sd), "train": train, "evals": {"test": test}, "controls": []})
+    def folds(exp, tag, col, proto):
+        if col not in T or not (T[col].values[internal] >= 0).all(): return
+        for f in range(k):
+            te = put(f"{tag}.f{f}.te", internal & (T[col].values == f)); tr = put(f"{tag}.f{f}.tr", internal & (T[col].values != f))
+            for m_ in models: job(exp, proto, f, m_, seeds[0], tr, te)
+    for p in ["random5", "group5"]: folds("cv2", f"int2.{p}", p + "_b", p)
+    for col in sorted(c for c in T.columns if c.startswith("group5_s")): folds("cvrule", f"intr.{col}", col, col)
+    te0 = S["int.group5.f0.te"]; perm = np.random.default_rng(seed).permutation(te0); y = T.y.values
+    cp = np.where(T.kind.values == "copy")[0]; ctrl = cp[~np.isin(T.copy_of.values[cp], te0)]
+    if len(ctrl):
+        bases = np.unique(T.copy_of.values[ctrl]); slot = {}          # control photo -> place of a test photo of the same class
+        for c in sorted(set(y[perm])):
+            for q, b in zip([q for q, v in enumerate(perm) if y[v] == c], bases[y[bases] == c]): slot[int(b)] = q
+        c_pos = np.array([slot.get(int(v), 10 ** 9) for v in T.copy_of.values[ctrl]]); c_ty = T.copy_type.values[ctrl]
+        for r in dose_rates:
+            m = int(round(r * len(perm))); sel = (c_pos < m) & (c_ty == np.array(COPY_TYPES)[np.minimum(c_pos, 10 ** 8) % len(COPY_TYPES)])
+            tr = put(f"dosectl.mix.r{r}.tr", np.r_[S["int.group5.f0.tr"], ctrl[sel]])
+            for sd in seeds[:ctrl_seeds]:
+                for m_ in models: job("dosectl", f"mix@{r}", 0, m_, sd, tr, "int.group5.f0.te")
+    return J

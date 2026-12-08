@@ -1,6 +1,6 @@
 # %% [markdown]
 # # Notebook 08: how much do copies and shortcuts inflate cattle disease classifiers? (computer-vision paper)
-# **Settings:** GPU **T4 x2**, Internet ON, Kaggle Secret `HF_TOKEN` (a token that can write to `zahir9897/smartvet-sg-results`). If the GitHub repo SMARTVET is private, also a Kaggle Secret `GITHUB_TOKEN` (read access to that repo). Run with **Save Version -> Save & Run All (Commit)**. Everything is saved to Hugging Face `smartvet-sg-results/nb08_cv_paper_v1/` while it runs.
+# **Settings:** GPU **T4 x2**, Internet ON, Kaggle Secret `HF_TOKEN` (a token that can write to `zahir9897/smartvet-sg-results`). If the GitHub repo SMARTVET is private, also a Kaggle Secret `GITHUB_TOKEN` (read access to that repo). Attach the Kaggle datasets named in `EXTRA_SETS` (Add Input). Run with **Save Version -> Save & Run All (Commit)**. Everything is saved to Hugging Face `smartvet-sg-results/nb08_cv_paper_v1/` while it runs.
 #
 # **Scope:** image classifiers only (FMD, LSD, Healthy). No sign layer, no decoder, no chat.
 #
@@ -51,7 +51,7 @@ ROOT = '/kaggle/working/SMARTVET/smartvet_vqa'
 sys.path.insert(0, ROOT)
 os.environ['HF_TOKEN'] = UserSecretsClient().get_secret('HF_TOKEN')
 
-TAG = 'v1'                                         # change it when a training setting below changes
+TAG = 'v2'                                         # v1 = first run (our photos + Zenodo). v2 = the public Kaggle sets below added: new copy groups and folds
 MODELS = ['efficientnet_b0', 'resnet50', 'convnext_tiny', 'mobilenetv4_m', 'deit_small']
 SEEDS = [42, 43, 44]
 K = 5                                              # folds
@@ -63,7 +63,15 @@ DOSE_RATES = [0.1, 0.25, 0.5, 1.0]                 # share of test photos with a
 TYPE_RATE = 0.5                                    # rate used to compare the copy types
 BUDGET_H = 10.0                                    # workers start no new job after this many hours
 NEW_MENDELEY = ['ggpwpscjvm']                      # new FMD-LSD field set (not hand-checked yet: audit and public-set test only)
-EXTRA_DIRS = {}                                    # optional: {'name': '/kaggle/input/<dataset folder>'} with class folders
+def kaggle_input(slug):
+    """Folder of an attached Kaggle dataset (the mount path is not the same on every Kaggle version)."""
+    hits = [p for pat in ['/kaggle/input/%s', '/kaggle/input/*/%s', '/kaggle/input/*/*/%s'] for p in sorted(glob.glob(pat % slug))]
+    assert hits, f'dataset {slug} is not attached (Add Input). Attached now: ' + str(glob.glob('/kaggle/input/*'))
+    return hits[0]
+EXTRA_SETS = {'cowhealth6k_full': 'cowhealth-6k-cow-disease-detection',     # the full Kaggle collection our 2,317 photos were taken from
+              'kaggle_lumpy_1024': 'lumpy-skin-images-dataset'}             # LSD / normal skin, 1,024 photos
+EXTRA_DIRS = {name: kaggle_input(slug) for name, slug in EXTRA_SETS.items()}
+EXTRA_SKIP = ['/Mastitis/']                        # folders left out (its "normal teats" folder would be read as Healthy)
 OUT = '/kaggle/working/results08'; RUNS = f'{OUT}/runs'; TAB = f'{OUT}/tables'; FRO = f'{OUT}/frozen'
 WORKDIR = '/tmp/nb08'; HF_DIR = f'nb08_cv_paper_{TAG}'; HF_OUT = 'zahir9897/smartvet-sg-results'
 for d in [RUNS, TAB, FRO, WORKDIR]: os.makedirs(d, exist_ok=True)
@@ -126,6 +134,7 @@ print(df.groupby(['split_leak', 'disease']).size().unstack(fill_value=0)); print
 # %% 3. Public sets
 from smartvet.data.external import load_external, download_mendeley, scan_folder, readable
 ext = load_external(EXTRA_DIRS)
+if len(ext) and EXTRA_SKIP: ext = ext[~ext.id.str.contains('|'.join(EXTRA_SKIP))].reset_index(drop=True)
 if not len(ext): ext = pd.DataFrame(columns=['id', 'path', 'disease', 'source']); print('WARNING: no public set was downloaded; the external rows will be missing')
 for ds in NEW_MENDELEY:
     try:

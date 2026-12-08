@@ -53,7 +53,7 @@ os.environ['HF_TOKEN'] = UserSecretsClient().get_secret('HF_TOKEN')
 
 TAG = 'v2'                                         # v1 = first run (our photos + Zenodo). v2 = the public Kaggle sets below added: new copy groups and folds
 MODELS = ['efficientnet_b0', 'resnet50', 'convnext_tiny', 'mobilenetv4_m', 'deit_small']
-SEEDS = [42, 43, 44]
+SEEDS = [42, 43, 44, 45, 46]                       # five seeds (the first run, v1, had 42-44)
 K = 5                                              # folds
 TRAIN = {'epochs': 12, 'bs': 32, 'size': 224, 'wd': 0.05, 'label_smoothing': 0.1}
 CACHE_PX = 256
@@ -318,6 +318,15 @@ show('public_sets_inflation', 'PUBLIC SETS: random folds minus grouped folds ins
 show('public_to_internal', 'TRAINED ON A PUBLIC SET, TESTED ON OUR PHOTOS', ['data', 'proto', 'model', 'n', 'acc', 'balanced_acc', 'macro_f1_present', 'miss_rate'])
 show('vet_confirmed_subset', 'VET-CONFIRMED PHOTOS (AI-assisted vet labels)')
 show('efficiency', 'SIZE AND SPEED', None, 2)
+try:   # each copy group counted once: a group of 10 copies weighs the same as one single photo
+    cvf = R['_frames']['cv']; cvf = cvf[cvf['data'] == 'internal'] if 'data' in cvf else cvf
+    g1 = cvf.groupby(['model', 'proto', 'seed', 'group'])['correct'].mean().groupby(['model', 'proto', 'seed']).mean()
+    G1 = g1.groupby(['model', 'proto']).agg(acc_group_counted_once='mean', sd='std', seeds='count').reset_index()
+    G1 = G1.merge(cvf.groupby(['model', 'proto'])['correct'].mean().rename('acc_per_photo').reset_index())
+    G1['groups'] = cvf['group'].nunique(); w = G1.pivot(index='model', columns='proto', values='acc_group_counted_once')
+    if {'random5', 'group5'} <= set(w.columns): G1['inflation_group_counted_once'] = G1['model'].map(w['random5'] - w['group5'])
+    G1.to_csv(f'{TAB}/group_counted_once.csv', index=False); print('\n=== EACH COPY GROUP COUNTED ONCE ===\n', G1.round(4).to_string(index=False))
+except Exception as e: print('[group counted once] skipped:', type(e).__name__, e)
 save_to_hf('tables'); print('elapsed', elapsed())
 
 # %% [markdown]

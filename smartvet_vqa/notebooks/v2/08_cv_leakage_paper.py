@@ -330,6 +330,98 @@ except Exception as e: print('[group counted once] skipped:', type(e).__name__, 
 save_to_hf('tables'); print('elapsed', elapsed())
 
 # %% [markdown]
+# ## Cell 9b: A published recipe under both splits (Valerio and Ticona 2026, Vet. Sci. 13(9):962)
+# Their recipe, taken from their Methods: frozen pretrained encoder, 224 px with no centre crop, features standardised on the training fold, one linear layer, class-weighted cross-entropy, AdamW (learning rate 1e-3, weight decay 0.01, cosine schedule), batch 64, at most 100 epochs, early stop after 10 epochs with no gain in macro-F1 on an inner grouped validation part, 5 start seeds per fold.
+# **Not the same as the paper:** the exact encoder checkpoints are not named there (the `timm` names below are our choice); their hand-cleaned 1,277-photo set is not public as a list, so the recipe runs on our photos and on the public sets; their temperature scaling is left out (it does not change accuracy). So this is their recipe, not a reproduction of their numbers.
+
+# %% 9b. Published recipe (frozen encoder + linear layer)
+PUB_ENC = {'ConvNeXt-Base': 'convnext_base.fb_in22k_ft_in1k', 'ResNet50-BiT': 'resnetv2_50x1_bit.goog_in21k_ft_in1k',
+           'EfficientNetV2-M': 'tf_efficientnetv2_m.in21k_ft_in1k', 'ViT-B/16 AugReg': 'vit_base_patch16_224.augreg_in21k_ft_in1k',
+           'CLIP ViT-B/16': 'vit_base_patch16_clip_224.openai', 'MAE ViT-B/16': 'vit_base_patch16_224.mae'}
+PUB_HEAD = {'lr': 1e-3, 'wd': 0.01, 'bs': 64, 'epochs': 100, 'patience': 10, 'inner_val': 0.143, 'seeds': [0, 1, 2, 3, 4]}
+def frozen_features(tag, rows, bs=128):
+    """Features of the cached photos `rows` from a frozen timm encoder (224 px, no crop, the encoder's own mean and std). Uses every GPU."""
+    import timm, torch.nn.functional as Fn
+    net = timm.create_model(tag, pretrained=True, num_classes=0).eval()
+    mean = torch.tensor(net.pretrained_cfg['mean']).view(1, 3, 1, 1).cuda(); std = torch.tensor(net.pretrained_cfg['std']).view(1, 3, 1, 1).cuda()
+    net = torch.nn.DataParallel(net.cuda()) if NGPU > 1 else net.cuda()
+    px = np.load(f'{WORKDIR}/cache.npy', mmap_mode='r'); out = []
+    with torch.no_grad(), torch.autocast('cuda', dtype=torch.float16):
+        for a in range(0, len(rows), bs):
+            x = torch.from_numpy(np.ascontiguousarray(px[np.sort(rows[a:a + bs])])).cuda().permute(0, 3, 1, 2).float() / 255
+            x = Fn.interpolate(x, size=(224, 224), mode='bilinear', antialias=True, align_corners=False)
+            out.append(net((x - mean) / std).float().cpu())
+    del net; torch.cuda.empty_cache()
+    return torch.cat(out).numpy()
+def linear_head(Xtr, ytr, gtr, Xte, seed, n_cls, cfg=PUB_HEAD, dev=None):
+    """The head of the published recipe. Returns the predicted class of every test row."""
+    from sklearn.model_selection import GroupShuffleSplit
+    from sklearn.metrics import f1_score
+    dev = dev or ('cuda' if torch.cuda.is_available() else 'cpu')
+    a, v = next(GroupShuffleSplit(1, test_size=cfg['inner_val'], random_state=seed).split(Xtr, ytr, gtr))      # inner part, split by copy group
+    mu, sd = Xtr[a].mean(0), Xtr[a].std(0) + 1e-6
+    Z = lambda X: torch.tensor((X - mu) / sd, dtype=torch.float32, device=dev)
+    Xa, Xv, Xt = Z(Xtr[a]), Z(Xtr[v]), Z(Xte); ya = torch.tensor(ytr[a], device=dev)
+    cnt = np.bincount(ytr[a], minlength=n_cls).astype(float); wgt = torch.tensor(len(a) / (n_cls * np.maximum(cnt, 1)), dtype=torch.float32, device=dev)
+    torch.manual_seed(seed); head = torch.nn.Linear(Xa.shape[1], n_cls).to(dev)
+    opt = torch.optim.AdamW(head.parameters(), lr=cfg['lr'], weight_decay=cfg['wd']); sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, cfg['epochs'])
+    gen = torch.Generator(device='cpu').manual_seed(seed); best, keep, bad = -1.0, None, 0
+    for ep in range(cfg['epochs']):
+        head.train(); order = torch.randperm(len(a), generator=gen).to(dev)
+        for b in range(0, len(a), cfg['bs']):
+            k = order[b:b + cfg['bs']]; opt.zero_grad(); torch.nn.functional.cross_entropy(head(Xa[k]), ya[k], weight=wgt).backward(); opt.step()
+        sched.step(); head.eval()
+        with torch.no_grad(): f1 = f1_score(ytr[v], head(Xv).argmax(1).cpu().numpy(), average='macro')
+        if f1 > best + 1e-9: best, bad, keep = f1, 0, {n: p.detach().clone() for n, p in head.state_dict().items()}
+        else:
+            bad += 1
+            if bad >= cfg['patience']: break
+    head.load_state_dict(keep)
+    with torch.no_grad(): return head(Xt).argmax(1).cpu().numpy()
+def recipe_rows(F, y, grp, folds, data, enc, cfg=PUB_HEAD):
+    """One row per (split type, seed): every photo is predicted once, by the head that did not train on its fold."""
+    from sklearn.metrics import balanced_accuracy_score, f1_score
+    rows = []; n_cls = int(y.max()) + 1
+    for proto, fold in folds.items():
+        for seed in cfg['seeds']:
+            pred = np.full(len(y), -1)
+            for f in sorted(set(fold)):
+                te = fold == f; pred[te] = linear_head(F[~te], y[~te], grp[~te], F[te], seed, n_cls, cfg)
+            rows.append({'data': data, 'encoder': enc, 'proto': proto, 'seed': seed, 'n': len(y), 'acc': float((pred == y).mean()),
+                         'balanced_acc': balanced_accuracy_score(y, pred), 'macro_f1': f1_score(y, pred, average='macro')})
+    return rows
+def recipe_summary(PR):
+    """Mean and SD over seeds, and random folds minus grouped folds (the same photos are scored in both)."""
+    m = PR.groupby(['data', 'encoder', 'proto'])[['acc', 'balanced_acc', 'macro_f1']].agg(['mean', 'std'])
+    m.columns = [c if s == 'mean' else c + '_sd' for c, s in m.columns]; m = m.reset_index()
+    w = m.pivot(index=['data', 'encoder'], columns='proto', values=['acc', 'balanced_acc'])
+    if {'random', 'grouped'} <= set(m.proto):
+        d = pd.DataFrame({'acc_random_minus_grouped': w['acc']['random'] - w['acc']['grouped'],
+                          'balanced_acc_random_minus_grouped': w['balanced_acc']['random'] - w['balanced_acc']['grouped']}).reset_index()
+        m = m.merge(d, on=['data', 'encoder'])
+    return m
+try:
+    sets = {'internal': (np.where(it)[0], 'random5', 'group5')}
+    for s in sorted(set(T.source[real & (T.pub_random5 >= 0).values])): sets[s] = (np.where(real & (T.source == s).values & (T.pub_random5 >= 0).values)[0], 'pub_random5', 'pub_group5')
+    need = np.unique(np.concatenate([v[0] for v in sets.values()])); pos = {r: k for k, r in enumerate(need)}; PR = []
+    for enc, tag in PUB_ENC.items():
+        try:
+            t1 = time.time(); F = frozen_features(tag, need)
+            for data, (rows, cr, cg) in sets.items():
+                k = np.array([pos[r] for r in rows])
+                PR += recipe_rows(F[k], T.y.values[rows], T.dup_group.values[rows], {'random': T[cr].values[rows], 'grouped': T[cg].values[rows]}, data, enc)
+            print(f'{enc:18s} ({tag}) done | features {F.shape} | {time.time() - t1:.0f} s')
+        except Exception as e: print(f'{enc} skipped:', type(e).__name__, str(e)[:200])
+        if PR: pd.DataFrame(PR).to_csv(f'{TAB}/published_recipe_per_seed.csv', index=False)
+    PS = recipe_summary(pd.DataFrame(PR)); PS.to_csv(f'{TAB}/published_recipe.csv', index=False)
+    json.dump({'paper': 'Valerio and Ticona 2026, Vet. Sci. 13(9):962, doi 10.3390/vetsci13090962', 'encoders_timm_our_choice': PUB_ENC, 'head': PUB_HEAD,
+               'not_as_in_paper': ['encoder checkpoints not named in the paper', 'data: our photos and public sets, not their cleaned 1,277 photos', 'no temperature scaling']},
+              open(f'{TAB}/published_recipe_settings.json', 'w'), indent=1)
+    print('\n=== PUBLISHED RECIPE (frozen encoder + linear layer): random folds against grouped folds ===\n', PS.round(4).to_string(index=False))
+except Exception as e: print('[published recipe] skipped:', type(e).__name__, e)
+save_to_hf('published recipe'); print('elapsed', elapsed())
+
+# %% [markdown]
 # ## Cell 10: Figures (saved as PNG in `figures/`)
 
 # %% 10. Figures
@@ -410,6 +502,7 @@ Jobs done: {DONE} of {len(JOBS)}. Models: {", ".join(MODELS)}. Seeds: {SEEDS}.
 - `tables/public_sets_cv.csv`, `tables/public_sets_inflation.csv`, `tables/public_to_internal.csv`: inside the public sets.
 - `tables/vet_confirmed_subset.csv`: accuracy against the vet diagnosis (AI-assisted labels).
 - `tables/efficiency.csv`: size and speed (Kaggle machine, not a phone). `gpu_utilisation.csv`: load of each GPU.
+- `tables/published_recipe.csv`: the frozen-encoder recipe of Valerio and Ticona 2026 under random and grouped folds (cell 9b).
 - `tables/per_image_cv.csv.gz`, `tables/confusion_matrices.json`: per-photo predictions and confusion matrices.
 - `frozen/`: photos, copy groups, folds, copy pairs, job list and settings. `runs/`: raw output of every job.
 - `figures/`: ladder, planted copies, gain by copy type, confusion matrices.

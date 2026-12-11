@@ -1,30 +1,32 @@
 {
   "status": "DRAFT sign list - the project veterinarian must correct it before labelling starts",
   "signs_when_unsure": false,
+  "wording": "Labels are easy English for the screen. The ids (for example mouth_vesicles) are the standard names and are what is saved.",
+  "batch": {"size": 500, "shared": 60, "shared_pool": 224},
   "regions": [
-    {"id": "mouth", "label": "Mouth / muzzle", "signs": ["mouth_vesicles", "mouth_erosions", "drooling_saliva", "nasal_discharge"]},
+    {"id": "mouth", "label": "Mouth / nose", "signs": ["mouth_vesicles", "mouth_erosions", "drooling_saliva", "nasal_discharge"]},
     {"id": "feet", "label": "Feet / hooves", "signs": ["hoof_lesions", "lameness_posture"]},
     {"id": "skin", "label": "Skin / body", "signs": ["skin_nodules", "skin_crusts_scabs", "skin_ulcer_necrosis", "hair_loss", "swollen_lymph_nodes"]},
     {"id": "eye", "label": "Eye", "signs": ["eye_discharge"]},
     {"id": "other", "label": "None of these", "signs": []}
   ],
   "signs": {
-    "mouth_vesicles": "Blisters in the mouth or on the muzzle",
-    "mouth_erosions": "Raw sores / erosions in the mouth",
-    "drooling_saliva": "Drooling, ropey saliva",
-    "nasal_discharge": "Nasal discharge",
-    "hoof_lesions": "Sores between or around the hooves",
-    "lameness_posture": "Lame stance / not bearing weight",
-    "skin_nodules": "Raised skin nodules (lumps)",
-    "skin_crusts_scabs": "Crusts or scabs",
-    "skin_ulcer_necrosis": "Ulcers or dead skin",
-    "hair_loss": "Hair loss",
-    "swollen_lymph_nodes": "Swollen lymph nodes",
-    "eye_discharge": "Eye discharge"
+    "mouth_vesicles": "Water bubble in the mouth or on the nose (not burst)",
+    "mouth_erosions": "Open red wound in the mouth",
+    "drooling_saliva": "Saliva hanging from the mouth",
+    "nasal_discharge": "Fluid from the nose",
+    "hoof_lesions": "Wound between or around the hooves",
+    "lameness_posture": "Limping, or not standing on one leg",
+    "skin_nodules": "Round hard lumps on the skin",
+    "skin_crusts_scabs": "Dry crust on a wound",
+    "skin_ulcer_necrosis": "Deep open wound or dead skin",
+    "hair_loss": "Hair fallen out",
+    "swollen_lymph_nodes": "Swollen glands (neck, shoulder, leg)",
+    "eye_discharge": "Fluid from the eye"
   },
   "diagnoses": [
-    {"id": "FMD", "label": "FMD"},
-    {"id": "LSD", "label": "Lumpy skin"},
+    {"id": "FMD", "label": "Foot and mouth (FMD)"},
+    {"id": "LSD", "label": "Lumpy skin (LSD)"},
     {"id": "Healthy", "label": "Healthy"},
     {"id": "other", "label": "Other disease"},
     {"id": "unsure", "label": "Cannot say"}

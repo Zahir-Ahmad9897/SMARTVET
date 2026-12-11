@@ -2,6 +2,7 @@
 //   node tools/vet_app/test_smoke.mjs            (set BROWSER=<path to msedge.exe / chrome> if it is not found)
 // Checks: the key leaves the address bar, part 1 (blind) cannot be saved until every answer is tapped, reject,
 // AI-suggested photos (pre-selected, editable, open answers still required), and the save request sent to Hugging Face.
+// Second part (rater vetB, link with &b=2, small batch settings): only the batch photos are shown, Skip, the skipped list.
 import { spawn } from "node:child_process";
 import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import os from "node:os";
 import { fileURLToPath } from "node:url";
@@ -18,8 +19,9 @@ const manifest = JSON.stringify({ version: 3, items: [
 const server = http.createServer((q, s) => {
   const u = q.url.split("?")[0];
   if (u === "/pack/config.json") return s.end(cfg);
-  if (u === "/pack/manifest.json") return s.end(manifest);
-  if (u.startsWith("/pack/img/")) { s.setHeader("Content-Type", "image/png"); return s.end(png); }
+  if (u === "/pack2/config.json") return s.end(JSON.stringify({ ...JSON.parse(cfg), batch: { size: 3, shared: 1, shared_pool: 2 } }));
+  if (u === "/pack/manifest.json" || u === "/pack2/manifest.json") return s.end(manifest);
+  if (u.startsWith("/pack/img/") || u.startsWith("/pack2/img/")) { s.setHeader("Content-Type", "image/png"); return s.end(png); }
   const f = path.join(here, u.replace(/^\/app\//, "") || "index.html");
   if (u.startsWith("/app/") && fs.existsSync(f)) { s.setHeader("Content-Type", f.endsWith(".html") ? "text/html" : f.endsWith(".js") ? "text/javascript" : "application/octet-stream"); return s.end(fs.readFileSync(f)); }
   s.statusCode = 404; s.end("no");
@@ -44,6 +46,9 @@ try {
   await send("Page.addScriptToEvaluateOnNewDocument", { source: `
     window.__commits = []; const of = window.fetch.bind(window);
     window.fetch = (u, o) => { u = String(u);
+      if (u.startsWith("https://huggingface.co/api/datasets/t/r2/commit/main")) { window.__commits.push({ body: o.body, auth: o.headers.Authorization }); return Promise.resolve(new Response("{}", { status: 200 })); }
+      if (u.startsWith("https://huggingface.co/api/datasets/t/r2/tree/")) return Promise.resolve(new Response("[]", { status: 404 }));
+      if (u.startsWith("https://huggingface.co/datasets/t/r2/resolve/main/")) return of(u.replace("https://huggingface.co/datasets/t/r2/resolve/main/", location.origin + "/pack2/"), { cache: "no-store" });
       if (u.startsWith("https://huggingface.co/api/datasets/t/r/commit/main")) { window.__commits.push({ body: o.body, auth: o.headers.Authorization }); return Promise.resolve(new Response("{}", { status: 200 })); }
       if (u.startsWith("https://huggingface.co/api/datasets/t/r/tree/")) return Promise.resolve(new Response("[]", { status: 404 }));
       if (u.startsWith("https://huggingface.co/datasets/t/r/resolve/main/")) return of(u.replace("https://huggingface.co/datasets/t/r/resolve/main/", location.origin + "/pack/"), { cache: "no-store" });
@@ -87,6 +92,29 @@ try {
   ok(d.ans.c.action === "confirmed" && d.ans.c.diagnosis === "LSD" && d.ans.c.quality === "fair" && d.ans.c.signs.swollen_lymph_nodes === "absent", "accepted AI suggestion stored as confirmed, plus the answers the vet added");
   ok(d.ans.d.action === "edited" && d.ans.d.diagnosis === "Healthy" && d.ans.d.signs.mouth_vesicles === "present", "changed AI suggestion stored as edited");
   ok(d.sync.includes("saved"), "status shows saved");
+  // ---- batch 2 of size 3 with 1 shared photo: shared = a, own photos of batch 2 = d  ->  the vet sees a and d only
+  await send("Page.navigate", { url: `http://127.0.0.1:${port}/app/index.html?part=2#r=t/r2&k=hf_TESTKEY&v=vetB&b=2` });
+  await wait(`!!document.querySelector("#go")`, "batch: intro");
+  ok((await ev(`document.querySelector("#screen").textContent`)).includes("Skip"), "intro explains Skip");
+  ok(await ev(`document.querySelector("#count").textContent === "0 / 2" && items.map(x => x.id).join("") === "ad"`), "batch 2 shows the shared photo and its own photo only (0 / 2)");
+  await tap("#go"); await wait(`!document.querySelector("#form").classList.contains("hide")`, "batch: form shown");
+  ok((await main()).startsWith("off:"), "batch: save is disabled before any answer");
+  await tap(`#foot [data-a="skip"]`); await wait(`!!document.querySelector("#go")`, "skip moves to the next photo");
+  ok(await ev(`document.querySelector("#count").textContent === "0 / 2"`), "a skipped photo is not counted as answered");
+  await ev(`flush()`); await wait(`window.__commits.length > 0 && !saving`, "skip sent");
+  const k1 = await ev(`JSON.parse(atob(window.__commits[window.__commits.length-1].body.split("\\n").map(JSON.parse).find(l => l.key === "file").value.content))`);
+  ok(k1.a.action === "skipped" && !k1.a.diagnosis && k1.a.b === 2, "skipped photo stored as skipped, without labels, with the batch number");
+  await tap("#go"); await wait(`!!document.querySelector("#form .note")`, "batch: AI photo shown");
+  await tap("#foot .main");
+  await wait(`document.querySelector("#screen").textContent.includes("Skipped photos: 1")`, "end screen lists the skipped photo");
+  await tap("#sk"); await wait(`document.querySelector("#part").textContent.includes("skipped")`, "skipped photo opens again");
+  ok(await ev(`document.querySelectorAll("#form .chip.on").length === 0`), "skipped photo opens empty");
+  await tap(`[data-g="reject"][data-v="unreadable"]`); await tap("#foot .main");
+  await wait(`document.querySelector("#screen").textContent.includes("No more skipped photos")`, "skipped list is empty after the answer");
+  ok(await ev(`document.querySelector("#count").textContent === "2 / 2"`), "both photos of the batch are answered (2 / 2)");
+  await ev(`flush()`); await wait(`!saving && dirty.size === 0`, "batch answers sent");
+  const k2 = await ev(`(()=>{ const c = window.__commits[window.__commits.length-1]; const f = c.body.split("\\n").map(JSON.parse).find(l => l.key === "file"); return { path: f.value.path, ans: JSON.parse(atob(f.value.content)) }; })()`);
+  ok(k2.path === "answers/vetB/c000.json" && k2.ans.a.action === "rejected" && k2.ans.d.action === "confirmed" && k2.ans.d.b === 2, "batch answers stored under the second vet");
   ok(errors.length === 0, "no script errors" + (errors.length ? ": " + errors.join(" | ") : ""));
   fs.writeFileSync(path.join(prof, "answers.json"), JSON.stringify(d.ans));
   if (process.env.KEEP) { fs.mkdirSync(process.env.KEEP + "/answers/vetA", { recursive: true }); fs.writeFileSync(process.env.KEEP + "/answers/vetA/c000.json", JSON.stringify(d.ans)); fs.writeFileSync(process.env.KEEP + "/config.json", cfg); fs.writeFileSync(process.env.KEEP + "/manifest.json", manifest); }

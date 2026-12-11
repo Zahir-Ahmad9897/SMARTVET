@@ -86,7 +86,8 @@
 <script>
 "use strict";
 // SmartVet vet labelling page. Opened by one link that carries the settings after "#":
-//   #r=<HF repo>&k=<HF token for that repo only>&v=<rater name>[&t=datasets|models]
+//   #r=<HF repo>&k=<HF token for that repo only>&v=<rater name>[&b=<batch number>][&t=datasets|models]
+// With &b the vet sees one batch only (config.json "batch": size, and a few photos shared by all batches).
 // (#base=<url> = test mode: files are read from that folder, answers stay in this browser.)
 // Photos, manifest.json and config.json are read from the private Hugging Face repo; answers are saved there as
 // answers/<rater>/cNNN.json (50 photos per file). Nothing is typed. A photo of mode "check" opens with the AI suggestion
@@ -99,7 +100,7 @@ const LS = {
   const h = new URLSearchParams(location.hash.slice(1));
   if (h.get("r") || h.get("base")) {
     LS.set("vet_link", { r: h.get("r") || "", k: h.get("k") || "", v: (h.get("v") || "vet1").replace(/[^A-Za-z0-9_-]/g, ""),
-                         t: h.get("t") === "models" ? "models" : "datasets", base: h.get("base") || "" });
+                         t: h.get("t") === "models" ? "models" : "datasets", base: h.get("base") || "", b: Math.max(0, parseInt(h.get("b"), 10) || 0) });
     history.replaceState(null, "", location.pathname + location.search);     // the key leaves the address bar
   }
 })();
@@ -202,13 +203,26 @@ function missing() {
   if (!cur.quality) return "the photo quality";
   return "";
 }
-const answered = k => !!done[items[k].id];
-const wanted = k => only === "flag" ? !!(done[items[k].id] && done[items[k].id].flag) : !answered(k);
+// A skipped photo is saved with action "skipped" and no labels. It is not counted as answered and stays on the skipped list.
+const st = k => done[items[k].id];
+const skipped = a => !!a && a.action === "skipped";
+const answered = k => !!st(k) && !skipped(st(k));
+const wanted = k => only === "flag" ? !!(st(k) && st(k).flag) : only === "skip" ? skipped(st(k)) : !st(k);
+const mine = () => items.map(x => done[x.id]).filter(Boolean);                 // answers of this batch only
+const tally = () => { const m = mine(); return { n: m.filter(a => !skipped(a)).length, skip: m.filter(skipped).length, flags: m.filter(a => a.flag).length }; };
+function pickBatch(all) {                    // link without &b: every photo. With &b=2: the shared photos + the second block of own photos
+  const B = cfg.batch || {}, size = B.size || 500, b = S.b || 0;
+  if (!b) return all;
+  const pool = all.filter(x => x.n < (B.shared_pool || all.length)), k = Math.min(B.shared || 0, pool.length, size), sh = new Set();
+  for (let i = 0; i < k; i++) sh.add(pool[Math.floor(i * pool.length / k)].id);       // evenly spread over the pool, the same for every vet
+  const step = size - k, own = new Set(all.filter(x => !sh.has(x.id)).slice((b - 1) * step, b * step).map(x => x.id));
+  return all.filter(x => sh.has(x.id) || own.has(x.id));
+}
 function nextIndex(from) { for (let k = from; k < items.length; k++) if (wanted(k)) return k; return -1; }
 
 function show(which) { for (const id of ["photo", "form", "foot", "screen"]) $(id).classList.toggle("hide", !which.includes(id)); }
 function head() {
-  const n = Object.keys(done).length;
+  const n = tally().n;
   $("count").textContent = items.length ? `${n} / ${items.length}` : "SmartVet";
   $("bar").style.width = items.length ? (100 * n / items.length) + "%" : "0";
 }
@@ -217,10 +231,11 @@ function render() {
   if (!it) return endScreen();
   if (!LS.get(NS + "_intro_" + it.mode, false)) return intro(it.mode);
   const prev = done[it.id];
-  cur = prev ? JSON.parse(JSON.stringify(prev)) : it.mode === "check" ? fromAI(it) : blank(it);
+  cur = prev && !skipped(prev) ? JSON.parse(JSON.stringify(prev)) : it.mode === "check" ? fromAI(it) : blank(it);
+  if (skipped(prev)) cur.flag = !!prev.flag;
   t0 = performance.now();
   show(["photo", "form", "foot"]); head();
-  $("part").textContent = (it.mode === "check" ? "AI suggestion filled in" : "No AI shown") + (prev ? " · answered" : "") + (only === "flag" ? " · flagged" : "");
+  $("part").textContent = (it.mode === "check" ? "AI suggestion filled in" : "No AI shown") + (skipped(prev) ? " · skipped" : prev ? " · answered" : "") + (only === "flag" ? " · flagged" : "");
   loadPhoto();
   for (let k = idx + 1; k <= idx + 3 && k < items.length; k++) imgUrl(items[k]).catch(() => {});
   draw(); $("form").scrollTop = 0;
@@ -249,7 +264,7 @@ function draw() {
   }
   h += `</div><h2>Cannot use this photo?</h2><div class="small">` + chips("reject", cfg.reject, v => cur.reject === v) + `</div>`;
   $("form").innerHTML = h;
-  $("foot").innerHTML = `<button data-a="back">&#9664;</button><button data-a="flag" class="${cur.flag ? "on" : ""}">&#9873;</button>` +
+  $("foot").innerHTML = `<button data-a="back">&#9664;</button><button data-a="flag" class="${cur.flag ? "on" : ""}">&#9873;</button><button data-a="skip">Skip</button>` +
     `<button class="main" data-a="save" ${miss ? "disabled" : ""}>${miss ? "Still needed: " + miss : rej ? "Save as not usable &#9654;" : "Save &amp; next &#9654;"}</button>`;
 }
 $("form").addEventListener("click", e => {
@@ -268,6 +283,14 @@ $("foot").addEventListener("click", e => {
   const a = b.dataset.a, it = items[idx];
   if (a === "back") { if (idx > 0) { idx--; render(); } }
   else if (a === "flag") { cur.flag = !cur.flag; draw(); }
+  else if (a === "skip") {                   // no answer: the photo goes to the skipped (unverified) list; a saved answer is never overwritten
+    const old = done[it.id];
+    if (!old || skipped(old)) {
+      done[it.id] = { ...blank(it), flag: cur.flag, action: "skipped", b: S.b || 0, mv: mver, sec: Math.min(900, Math.round((performance.now() - t0) / 1000) + ((old && old.sec) || 0)), t: Date.now() };
+      LS.set(NS + "_done", done); markDirty(it.n);
+    }
+    advance();
+  }
   else if (a === "save") {
     if (it.mode !== "check") return save("labelled");
     // "edited" = the vet changed or removed something the AI suggested; filling what the AI left open is not an edit
@@ -279,13 +302,16 @@ $("foot").addEventListener("click", e => {
 });
 function save(action) {
   const it = items[idx], old = done[it.id];
-  const a = { ...cur, action, mv: mver, sec: Math.min(900, Math.round((performance.now() - t0) / 1000) + ((old && old.sec) || 0)), t: Date.now() };
+  const a = { ...cur, action, b: S.b || 0, mv: mver, sec: Math.min(900, Math.round((performance.now() - t0) / 1000) + ((old && old.sec) || 0)), t: Date.now() };
   if (a.reject) { a.action = "rejected"; a.regions = []; a.diagnosis = ""; a.quality = ""; a.signs = {}; }
   else if (noSigns()) { a.signs = {}; a.quality = ""; }
   done[it.id] = a; LS.set(NS + "_done", done); markDirty(it.n);
+  advance();
+}
+function advance() {                         // next photo that is still wanted; none left = end screen
   const k = nextIndex(idx + 1);
-  idx = k >= 0 ? k : (only ? idx + 1 : nextIndex(0));
-  if (idx < 0 || idx >= items.length) { idx = items.length; }
+  idx = k >= 0 ? k : (only ? -1 : nextIndex(0));
+  if (idx < 0) idx = items.length;
   render();
 }
 $("photo").addEventListener("click", e => {
@@ -306,20 +332,23 @@ function intro(mode) {
     `<li>Please look at the photo and change anything that is wrong. Tap the photo to zoom.</li>` +
     `<li>What the AI left open (for example the photo quality) you tap yourself.</li>` +
     `<li>A few suggestions are wrong on purpose, so every photo needs a look.</li>` +
+    `<li>Not sure about a photo? Tap <b>Skip</b>. It goes to a list that you can open later from the menu.</li>` +
     `<li>Answers save by themselves. You can stop at any time and continue later from the same link.</li></ul>` +
     `<button class="big" id="go">Start</button>` :
     `<h1>Your own answer (${n} photos)</h1><ul><li>No AI answer is shown. Nothing is filled in for you.</li>` +
     `<li>For each photo tap: the parts you can see clearly, your diagnosis, each sign (present or absent), and the photo quality.</li>` +
-    `<li>Tap the photo to zoom.</li><li>Answers save by themselves. You can stop at any time and continue later from the same link.</li></ul>` +
+    `<li>Tap the photo to zoom.</li><li>Not sure about a photo? Tap <b>Skip</b>. It goes to a list that you can open later from the menu.</li><li>Answers save by themselves. You can stop at any time and continue later from the same link.</li></ul>` +
     `<button class="big" id="go">Start</button>`);
   $("go").onclick = () => { LS.set(NS + "_intro_" + mode, true); render(); };
 }
 function endScreen() {
-  const flags = Object.values(done).filter(a => a.flag).length;
-  screen(`<h1>${only === "flag" ? "No more flagged photos" : "All photos are done. Thank you."}</h1><p id="endsync"></p>` +
+  const { skip, flags } = tally();
+  screen(`<h1>${only === "flag" ? "No more flagged photos" : only === "skip" ? "No more skipped photos" : skip ? "You reached the end. Skipped photos: " + skip : "All photos are done. Thank you."}</h1><p id="endsync"></p>` +
+    (skip ? `<button class="plain" id="sk">Look at skipped photos (${skip})</button>` : "") +
     (flags ? `<button class="plain" id="fl">Look at flagged photos (${flags})</button>` : "") +
     `<button class="plain" id="first">Go back to the first photo</button><button class="plain" id="now">Save now</button>`);
   $("endsync").textContent = S.base ? "Test mode: answers are only in this browser." : dirty.size ? "Some answers are still being saved. Keep this page open with the internet on." : "Everything is saved.";
+  if (skip) $("sk").onclick = () => { only = "skip"; idx = Math.max(0, nextIndex(0)); render(); };
   if (flags) $("fl").onclick = () => { only = "flag"; idx = Math.max(0, nextIndex(0)); render(); };
   $("first").onclick = () => { only = null; idx = 0; render(); };
   $("now").onclick = () => flush().then(endScreen);
@@ -327,12 +356,14 @@ function endScreen() {
 }
 $("menu").onclick = () => {
   if (!items.length) return;
-  const n = Object.keys(done).length, flags = Object.values(done).filter(a => a.flag).length;
-  screen(`<h1>Menu</h1><p>${n} of ${items.length} photos answered. ${flags} flagged.</p>` +
+  const { n, skip, flags } = tally();
+  screen(`<h1>Menu</h1><p>${n} of ${items.length} photos answered. ${skip} skipped. ${flags} flagged.</p>` +
     `<button class="big" id="m1">Continue with the next unanswered photo</button>` +
+    (skip ? `<button class="plain" id="m5">Look at skipped photos (${skip})</button>` : "") +
     (flags ? `<button class="plain" id="m2">Look at flagged photos (${flags})</button>` : "") +
     `<button class="plain" id="m3">Save now</button><button class="plain" id="m4">Download a copy of my answers</button>`);
   $("m1").onclick = () => { only = null; const k = nextIndex(0); idx = k >= 0 ? k : items.length; render(); };
+  if (skip) $("m5").onclick = () => { only = "skip"; idx = nextIndex(0); render(); };
   if (flags) $("m2").onclick = () => { only = "flag"; idx = nextIndex(0); render(); };
   $("m3").onclick = () => flush();
   $("m4").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(done)], { type: "application/json" })); a.download = `vet_answers_${S.v}.json`; a.click(); };
@@ -353,7 +384,7 @@ async function start() {
     if (!LS.get(NS + "_man", null)) return screen(`<h1>Could not load the photos list</h1><p>Check the internet connection and open the link again.</p><p style="color:#66726a">${esc(e.message)}</p>`);
   }
   cfg = LS.get(NS + "_cfg", null); const man = LS.get(NS + "_man", null);
-  items = man.items; mver = man.version || 0;
+  items = pickBatch(man.items); mver = man.version || 0;
   try { await Promise.race([pullRemote(), new Promise(r => setTimeout(r, 6000))]); } catch (e) {}
   setSync();
   const k = nextIndex(0); idx = k >= 0 ? k : items.length;

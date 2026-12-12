@@ -1,0 +1,79 @@
+{
+ "photos": 4839,
+ "animal_found_per_class": {
+  "FMD": 0.165,
+  "Healthy": 0.9129,
+  "LSD": 0.7633
+ },
+ "mask_share_mean_per_class": {
+  "FMD": 0.5358,
+  "Healthy": 0.4665,
+  "LSD": 0.5683
+ },
+ "used_in_probes_per_split_and_class": {
+  "test/FMD": 9,
+  "test/Healthy": 181,
+  "test/LSD": 167,
+  "train/FMD": 87,
+  "train/Healthy": 1507,
+  "train/LSD": 1184,
+  "val/FMD": 11,
+  "val/Healthy": 164,
+  "val/LSD": 158
+ },
+ "class_test": {
+  "dino_full": {
+   "n": 357,
+   "chance": 0.3333333333333333,
+   "bal_acc": 0.7776,
+   "ba_lo": 0.676,
+   "ba_hi": 0.8651,
+   "macro_f1": 0.7779
+  },
+  "dino_background": {
+   "n": 357,
+   "chance": 0.3333333333333333,
+   "bal_acc": 0.6458,
+   "ba_lo": 0.5368,
+   "ba_hi": 0.7543,
+   "macro_f1": 0.6172
+  },
+  "dino_animal": {
+   "n": 357,
+   "chance": 0.3333333333333333,
+   "bal_acc": 0.7544,
+   "ba_lo": 0.6144,
+   "ba_hi": 0.8687,
+   "macro_f1": 0.7438
+  },
+  "dino_mask": {
+   "n": 357,
+   "chance": 0.3333333333333333,
+   "bal_acc": 0.5344,
+   "ba_lo": 0.4412,
+   "ba_hi": 0.6284,
+   "macro_f1": 0.5137
+  },
+  "mask_share": {
+   "n": 357,
+   "chance": 0.3333333333333333,
+   "bal_acc": 0.3557,
+   "ba_lo": 0.318,
+   "ba_hi": 0.3923,
+   "macro_f1": 0.3702
+  }
+ },
+ "detector": "torchvision maskrcnn_resnet50_fpn_v2 COCO, classes cow,sheep,horse, score >= 0.5, mask grown by 3% of the short side",
+ "encoder": "vit_base_patch14_dinov2.lvd142m, 252 px, frozen, whole photo squeezed to a square",
+ "photos_in_probes": "animal found and mask share 0.05 to 0.9",
+ "probe": "StandardScaler + LogisticRegression C=1, class_weight balanced, trained on train, scored on val and test",
+ "ci": "95% bootstrap over split_group, 1000 draws",
+ "gpus": 2,
+ "workers": 2,
+ "seconds": 690,
+ "torch": "2.11.0+cu130",
+ "torchvision": "0.26.0+cu130",
+ "timm": "1.0.30",
+ "scikit-learn": "1.6.1",
+ "note": "Masks from a COCO model, UNVERIFIED until checked on mask_sheet.jpg. Read background against mask (the shape alone): the background view still shows the hole. Class names UNVERIFIED."
+}

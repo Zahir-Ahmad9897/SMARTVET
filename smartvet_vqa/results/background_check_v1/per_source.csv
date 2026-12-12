@@ -1,0 +1,16 @@
+source,feature,classes_in_source,n,n_classes,chance,bal_acc,ba_lo,ba_hi,macro_f1
+cows_fmd,dino_full,"Healthy,LSD",84,2,0.5,0.824,0.7459,0.8949,0.8094
+cows_fmd,dino_background,"Healthy,LSD",84,2,0.5,0.7545,0.6644,0.8456,0.7508
+cows_fmd,dino_animal,"Healthy,LSD",84,2,0.5,0.7892,0.7107,0.8658,0.7827
+cows_fmd,dino_mask,"Healthy,LSD",84,2,0.5,0.743,0.6437,0.831,0.7508
+cows_fmd,mask_share,"Healthy,LSD",84,2,0.5,0.6328,0.5104,0.7352,0.6412
+internal,dino_full,"FMD,Healthy,LSD",91,3,0.3333333333333333,0.8157,0.7165,0.9241,0.8425
+internal,dino_background,"FMD,Healthy,LSD",91,3,0.3333333333333333,0.7476,0.6397,0.8598,0.7257
+internal,dino_animal,"FMD,Healthy,LSD",91,3,0.3333333333333333,0.7698,0.5248,0.881,0.7698
+internal,dino_mask,"FMD,Healthy,LSD",91,3,0.3333333333333333,0.538,0.3815,0.7284,0.5268
+internal,mask_share,"FMD,Healthy,LSD",91,3,0.3333333333333333,0.3536,0.2841,0.4506,0.3436
+mendeley_field,dino_full,"FMD,Healthy,LSD",120,3,0.3333333333333333,0.7198,0.5191,0.9211,0.713
+mendeley_field,dino_background,"FMD,Healthy,LSD",120,3,0.3333333333333333,0.56,0.5036,0.8712,0.5449
+mendeley_field,dino_animal,"FMD,Healthy,LSD",120,3,0.3333333333333333,0.5868,0.5411,0.9147,0.5886
+mendeley_field,dino_mask,"FMD,Healthy,LSD",120,3,0.3333333333333333,0.5301,0.4731,0.8305,0.5188
+mendeley_field,mask_share,"FMD,Healthy,LSD",120,3,0.3333333333333333,0.3906,0.3254,0.6345,0.3798

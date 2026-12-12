@@ -1,0 +1,5 @@
+left_out,classes_in_source,n_train,n,n_classes,chance,bal_acc,ba_lo,ba_hi,macro_f1,in_source_test_bal_acc,pred_share
+cows_fmd,"Healthy,LSD",2891,991,2,0.5,0.7536,0.7278,0.7779,0.744,0.8244,"{""LSD"": 0.621, ""Healthy"": 0.344, ""FMD"": 0.035}"
+internal,"FMD,Healthy,LSD",2675,1386,3,0.3333333333333333,0.7258,0.6999,0.7522,0.7389,0.89,"{""LSD"": 0.477, ""Healthy"": 0.323, ""FMD"": 0.2}"
+mendeley_field,"FMD,Healthy,LSD",2576,1628,3,0.3333333333333333,0.6867,0.6565,0.7129,0.656,0.8731,"{""Healthy"": 0.422, ""LSD"": 0.405, ""FMD"": 0.173}"
+zenodo_fmd,"FMD,Healthy",3751,180,2,0.5,0.7769,0.7165,0.8366,0.8359,0.7662,"{""FMD"": 0.494, ""Healthy"": 0.361, ""LSD"": 0.144}"

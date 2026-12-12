@@ -1,7 +1,7 @@
 {
  "version": "v3",
  "date": "2026-12-12",
- "photos": 3998,
+ "photos": 3988,
  "seed": 42,
  "external_sources": [
   "zenodo_fmd",
@@ -49,13 +49,13 @@
   },
   "train": {
    "FMD": 503,
-   "Healthy": 1309,
-   "LSD": 1392
+   "Healthy": 1306,
+   "LSD": 1386
   },
   "val": {
    "FMD": 62,
    "Healthy": 156,
-   "LSD": 169
+   "LSD": 168
   }
  },
  "share_per_split": {
@@ -86,20 +86,20 @@
    "zenodo_fmd": 0
   },
   "train": {
-   "cows_fmd": 688,
-   "internal": 1007,
-   "lumpy_unbal": 339,
-   "mendeley_field": 1162,
-   "mendeley_lumpy": 2,
+   "cows_fmd": 684,
+   "internal": 1005,
+   "lumpy_unbal": 338,
+   "mendeley_field": 1161,
+   "mendeley_lumpy": 1,
    "rf_fmd_moaz": 6,
    "rf_lsdv": 0,
    "zenodo_fmd": 0
   },
   "val": {
    "cows_fmd": 91,
-   "internal": 121,
+   "internal": 119,
    "lumpy_unbal": 41,
-   "mendeley_field": 134,
+   "mendeley_field": 135,
    "mendeley_lumpy": 0,
    "rf_fmd_moaz": 0,
    "rf_lsdv": 0,
@@ -116,11 +116,11 @@
    "vet": 288
   },
   "train": {
-   "folder": 3204,
+   "folder": 3195,
    "vet": 0
   },
   "val": {
-   "folder": 387,
+   "folder": 386,
    "vet": 0
   }
  },
@@ -137,17 +137,17 @@
   },
   "train": {
    "FMD": 0.1511,
-   "Healthy": 0.1513,
-   "LSD": 0.1509
+   "Healthy": 0.1508,
+   "LSD": 0.1508
   },
   "val": {
    "FMD": 0.1452,
    "Healthy": 0.1474,
-   "LSD": 0.1479
+   "LSD": 0.1429
   }
  },
  "blur_rows": {
-  "decoy": 468,
+  "decoy": 465,
   "text": 91
  },
  "decoy_rule": {

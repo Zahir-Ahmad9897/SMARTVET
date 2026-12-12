@@ -14,7 +14,10 @@
 #
 # **Input:** `smartvet-sg-results/nb11_clean_photos_v1/clean_photos_v1.zip` + `manifest.csv`.
 #
-# **Output** (saved to `smartvet-sg-results/nb14_background_check_v1/`): `masks.csv` (id, animal found, mask share, score, COCO class), `masks_64.npz` (64x64 masks), `features.npz`, `probe_results.csv`, `per_source.csv`, `mask_sheet.jpg`, `summary.json`. On the computer: `python tools/background_check.py pull` -> `results/background_check_v1/`.
+# **Output** (saved to `smartvet-sg-results/nb14_background_check_v2/`; run 1 stays in `nb14_background_check_v1/`): `masks.csv` (id, animal found, mask share, score, COCO class), `masks_64.npz` (64x64 masks), `features.npz`, `probe_results.csv`, `per_source.csv`, `mask_sheet.jpg`, `summary.json`. On the computer: `python tools/background_check.py pull` -> `results/background_check_v1/`.
+#
+#
+# **Run 2 (2026-12-12, folder `_v2`):** same tests on the final list (3,988 photos, split v3). The class probes are also scored on `external` (held-out sources, vet labels) and on the test without collages (`test_no_collage`; collages are mostly LSD and were kept in the list). Test and external labels are the vet diagnosis; train and val labels are folder names.
 #
 # **Honesty:** Mask R-CNN is trained on COCO, not on cattle close-ups; the masks are UNVERIFIED until checked by eye on the sheet. Class names are UNVERIFIED (folder names). A linear probe on a frozen encoder is a lower bound on what a fine-tuned model can learn. The pass rule of gate 1.7 is "tested and reported".
 
@@ -27,7 +30,7 @@ from PIL import Image, ImageDraw
 from huggingface_hub import HfApi, hf_hub_download
 SEED = 42; np.random.seed(SEED)
 
-HF_OUT, HF_DIR, NB11 = 'zahir9897/smartvet-sg-results', 'nb14_background_check_v1', 'nb11_clean_photos_v1'
+HF_OUT, HF_DIR, NB11 = 'zahir9897/smartvet-sg-results', 'nb14_background_check_v2', 'nb11_clean_photos_v1'
 ENC, SIZE = 'vit_base_patch14_dinov2.lvd142m', 252
 ANIMALS, MIN_SCORE, GROW = 'cow,sheep,horse', 0.5, 0.03
 MIN_SHARE, MAX_SHARE = 0.05, 0.90          # photos used in the probes: the animal covers 5% to 90% of the photo
@@ -46,6 +49,7 @@ z = zipfile.ZipFile(hf_hub_download(HF_OUT, f'{NB11}/clean_photos_v1.zip', repo_
 z.extractall(f'{WORK}/img')
 M['path'] = f'{WORK}/img/' + M.file
 assert all(os.path.exists(p) for p in M.path), 'a photo of the manifest is missing in the zip'
+M['collage'] = M.id.isin(set(pd.read_csv(hf_hub_download(HF_OUT, 'nb13_source_check_v2/input/collage_ids.csv', repo_type='model', token=os.environ['HF_TOKEN'])).id)).astype(int)   # photos the student marked as collage
 print('photos:', len(M)); print(M.groupby(['split', 'label']).size().unstack())
 
 # %% 3. Animal mask + 4 views + DINOv2, one worker per GPU
@@ -156,16 +160,18 @@ def scores(y, p, groups, seed=SEED):
 use = ((M.animal_found == 1) & M.mask_share.between(MIN_SHARE, MAX_SHARE)).values
 tr, va, te = use & (M.split == 'train').values, use & (M.split == 'val').values, use & (M.split == 'test').values
 G = M.split_group.astype(str).values; y = M.label.values
+ex = use & (M.split == 'external').values; is_col = (M.collage == 1).values
 FEAT['mask_share'] = M[['mask_share']].values.astype(float)            # how much of the photo is animal, a number alone
 coverage = M.assign(used=use).groupby(['split', 'label']).agg(photos=('id', 'size'), animal_found=('animal_found', 'sum'), used=('used', 'sum'))
 print(coverage)
 rows, per_src, preds = [], [], {}
 for f, X in FEAT.items():
     clf = probe().fit(X[tr], y[tr])
-    for nm, m in (('val', va), ('test', te)):
+    evs = [(nm, m) for nm, m in (('val', va), ('test', te), ('external', ex), ('test_no_collage', te & ~is_col)) if m.any()]
+    for nm, m in evs:
         p = clf.predict(X[m]); rows.append({'test': 'class', 'feature': f, 'eval': nm, **scores(y[m], p, G[m])})
         if nm == 'test': preds[f] = p
-    print(f, rows[-1]['bal_acc'], f'| {time.time() - T0:.0f} s', flush=True)
+    print(f, {r['eval']: r['bal_acc'] for r in rows[-len(evs):]}, f'| {time.time() - T0:.0f} s', flush=True)
 te_idx = np.flatnonzero(te)
 for s, g in M[te].groupby('source'):
     if g.label.nunique() < 2 or len(g) < 10: continue
@@ -188,6 +194,8 @@ summ = {'photos': len(M), 'animal_found_per_class': {c: round(float(g.animal_fou
         'mask_share_mean_per_class': {c: round(float(g.mask_share[g.animal_found == 1].mean()), 4) for c, g in M.groupby('label')},
         'used_in_probes_per_split_and_class': {f'{s}/{c}': int(n) for (s, c), n in coverage.used.items()},
         'class_test': {f: get(f) for f in FEAT},
+        'class_external': {f: get(f, 'external') for f in FEAT}, 'class_test_no_collage': {f: get(f, 'test_no_collage') for f in FEAT},
+        'collages_per_split': {s: int(n) for s, n in M[M.collage == 1].split.value_counts().items()},
         'detector': f'torchvision maskrcnn_resnet50_fpn_v2 COCO, classes {ANIMALS}, score >= {MIN_SCORE}, mask grown by {GROW:.0%} of the short side',
         'encoder': f'{ENC}, {SIZE} px, frozen, whole photo squeezed to a square',
         'photos_in_probes': f'animal found and mask share {MIN_SHARE} to {MAX_SHARE}',

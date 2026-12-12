@@ -16,7 +16,10 @@
 #
 # **Input:** `smartvet-sg-results/nb11_clean_photos_v1/clean_photos_v1.zip` + `manifest.csv` (notebook 11).
 #
-# **Output** (saved to `smartvet-sg-results/nb13_source_check_v1/`): `features.npz` (embeddings, ids), `probe_results.csv` (one row per test), `per_source.csv`, `loso.csv`, `summary.json`. On the computer: `python tools/source_check.py pull` copies the small tables to `results/source_check_v1/`.
+# **Output** (saved to `smartvet-sg-results/nb13_source_check_v2/`; run 1 stays in `nb13_source_check_v1/`): `features.npz` (embeddings, ids), `probe_results.csv` (one row per test), `per_source.csv`, `loso.csv`, `summary.json`. On the computer: `python tools/source_check.py pull` copies the small tables to `results/source_check_v1/`.
+#
+#
+# **Run 2 (2026-12-12, folder `_v2`):** same tests on the final list (3,988 photos, split v3). The class probes are also scored on `external` (held-out sources, vet labels) and on the test without collages (`test_no_collage`; collages are mostly LSD and were kept in the list). Test and external labels are the vet diagnosis; train and val labels are folder names.
 #
 # **Honesty:** class names are UNVERIFIED (folder or file names). A linear probe on a frozen encoder is a lower bound on what a fine-tuned model can learn. The pass rule of gates 1.4 and 1.7 is "tested and reported": this notebook reports, the student decides what to do with a strong shortcut.
 
@@ -29,7 +32,7 @@ from PIL import Image
 from huggingface_hub import HfApi, hf_hub_download
 SEED = 42; np.random.seed(SEED)
 
-HF_OUT, HF_DIR, NB11 = 'zahir9897/smartvet-sg-results', 'nb13_source_check_v1', 'nb11_clean_photos_v1'
+HF_OUT, HF_DIR, NB11 = 'zahir9897/smartvet-sg-results', 'nb13_source_check_v2', 'nb11_clean_photos_v1'
 ENC, SIZE, BORDER = 'vit_base_patch14_dinov2.lvd142m', 252, 0.15
 MIN_SOURCE = 20                # sources with fewer photos are joined as "other" for the source tests
 N_BOOT = 1000
@@ -47,6 +50,7 @@ z = zipfile.ZipFile(hf_hub_download(HF_OUT, f'{NB11}/clean_photos_v1.zip', repo_
 z.extractall(f'{WORK}/img')
 M['path'] = f'{WORK}/img/' + M.file
 assert all(os.path.exists(p) for p in M.path), 'a photo of the manifest is missing in the zip'
+M['collage'] = M.id.isin(set(pd.read_csv(hf_hub_download(HF_OUT, 'nb13_source_check_v2/input/collage_ids.csv', repo_type='model', token=os.environ['HF_TOKEN'])).id)).astype(int)   # photos the student marked as collage
 M['src'] = M.source.where(M.source.map(M.source.value_counts()) >= MIN_SOURCE, 'other')
 print('photos:', len(M)); print(pd.crosstab(M.source, M.label, margins=True)); print(pd.crosstab(M.src, M.split))
 
@@ -136,6 +140,7 @@ def cramers_v(a, b):
 
 tr, va, te = (M.split == 'train').values, (M.split == 'val').values, (M.split == 'test').values
 G = M.split_group.astype(str).values
+ex = (M.split == 'external').values; is_col = (M.collage == 1).values
 rows, per_src, preds = [], [], {}
 
 # A. class from the source name alone: the most common class of each source in train
@@ -151,10 +156,12 @@ for target, col, test in (('source', 'src', 'B_source'), ('class', 'label', 'D_c
     y = M[col].values
     for f, X in FEAT.items():
         clf = probe().fit(X[tr], y[tr])
-        for nm, m in (('val', va), ('test', te)):
+        evs = [('val', va), ('test', te)] + ([('external', ex), ('test_no_collage', te & ~is_col)] if target == 'class' else [])   # external sources are not in train: no source test there
+        for nm, m in evs:
+            if not m.any(): continue
             p = clf.predict(X[m]); rows.append({'test': test, 'feature': f, 'target': target, 'eval': nm, **scores(y[m], p, G[m])})
             if target == 'class' and nm == 'test': preds[f] = p
-        print(test, f, rows[-1]['bal_acc'], f'| {time.time() - T0:.0f} s', flush=True)
+        print(test, f, {r['eval']: r['bal_acc'] for r in rows[-len(evs):]}, f'| {time.time() - T0:.0f} s', flush=True)
 
 # D per source: class score of each feature inside each source of the test split (sources with 2+ classes and 10+ test photos)
 for s, g in M[te].groupby('source'):
@@ -208,6 +215,8 @@ summ = {'photos': len(M), 'per_source_and_class': {s: {c: int(n) for c, n in g.l
         **cv, 'source_classes_for_tests': sorted(M.src.unique()),
         'A_class_from_source_name_test': get('A_class_from_source_name', 'source'),
         'B_source_test': {f: get('B_source', f) for f in FEAT}, 'D_class_test': {f: get('D_class', f) for f in FEAT},
+        'D_class_external': {f: get('D_class', f, 'external') for f in FEAT}, 'D_class_test_no_collage': {f: get('D_class', f, 'test_no_collage') for f in FEAT},
+        'collages': {s: int(n) for s, n in M[M.collage == 1].split.value_counts().items()},
         'C_source_within_class_test': {t.replace('C_source_within_', ''): get(t, 'dino_full') for t in R.test.unique() if t.startswith('C_')},
         'E_leave_one_source_out': LO[['left_out', 'n', 'bal_acc', 'ba_lo', 'ba_hi', 'in_source_test_bal_acc']].to_dict('records'),
         'encoder': f'{ENC}, {SIZE} px, frozen, whole photo squeezed to a square; border view keeps {int(BORDER * 100)}% of each side',

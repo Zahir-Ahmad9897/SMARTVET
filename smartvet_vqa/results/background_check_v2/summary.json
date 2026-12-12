@@ -1,0 +1,172 @@
+{
+ "photos": 3988,
+ "animal_found_per_class": {
+  "FMD": 0.1685,
+  "Healthy": 0.9572,
+  "LSD": 0.7769
+ },
+ "mask_share_mean_per_class": {
+  "FMD": 0.5455,
+  "Healthy": 0.4662,
+  "LSD": 0.5865
+ },
+ "used_in_probes_per_split_and_class": {
+  "external/FMD": 19,
+  "external/Healthy": 8,
+  "external/LSD": 9,
+  "test/FMD": 10,
+  "test/Healthy": 84,
+  "test/LSD": 102,
+  "train/FMD": 71,
+  "train/Healthy": 1247,
+  "train/LSD": 1015,
+  "val/FMD": 8,
+  "val/Healthy": 151,
+  "val/LSD": 133
+ },
+ "class_test": {
+  "dino_full": {
+   "n": 196,
+   "chance": 0.3333333333333333,
+   "bal_acc": 0.7418,
+   "ba_lo": 0.6264,
+   "ba_hi": 0.844,
+   "macro_f1": 0.79
+  },
+  "dino_background": {
+   "n": 196,
+   "chance": 0.3333333333333333,
+   "bal_acc": 0.6546,
+   "ba_lo": 0.5382,
+   "ba_hi": 0.7599,
+   "macro_f1": 0.6827
+  },
+  "dino_animal": {
+   "n": 196,
+   "chance": 0.3333333333333333,
+   "bal_acc": 0.6926,
+   "ba_lo": 0.5579,
+   "ba_hi": 0.8135,
+   "macro_f1": 0.7214
+  },
+  "dino_mask": {
+   "n": 196,
+   "chance": 0.3333333333333333,
+   "bal_acc": 0.5125,
+   "ba_lo": 0.4199,
+   "ba_hi": 0.6049,
+   "macro_f1": 0.5073
+  },
+  "mask_share": {
+   "n": 196,
+   "chance": 0.3333333333333333,
+   "bal_acc": 0.3553,
+   "ba_lo": 0.3047,
+   "ba_hi": 0.4038,
+   "macro_f1": 0.3704
+  }
+ },
+ "class_external": {
+  "dino_full": {
+   "n": 36,
+   "chance": 0.3333333333333333,
+   "bal_acc": 0.7088,
+   "ba_lo": 0.5416,
+   "ba_hi": 0.8463,
+   "macro_f1": 0.6609
+  },
+  "dino_background": {
+   "n": 36,
+   "chance": 0.3333333333333333,
+   "bal_acc": 0.4876,
+   "ba_lo": 0.3057,
+   "ba_hi": 0.6693,
+   "macro_f1": 0.4632
+  },
+  "dino_animal": {
+   "n": 36,
+   "chance": 0.3333333333333333,
+   "bal_acc": 0.7217,
+   "ba_lo": 0.5594,
+   "ba_hi": 0.8577,
+   "macro_f1": 0.6722
+  },
+  "dino_mask": {
+   "n": 36,
+   "chance": 0.3333333333333333,
+   "bal_acc": 0.4369,
+   "ba_lo": 0.2582,
+   "ba_hi": 0.5844,
+   "macro_f1": 0.3478
+  },
+  "mask_share": {
+   "n": 36,
+   "chance": 0.3333333333333333,
+   "bal_acc": 0.4739,
+   "ba_lo": 0.3185,
+   "ba_hi": 0.6333,
+   "macro_f1": 0.3754
+  }
+ },
+ "class_test_no_collage": {
+  "dino_full": {
+   "n": 175,
+   "chance": 0.3333333333333333,
+   "bal_acc": 0.7325,
+   "ba_lo": 0.6256,
+   "ba_hi": 0.8381,
+   "macro_f1": 0.7795
+  },
+  "dino_background": {
+   "n": 175,
+   "chance": 0.3333333333333333,
+   "bal_acc": 0.6426,
+   "ba_lo": 0.532,
+   "ba_hi": 0.7501,
+   "macro_f1": 0.6697
+  },
+  "dino_animal": {
+   "n": 175,
+   "chance": 0.3333333333333333,
+   "bal_acc": 0.6874,
+   "ba_lo": 0.5499,
+   "ba_hi": 0.8118,
+   "macro_f1": 0.7135
+  },
+  "dino_mask": {
+   "n": 175,
+   "chance": 0.3333333333333333,
+   "bal_acc": 0.5108,
+   "ba_lo": 0.4206,
+   "ba_hi": 0.6024,
+   "macro_f1": 0.5129
+  },
+  "mask_share": {
+   "n": 175,
+   "chance": 0.3333333333333333,
+   "bal_acc": 0.3692,
+   "ba_lo": 0.3168,
+   "ba_hi": 0.4181,
+   "macro_f1": 0.3811
+  }
+ },
+ "collages_per_split": {
+  "train": 131,
+  "test": 23,
+  "val": 21,
+  "external": 1
+ },
+ "detector": "torchvision maskrcnn_resnet50_fpn_v2 COCO, classes cow,sheep,horse, score >= 0.5, mask grown by 3% of the short side",
+ "encoder": "vit_base_patch14_dinov2.lvd142m, 252 px, frozen, whole photo squeezed to a square",
+ "photos_in_probes": "animal found and mask share 0.05 to 0.9",
+ "probe": "StandardScaler + LogisticRegression C=1, class_weight balanced, trained on train, scored on val and test",
+ "ci": "95% bootstrap over split_group, 1000 draws",
+ "gpus": 2,
+ "workers": 2,
+ "seconds": 571,
+ "torch": "2.11.0+cu130",
+ "torchvision": "0.26.0+cu130",
+ "timm": "1.0.30",
+ "scikit-learn": "1.6.1",
+ "note": "Masks from a COCO model, UNVERIFIED until checked on mask_sheet.jpg. Read background against mask (the shape alone): the background view still shows the hole. Class names UNVERIFIED."
+}

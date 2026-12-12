@@ -1,6 +1,7 @@
 """Gates 1.4 (source shortcut) and 1.7 (border shortcut): result of Kaggle notebook 13.
 
-    python tools/source_check.py pull      # small tables of HF nb13_source_check_v1/ -> results/source_check_v1/
+    python tools/source_check.py upload    # ids of the photos marked as collage -> HF nb13_source_check_v2/input/collage_ids.csv (read by notebooks 13 and 14)
+    python tools/source_check.py pull      # small tables of HF nb13_source_check_v2/ -> results/source_check_v2/
     python tools/source_check.py dryrun    # runs cells 5-6 of notebook 13 on random features (checks the code, not the numbers)
 
 No model runs on this computer.
@@ -10,8 +11,8 @@ from pathlib import Path
 import numpy as np, pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-HF_OUT, HF_DIR = "zahir9897/smartvet-sg-results", "nb13_source_check_v1"
-RES = ROOT / "results" / "source_check_v1"
+HF_OUT, HF_DIR = "zahir9897/smartvet-sg-results", "nb13_source_check_v2"     # run 2 on the final list (split v3); run 1 = nb13_source_check_v1, results/source_check_v1
+RES = ROOT / "results" / "source_check_v2"
 FILES = ["probe_results.csv", "per_source.csv", "loso.csv", "summary.json"]
 NB = ROOT / "notebooks" / "v2" / "13_source_check.py"
 
@@ -29,6 +30,18 @@ def pull():
     print(json.dumps({k: s[k] for k in s if k[:2] in ("A_", "B_", "C_", "D_", "E_") or k.startswith("cramers")}, indent=1))
 
 
+def upload():
+    import os
+    from dotenv import load_dotenv
+    from huggingface_hub import HfApi
+    load_dotenv(ROOT / ".env")
+    C = pd.read_csv(ROOT / "results/cross_check_v1/collage_decision.csv")
+    f = ROOT / "_local" / "outputs" / "collage_ids.csv"; C[C.answer == "collage"][["id"]].to_csv(f, index=False)
+    HfApi(token=os.environ["HF_TOKEN"]).upload_file(path_or_fileobj=str(f), path_in_repo=f"{HF_DIR}/input/collage_ids.csv", repo_id=HF_OUT,
+                                                    repo_type="model", commit_message="nb13 / nb14 input: ids of the photos marked as collage")
+    print("uploaded:", int((C.answer == "collage").sum()), "collage ids")
+
+
 def dryrun():
     """Cells 5 and 6 with the real list v1 and random features: the code must run end to end."""
     cells = re.split(r"^# %% ", NB.read_text(encoding="utf-8"), flags=re.M)
@@ -36,6 +49,7 @@ def dryrun():
     L = pd.read_csv(ROOT / "results/cross_check_v1/final_list.csv", keep_default_na=False)
     M = L[L["drop"] == ""].copy().reset_index(drop=True)
     M["w_used"], M["h_used"], M["w"], M["h"] = 800, 600, 800, 600
+    C = pd.read_csv(ROOT / "results/cross_check_v1/collage_decision.csv"); M["collage"] = M.id.isin(set(C.id[C.answer == "collage"])).astype(int)
     M["src"] = M.source.where(M.source.map(M.source.value_counts()) >= 20, "other")
     rng = np.random.default_rng(0)
     cls = {c: rng.normal(size=8) for c in M.label.unique()}
@@ -51,4 +65,4 @@ def dryrun():
 
 
 if __name__ == "__main__":
-    {"pull": pull, "dryrun": dryrun}[sys.argv[1]]()
+    {"pull": pull, "dryrun": dryrun, "upload": upload}[sys.argv[1]]()

@@ -1,6 +1,6 @@
 """Gate 1.7 (background shortcut, animal masked out): result of Kaggle notebook 14.
 
-    python tools/background_check.py pull      # small tables + mask sheet of HF nb14_background_check_v1/ -> results/background_check_v1/
+    python tools/background_check.py pull      # small tables + mask sheet of HF nb14_background_check_v2/ -> results/background_check_v2/
     python tools/background_check.py dryrun    # runs cells 5-6 of notebook 14 on random features (checks the code, not the numbers)
 
 No model runs on this computer.
@@ -10,8 +10,8 @@ from pathlib import Path
 import numpy as np, pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-HF_OUT, HF_DIR = "zahir9897/smartvet-sg-results", "nb14_background_check_v1"
-RES = ROOT / "results" / "background_check_v1"
+HF_OUT, HF_DIR = "zahir9897/smartvet-sg-results", "nb14_background_check_v2"     # run 2 on the final list (split v3); run 1 = nb14_background_check_v1, results/background_check_v1
+RES = ROOT / "results" / "background_check_v2"
 FILES = ["masks.csv", "probe_results.csv", "per_source.csv", "summary.json", "mask_sheet.jpg"]
 NB = ROOT / "notebooks" / "v2" / "14_background_check.py"
 
@@ -36,6 +36,7 @@ def dryrun():
     L = pd.read_csv(ROOT / "results/cross_check_v1/final_list.csv", keep_default_na=False)
     M = L[L["drop"] == ""].copy().reset_index(drop=True)
     rng = np.random.default_rng(0)
+    C = pd.read_csv(ROOT / "results/cross_check_v1/collage_decision.csv"); M["collage"] = M.id.isin(set(C.id[C.answer == "collage"])).astype(int)
     M["animal_found"] = (rng.random(len(M)) > 0.15).astype(int)
     M["mask_share"] = np.where(M.animal_found == 1, rng.uniform(0.02, 0.99, len(M)), 0.0)
     cls = {c: rng.normal(size=8) for c in M.label.unique()}

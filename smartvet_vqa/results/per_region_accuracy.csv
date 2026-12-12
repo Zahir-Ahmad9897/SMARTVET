@@ -1,0 +1,62 @@
+region,mean,size
+back,1.0,1
+back and flank,1.0,2
+back and hindquarters,1.0,1
+back and sides,1.0,2
+body,0.8918918918918919,37
+face and head,1.0,1
+face and muzzle,1.0,1
+feet,1.0,2
+flank and hind leg,1.0,1
+flank and hindquarters,0.5,2
+flank and leg,1.0,1
+flank and side of body,1.0,3
+foot,0.9166666666666666,12
+full body,1.0,6
+full body side view,1.0,2
+full body standing,1.0,2
+full body standing view,1.0,2
+full body view,0.75,4
+full body view of cow and calf,1.0,1
+full body view of cow and goat,1.0,1
+full body view of multiple cows grazing,1.0,2
+"full body, grazing",1.0,3
+"full body, standing",1.0,1
+"full body, standing in field",1.0,1
+"full body, standing in pasture",1.0,1
+head,1.0,1
+head and face,1.0,2
+head and front body,0.0,1
+head and muzzle,0.5,4
+head and neck,0.6363636363636364,11
+head and shoulders,1.0,3
+head and torso,1.0,3
+head and upper body,1.0,11
+head and upper neck,0.0,1
+legs and torso,1.0,1
+mouth,1.0,35
+muzzle,0.9130434782608695,23
+neck,0.5,2
+neck and back,1.0,1
+neck and head,1.0,2
+neck and torso,1.0,1
+"neck, back, flank, legs, udder",1.0,1
+neck/shoulder area,0.0,1
+shoulder,1.0,1
+side of body,1.0,1
+side of the body,1.0,2
+side profile of head and neck,1.0,1
+side view of multiple cows standing in a stall,0.0,1
+side view of multiple cows standing together,1.0,1
+side view of the body,0.0,1
+side view of the cow's torso and head,0.5,2
+side view of the cow's torso and head while grazing,1.0,1
+side view of the cow's torso and legs,1.0,2
+side view of the entire body,1.0,3
+side view of the torso and head,1.0,2
+side view of the torso and legs,1.0,1
+skin,1.0,2
+skin/coat,1.0,3
+teats,1.0,1
+udder and flank,1.0,1
+unknown,1.0,2

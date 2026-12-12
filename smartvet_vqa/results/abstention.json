@@ -1,0 +1,25 @@
+{
+ "t_answer": 0.866516649723053,
+ "t_warn": 0.4637056589126587,
+ "internal_test": {
+  "aurc": 0.024150798956761872,
+  "coverage": 0.6339285714285714,
+  "risk_when_answering": 0.014084507042253502
+ },
+ "zenodo_7779246": {
+  "aurc": 0.35430625208630273,
+  "coverage": 0.4,
+  "risk_when_answering": 0.27450980392156865
+ },
+ "mendeley_w36hpf86j2": {
+  "aurc": 0.03453800325668252,
+  "coverage": 0.5300353356890459,
+  "risk_when_answering": 0.03555555555555556
+ },
+ "external_all": {
+  "aurc": 0.08925334002502451,
+  "coverage": 0.5,
+  "risk_when_answering": 0.07971014492753625
+ },
+ "energy_auroc_internal_vs_external": 0.4809782608695652
+}

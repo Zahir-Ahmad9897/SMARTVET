@@ -1,7 +1,7 @@
 """AI suggestions for the photos that have no model suggestion yet (validation and training photos), for build_pack.py.
 
-  python tools/vet_app/ai_from_dataset.py --split val --out outputs/vet_app_pack
-  python tools/vet_app/ai_from_dataset.py --split train --out outputs/vet_app_pack
+  python tools/vet_app/ai_from_dataset.py --split val --out _local/outputs/vet_app_pack
+  python tools/vet_app/ai_from_dataset.py --split train --out _local/outputs/vet_app_pack
 
 Reads results/split_v2.csv (one row per photo) and configs/cattle/signs.json (keywords per sign), downloads the dataset
 parquet files from Hugging Face (HF_TOKEN in the environment or in .env) and writes

@@ -1,11 +1,11 @@
 """Build the folder that is uploaded to the private Hugging Face repo read by the vet page (tools/vet_app/index.html).
 
 Part 1 (blind, no AI shown):
-  python tools/vet_app/build_pack.py blind --sheet vet_pack/vet_sheet.csv --images vet_pack/images \
-      --order-by vet_pack/ai_suggestions.csv --out outputs/vet_app_pack
+  python tools/vet_app/build_pack.py blind --sheet _local/vet_pack/vet_sheet.csv --images _local/vet_pack/images \
+      --order-by _local/vet_pack/ai_suggestions.csv --out _local/outputs/vet_app_pack
 
 Part 2 (AI answer shown, vet confirms or fixes) is added later to the SAME --out folder:
-  python tools/vet_app/build_pack.py check --ai <ai_answers.csv> --images <folder> --out outputs/vet_app_pack
+  python tools/vet_app/build_pack.py check --ai <ai_answers.csv> --images <folder> --out _local/outputs/vet_app_pack
 
 ai_answers.csv columns: image, ai_diagnosis (FMD/LSD/Healthy/other), ai_regions (ids joined by |, e.g. mouth|feet),
 ai_quality (good/fair/poor), and ai_<sign> = present / absent for every sign of the listed regions.
@@ -45,7 +45,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("mode", choices=["blind", "check"])
     ap.add_argument("--images", required=True, help="folder with the photos")
-    ap.add_argument("--out", required=True, help="output folder (keep it outside git, e.g. outputs/vet_app_pack)")
+    ap.add_argument("--out", required=True, help="output folder (keep it outside git, e.g. _local/outputs/vet_app_pack)")
     ap.add_argument("--sheet", help="blind: CSV with a column 'image' (and optional 'model_region')")
     ap.add_argument("--order-by", help="blind: CSV with image, ai_diagnosis; used ONLY to balance the order, never shown")
     ap.add_argument("--ai", help="check: CSV with the AI answers to show")

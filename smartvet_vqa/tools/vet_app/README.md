@@ -8,6 +8,7 @@ One link opens the page on the vet's phone. Nothing is typed. Answers save by th
 - **What the labels are:** AI-assisted vet labels. Round 1 (Nov 2026) pre-filled the signs and 0 of 2,834 cells were changed, so report the edit rate, seconds per photo and the catch rate with every result. They are not blind labels.
 - Answers are sent to Hugging Face every 10 photos, after 20 s without a tap, and when the page is closed.
 - **Batches (2026-12-11):** a link with `&b=<number>` shows one batch only. `config.json` -> `batch` sets the size (500), the number of photos shared by all batches (60) and where they come from (spread evenly over the first 224 photos, the test photos). Every vet sees the same 60 shared photos (for an agreement score) and 440 photos of their own. With 2,317 photos: `b=1` to `b=5` hold 500 photos, `b=6` holds 117. A link without `&b` shows every photo, as before.
+- **Copies removed (2026-12-11, built, not uploaded yet):** `limit_pack.py` writes a manifest with only the 1,591 photos left after removing copies (`results/vqa_clean_v1/keep.csv`) plus the 4 photos whose copy group has two labels (`vet_check.csv`): 1,595 photos, batches `b=1` to `b=3` hold 500 and `b=4` holds 275. Item numbers do not change, so saved answers stay valid; `doctor1` keeps 55 of 63 answers (the other 8 are on removed copies). The keep rule preferred photos `doctor1` had already confirmed or edited. Photos stay in the HF repo; only `manifest.json` is replaced.
 - **Skip (2026-12-11):** the "Skip" button moves on without an answer. The photo is saved with action `skipped` and no labels, is not counted as answered, and can be opened again from the menu ("Look at skipped photos"). `pull_labels.py` lists these photos in `vet_app_<rater>_unverified.csv`.
 - **Wording (2026-12-11):** the sign names on the screen are easy English ("Open red wound in the mouth"). The ids (`mouth_erosions`) are the standard names and are what is saved. Only the labels in `config.json` changed, so older answers stay valid. The wording is a DRAFT like the sign list: the vet must still correct it.
 
@@ -20,6 +21,7 @@ One link opens the page on the vet's phone. Nothing is typed. Answers save by th
 | `ai_from_round1.py` | turns `_local/vet_pack/ai_suggestions.csv` into the AI answers file for `build_pack.py` |
 | `ai_from_dataset.py` | AI answers for photos with no model suggestion (validation and training photos): diagnosis = dataset label, body part = `view`, signs = keyword match on the teacher text. Weaker than a model prediction; say so in any report |
 | `build_pack.py` | builds the upload folder: resized photos, `manifest.json`, `config.json` |
+| `limit_pack.py` | limits the live manifest to a list of photo ids (keeps item numbers) |
 | `pull_labels.py` | copies the answers from Hugging Face into `_local/outputs/vet_labels/*.csv` |
 | `test_smoke.mjs` | headless-browser test with made-up photos: `node tools/vet_app/test_smoke.mjs` |
 | `ci/vet_page.yml` | copy of the GitHub Pages workflow (the live one is in `.github/workflows/`) |

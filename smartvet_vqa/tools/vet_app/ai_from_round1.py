@@ -1,6 +1,6 @@
-"""Turn the round-1 AI suggestions (vet_pack/ai_suggestions.csv) into the --ai file that build_pack.py reads.
+"""Turn the round-1 AI suggestions (_local/vet_pack/ai_suggestions.csv) into the --ai file that build_pack.py reads.
 
-  python tools/vet_app/ai_from_round1.py --ai vet_pack/ai_suggestions.csv --out outputs/vet_app_pack/ai_answers_round1.csv
+  python tools/vet_app/ai_from_round1.py --ai _local/vet_pack/ai_suggestions.csv --out _local/outputs/vet_app_pack/ai_answers_round1.csv
 
 A body part counts as "seen by the AI" when the AI gave present or absent for at least one of its signs.
 Signs the AI marked "na" inside such a part, and the photo quality (the AI has none), are left open: the vet taps them.

@@ -10,7 +10,7 @@ Models are trained in Kaggle notebooks with the `smartvet` Python package, and t
 ```
 smartvet_min/
 ├── smartvet/                 Python package, imported by the Kaggle notebooks
-│   ├── config.py             paths (WORK = /kaggle/working or ./outputs), HF data repo, SEED=42, CLASSES
+│   ├── config.py             paths (WORK = /kaggle/working or ./_local/outputs), HF data repo, SEED=42, CLASSES
 │   ├── gate.py               species gate decision (pure numpy); mirrored in phone_app SpeciesGate.kt
 │   ├── data/                 load (HF -> table), clean (crop, text mask, phone_* steps), dedup, split, external sets, silver signs, cache (uint8 image cache for notebook 08)
 │   ├── model/                features, heads, sign bottleneck / PriorHead, training loop, cvtrain (full fine-tuning jobs, one worker process per GPU)
@@ -23,7 +23,7 @@ smartvet_min/
 │   └── gate/species.json     gate species, routes, false-reject targets, prompts
 ├── tests/                    pytest: test_core.py (package), test_gate.py (gate), test_paper.py (notebook 08 code, with fake results and one tiny CPU training job)
 ├── notebooks/
-│   ├── v2/                   current Kaggle notebooks 06 -> 07c_A..H -> 07i; 08_cv_leakage_paper (CV evaluation paper: copies, shortcuts, 5 models, both GPUs);
+│   ├── v2/                   current Kaggle notebooks 06 -> 07c_A..H -> 07i; 08_cv_leakage_paper (CV evaluation paper: copies, shortcuts, 5 models, both GPUs); 09_cross_check (copy rule of notebook 08 on project photos + new photo sources, no training); 10_text_check (EasyOCR text on the frozen photo list v1, both GPUs, gate 1.3); 11_clean_photos (list v1 written with fix + text blur, then EasyOCR again, gate 1.3); 12_logo_check (EuFMD logo found by picture: SIFT + RANSAC on the clean photos, CPU workers, gate 1.3);
 │   │                         each .ipynb has a .py twin with the same cells
 │   ├── 01..05_*.ipynb        older experiments (CNN baselines, VLM, notebook 05 dual GPU)
 │   └── kernel-metadata.json  Kaggle push metadata (old, points to notebook 03)
@@ -32,37 +32,64 @@ smartvet_min/
 │   ├── app/src/main/assets/  cards.json (fact cards, all DRAFT until the vet checks them), bench_questions.json
 │   ├── app/src/test/         JVM unit tests
 │   └── ci/phone_app.yml      CI copy; the live one is .github/workflows/ in the GitHub repo
-├── tools/vet_review.html     static vet review tool (blind mode by default, ?blind=0 = old mode); reads/writes HF
-├── tools/py2nb.py            makes the .ipynb twin of a notebooks/v2 .py file
-├── tools/dryrun_nb08.py      runs cells 4-11 of notebook 08 on made-up photos, CPU only (checks the code, not the numbers)
-├── tools/vet_app/            phone page for the vet (tap only; AI suggestion pre-selected, vet edits): index.html, config.json (sign list, DRAFT),
-│                             build_pack.py, pull_labels.py, test_smoke.mjs, README.md; published by GitHub Pages at /SMARTVET/vet/
-├── results/                  small result tables (CSV/JSON) and phone_test/ device reports
-├── docs/                     README.md is the index; v2/ = SRS draft, module design, 03_frozen_architecture.md (strict conditions, wins over 02), 04_project_parts.md (8 parts: done / remaining, keep updated),
-│                             05_cv_paper_plan.md (the computer-vision evaluation paper: what notebook 08 gives, what is still missing), device protocol;
-│                             superpowers/ = app design specs and plans; data/ = archived benchmark tables
-├── smartvet-doctor-ui/       older Next.js vet review portal (see docs/Review_Portal.md)
-└── README.md                 root readme (out of date: still points to notebook 05 as current)
+├── tools/                    scripts run on this computer
+│   ├── vet_review.html       static vet review tool (blind mode by default, ?blind=0 = old mode); reads/writes HF
+│   ├── vet_app/              phone page for the vet (tap only; AI suggestion pre-selected, vet edits): index.html, config.json (sign list, DRAFT),
+│   │                         build_pack.py, limit_pack.py (manifest limited to the clean list), pull_labels.py, test_smoke.mjs, README.md; published by GitHub Pages at /SMARTVET/vet/
+│   ├── py2nb.py              makes the .ipynb twin of a notebooks/v2 .py file
+│   ├── dryrun_nb08.py        runs cells 4-11 of notebook 08 on made-up photos, CPU only (checks the code, not the numbers)
+│   ├── pair_review.py        hand check of the copy rule: blind page of photo pairs (make), share judged copies per band (score)
+│   ├── paper_figures.py      paper figures from the nb08 tables (600 dpi PNG, MDPI rules, no blue) -> docs/paper/figures
+│   ├── paper_numbers.py      prints every number the paper text uses, from the nb08 tables (to check the manuscript)
+│   ├── md2docx_paper.py      paper draft Markdown -> Word; text between {{R}} and {{/R}} becomes red (experiment not done yet); needs python-docx
+│   ├── vqa_pilot.py          blind check of the Qwen VQA answers (HF `cattle-lsd-fmd-vqa`) on a sample of test photos: make (photos + blind.json in _local/outputs/vqa_pilot), score -> results/vqa_pilot_v1
+│   ├── vqa_clean.py          clean photo list for the VQA set: one photo per nb08 copy group (sim >= 0.93), mixed-label groups to the vet, new 80/10/10 split -> results/vqa_clean_v1
+│   ├── vqa_subset.py         keeps only the QA of the clean photo list with the new split (same layout as the HF set) -> _local/outputs/vqa_clean/dataset
+│   ├── cross_check.py        copy check of new photo folders against the 2,317 project photos, stage 1 (MD5, image hash, mirror; no embeddings) -> results/cross_check_v1
+│   ├── cross_check_pack.py   packs the photos kept by cross_check.py for Kaggle notebook 09 (pack.zip + manifest.csv)
+│   ├── cross_check_select.py reads the notebook 09 result (embedding copy rule) and lists the new photos to keep -> results/cross_check_v1/final_keep.csv
+│   ├── borderline_review.py  hand check of the pairs just below the copy rule (0.90 to 0.93) in the notebook 09 final list: one blind page, one pair at a time, keyboard keys, control pairs (make -> _local/outputs/borderline_review/review.html + img/), count of answers and list of photos marked as not real cattle photos (score) -> results/cross_check_v1/borderline_answers.csv, borderline_bad_photos.csv
+│   ├── cross_check_counts.py photos per class and source in the notebook 09 final list -> results/cross_check_v1/class_counts.csv
+│   ├── cross_check_final.py  final photo list of notebook 09 with `split_group` (group at similarity 0.90; all photos of one group go to the same split), `drop` (why a photo leaves the list: `not_real.csv`, video frames) flags (`photo_flags.csv`: black corners of rotated pictures, grey blocks) and the fix of each photo (`photo_fix.csv`: `fix`, `fix_angle`, `fix_box`) -> results/cross_check_v1/final_list.csv, final_list_check.json; the photo list is frozen as v1 (2026-12-11): rows with empty `drop` = 4,988 photos
+│   ├── photo_fix.py          black corners of rotated pictures and grey blocks (a shortcut: most are FMD): flags (all photos of the final list) -> results/cross_check_v1/photo_flags.csv; crop (turn upright or cut straight, largest clean rectangle) -> photo_fix.csv + pictures in _local/outputs/photo_fix/img; sheet (before / after pictures to check by eye)
+│   ├── drawing_check.py      finds pictures that are not real photos (sketch, clip art, cut-out, advert): scan (pixel number + similarity to known drawings, CPU) -> results/cross_check_v1/drawing_scores.csv; page (most suspect pictures, click to mark, in _local/outputs/drawing_check); apply -> drawings_confirmed.csv
+│   ├── cross_check_verify.py second look at the final photo list (clean project photos + kept new photos): upright similarity only -> results/cross_check_v1/verify_summary.json, verify_borderline.csv
+│   ├── split_v1.py           train / val / test 80/10/10 of the frozen list v1 by `split_group`, stratified by class and source, seed 42 -> column `split` in results/cross_check_v1/final_list.csv + split_v1.json (run it again after cross_check_final.py, which rewrites final_list.csv)
+│   ├── text_check.py         gate 1.3 (text, logos, watermarks): upload (frozen list + fixes for notebook 10), pull (Kaggle OCR result -> results/cross_check_v1/text_scan.csv), report (text per class and source, text-only shortcut test -> text_report.json), page (photos with text for a hand check), apply -> text_confirmed.csv, sort (one photo at a time: K keep and mask, L drop), decide -> text_decision.csv; no OCR runs on this computer
+│   ├── logo_check.py         gate 1.3, last check: EuFMD logo by picture (OCR missed it on img00356): templates (3 logo cuts), upload (input of notebook 12), pull -> results/cross_check_v1/logo_scan.csv, page (K no logo / L logo), apply -> logo_decision.csv + drops in final_list.csv
+│   └── text_clean.py         acts on text_decision.csv: drops into final_list.csv (split cleared), blur plan for the kept text photos + random decoy blurs so every class has the same blurred share per split -> results/cross_check_v1/mask_plan.csv, text_clean_v1.json; preview, check (page: K text gone / L still readable); upload (input of notebook 11), pull + report (text shortcut test on the clean photos -> text_scan_clean.csv, text_report_clean.json); recheck (unblurred photos where notebook 11 found text: K keep and blur / L drop), apply-recheck (drops + hand blur boxes -> text_recheck.csv; do not run the plan again, it draws new decoys); the blur = smartvet/data/textmask.py (copied in notebook 11: keep both the same)
+├── results/                  small result tables (CSV/JSON) and phone_test/ device reports; `nb08_cv_paper_v1/` and `nb08_cv_paper_v2/` (used by the paper) = tables, figures and summary of the two notebook 08 runs (per-photo files stay on HF); `vqa_pilot_v1/` = Claude verdicts on 249 Qwen image answers of 50 test photos (model judgement, not a vet check); `vqa_clean_v1/` = kept and dropped photos of the clean VQA list; `nb08_cv_paper_v2/pair_review/` = blind hand check of the copy rule (answers, key, score)
+├── docs/
+│   ├── paper/                CV paper: manuscript_pvm.md + title_page_pvm.md + highlights_pvm.md (draft 3 for Preventive Veterinary Medicine, v2 numbers, blind manuscript),
+│   │                         manuscript_vetsci.md (old draft 2, v1 numbers), literature_table.md, figures/ (v1), figures_v2/,
+│   │                         cv_paper_plan.md (what notebook 08 gives, what is still missing, writing status)
+│   ├── design/               01 SRS draft, 02 module design, 03_frozen_architecture.md (strict conditions, wins over 02), 04_project_parts.md (8 parts: done / remaining, keep updated),
+│   │                         05_stage_gates.md (checks that must pass before the next stage starts; keep the Status column updated),
+│   │                         device_protocol.md, future_diseases.md; v1/ = older design documents (UNVERIFIED: not re-read after the move, links inside may be stale)
+│   ├── admin/                HEC GPU request files, proposal PDF, SRS Word files
+│   ├── archive/              old drafts and loose files (old smartvet.ipynb, extract_image.py, PROJECT_INSTRUCTIONS)
+│   └── superpowers/, data/, presentations/   app design specs and plans; archived benchmark tables; slide builders
+└── _local/                   NOT in git: cache/, outputs/ (vet_app_pack, pair_review, nb08_frozen), kaggle_out*/, tmp_nb03_out/, vet_pack/
 ```
 
 ## Never read
 
 - Secrets: `.env`, `kaggle (1).json`, `phone_app/signing/`.
-- Data and run output: `cache/`, `outputs/`, `kaggle_out/`, `kaggle_out_zahir/`, `tmp_nb03_out/`, `smartvet_mobile_runs/`, `vet_pack/images/`, `smartvet-doctor-ui/data/`.
-- Weights and binaries: `*.pt` (e.g. `results/*.pt`), `*.onnx`, `*.gguf`, `*.safetensors`, `*.zip`, `*.parquet`, images in `assets/`, `phone_app/app/src/main/res/`, `download.jpg`.
-- Raw notebook JSON: every `*.ipynb` (read the `.py` twin in `notebooks/v2/`), `smartvet.ipynb` (330 KB).
+- Data and run output: everything in `_local/` (`cache/`, `outputs/`, `kaggle_out*/`, `tmp_nb03_out/`, `vet_pack/images/`), `smartvet_mobile_runs/`, `smartvet-doctor-ui/data/`.
+- Weights and binaries: `*.pt` (e.g. `results/*.pt`), `*.onnx`, `*.gguf`, `*.safetensors`, `*.zip`, `*.parquet`, images in `assets/`, `phone_app/app/src/main/res/`, `_local/download.jpg`.
+- Raw notebook JSON: every `*.ipynb` (read the `.py` twin in `notebooks/v2/`), `docs/archive/smartvet.ipynb` (330 KB).
 - Build output and environments: `node_modules/`, `.next/`, `phone_app/build/`, `.gradle/`, `.cxx/`, `third_party/`, `__pycache__/`.
 - Office files: `*.docx`, `*.pdf`, `*.pptx`, `docs/archive/`, `docs/presentations/` decks.
 
 ## Remote state
 
-- GitHub `Zahir-Ahmad9897/SMARTVET`: this folder lives there as `smartvet_vqa/`. Kaggle notebooks clone it, so push package changes before a Kaggle run. The repo is private (checked 2026-12-07): a Kaggle run needs the secret `GITHUB_TOKEN` (read access to the repo); notebook 08 reads it, notebooks 07* clone without it and fail while the repo is private. The local FYP git repo has no remote. How this folder is copied to GitHub: UNVERIFIED, ask the user.
+- GitHub `Zahir-Ahmad9897/SMARTVET`: this folder lives there as `smartvet_vqa/`. Kaggle notebooks clone it, so push package changes before a Kaggle run. The repo is public (checked 2026-12-11 with `gh api`; it was private on 2026-12-07). If it is made private again, a Kaggle run needs the secret `GITHUB_TOKEN` (read access to the repo): notebook 08 reads it, notebooks 07* clone without it and fail while the repo is private. The local FYP git repo has no remote. How this folder is copied to GitHub: clone `SMARTVET` to a temporary folder, copy the changed files into `smartvet_vqa/`, commit and push (done this way on 2026-12-11 for `tools/vet_app/`; a push under `smartvet_vqa/tools/vet_app/` rebuilds the vet page).
 - GitHub release `smartvet-app`: `SmartVet.apk`, `version.json`, `cards.json`, MiniLM files (built by CI, versionName 0.7.<run>).
 - Hugging Face (account `zahir9897`):
   - `cattle-lsd-fmd-vqa`: internal dataset.
   - `smartvet-cnn-baselines`: `results/splits.csv`.
   - `smartvet-vet-review` (dataset repo, private): photos and answers of the phone vet page (`tools/vet_app/`).
-  - `smartvet-sg-results` (model repo, private): one folder per notebook (`nb07b/`, `nb07c_D/`, `nb07c_H/phone_pack_v2.zip`, `nb07i_v2/gate_pack_v1.zip`, `nb08_cv_paper_v1/`, ...), plus vet review saves.
+  - `smartvet-sg-results` (model repo, private): one folder per notebook (`nb07b/`, `nb07c_D/`, `nb07c_H/phone_pack_v2.zip`, `nb07i_v2/gate_pack_v1.zip`, `nb08_cv_paper_v1/`, `nb08_cv_paper_v2/`, `nb09_cross_check_v1/` (input packs in `input/`, copy check tables, `downloaded_new.zip` = kept Roboflow photos), `nb10_text_check_v1/` (`input/photos.csv`, `text_scan_raw.csv`), `nb11_clean_photos_v1/` (`input/photos.csv`, `clean_photos_v1.zip` = the clean photo list v1 as `<split>/<label>/<id>.jpg`, `manifest.csv`, `text_scan_raw.csv`), `nb12_logo_check_v1/` (`input/positives.csv`, `input/templates/`, `logo_scan_raw.csv`), ...), plus vet review saves.
 - Kaggle (account `zahirahmad1111`): notebooks run there (GPU T4 x2, internet on, secret `HF_TOKEN`); dataset `vet-sheet`.
 - Status check (not run while this map was written; needs a Hugging Face login):
   `python -c "from huggingface_hub import HfApi; print(sorted({f.split('/')[0] for f in HfApi().list_repo_files('zahir9897/smartvet-sg-results')}))"`
@@ -85,6 +112,7 @@ smartvet_min/
 - Python and the phone use the same decision rules: `smartvet/gate.py` = `SpeciesGate.kt`; `data/clean.py` phone_* and `eval/safety.py` decide = `ImageOps.kt` / `Pipeline.kt`. If you change one, change the other and its tests.
 - The app has no OCR. Text masking is only for public training data. The APK carries no model or data; packs come from private HF.
 - Edit the `.py` twin and the `.ipynb` of a notebook together, with the same cells. New notebooks use both GPUs (cuda:0 and cuda:1), set seeds, and save to HF after each stage.
+- Stage gates: the order is dataset -> VQA generation -> vet check -> encoder -> MLP / sign head -> decoder. Do not start a stage while the gate of the stage before it is open in `docs/design/05_stage_gates.md`. Write the date, number and result file there when a check is done.
 - Honesty labels on every claim: VERIFIED FACT, EXPERIMENTAL RESULT, REASONED INFERENCE, UNVERIFIED. Labels taken from folder names are UNVERIFIED. Only the vet diagnosis is gold. Do not call anything mobile-ready without a phone report.
 - Fact cards (`cards.json`) contain no drug doses and stay `vet_checked: false` until the vet reviews them.
 - Credentials never go into git. The FYP root `.githooks/pre-commit` (core.hooksPath) blocks tokens, `.env` and `kaggle*.json`.

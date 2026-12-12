@@ -1,0 +1,546 @@
+id,source,label,split,split_group,why,diagnosis,reject,parts,quality,signs,seconds,saved_at,vet
+img03985,internal,LSD,test,g:img03985,test,LSD,,skin,fair,skin_nodules,33,2026-12-12T09:40:26.206Z,LSD
+img01734,internal,Healthy,test,g:img01734,test,Healthy,,skin,poor,,20,2026-12-12T09:40:46.697Z,Healthy
+x02057,zenodo_fmd,Healthy,train,g:x02057,label looks wrong,FMD,,mouth,fair,mouth_erosions,28,2026-12-12T09:41:14.665Z,FMD
+img03398,internal,LSD,test,g:img03398,test,LSD,,skin,good,skin_nodules;skin_crusts_scabs;hair_loss,18,2026-12-12T09:41:32.940Z,LSD
+img01344,internal,Healthy,test,g:img01344,test,Healthy,,skin,good,,18,2026-12-12T09:41:51.115Z,Healthy
+x01541,lumpy_unbal,LSD,test,g:x01541,test,Healthy,,skin,good,,10,2026-12-12T09:42:00.650Z,Healthy
+x01013,cows_fmd,LSD,test,g:rf_lsdv_00049,test,LSD,,skin,good,skin_nodules;skin_crusts_scabs;skin_ulcer_necrosis,19,2026-12-12T09:42:19.334Z,LSD
+x00658,cows_fmd,Healthy,test,g:x00658,test,Healthy,,skin,good,,9,2026-12-12T09:42:28.569Z,Healthy
+img00380,internal,FMD,test,g:img00014,test,FMD,,mouth,good,mouth_vesicles;drooling_saliva,10,2026-12-12T09:42:38.901Z,FMD
+x03047,mendeley_field,Healthy,test,g:x03047,test,Healthy,,skin,good,,6,2026-12-12T09:42:45.368Z,Healthy
+x02792,mendeley_field,Healthy,test,g:x02792,test,Healthy,,skin,good,,8,2026-12-12T09:42:53.393Z,Healthy
+x01191,cows_fmd,LSD,test,g:x01191,test,LSD,,skin,good,skin_nodules;skin_crusts_scabs;hair_loss,22,2026-12-12T09:43:15.493Z,LSD
+x02249,mendeley_field,FMD,test,g:x02249,test,FMD,,mouth,good,mouth_vesicles;mouth_erosions;drooling_saliva,12,2026-12-12T09:43:27.611Z,FMD
+img01411,internal,Healthy,test,g:img01411,test,Healthy,,skin,good,,6,2026-12-12T09:43:33.633Z,Healthy
+x00029,cows_fmd,Healthy,test,g:x00029,test,Healthy,,skin,good,,8,2026-12-12T09:43:41.534Z,Healthy
+img00739,internal,FMD,test,g:img00739,test,FMD,,mouth,good,mouth_vesicles;mouth_erosions;drooling_saliva,10,2026-12-12T09:43:51.559Z,FMD
+x00887,cows_fmd,LSD,test,g:x00887,test,LSD,,skin,good,skin_nodules,41,2026-12-12T09:44:32.408Z,LSD
+x03841,mendeley_field,LSD,test,g:x03841,test,FMD,,skin;feet,good,hoof_lesions,34,2026-12-12T09:45:05.935Z,FMD
+x01411,lumpy_unbal,LSD,train,g:img00984,mixed group,Healthy,,skin;mouth,good,,10,2026-12-12T09:45:16.001Z,Healthy
+img01067,internal,Healthy,train,g:img00761,mixed group,Healthy,,skin;mouth,good,,7,2026-12-12T09:45:23.404Z,Healthy
+x02047,zenodo_fmd,Healthy,test,g:x02047,test,,unreadable,,,,7,2026-12-12T09:45:30.588Z,reject
+x01507,lumpy_unbal,LSD,test,g:x01507,test,,unreadable,,,,4,2026-12-12T09:45:35.041Z,reject
+x01175,cows_fmd,LSD,test,g:x01175,test,LSD,,skin,good,skin_nodules;skin_crusts_scabs,17,2026-12-12T09:45:51.971Z,LSD
+rf_lsdv_00278,rf_lsdv,LSD,test,g:rf_lsdv_00278,test,LSD,,skin,good,skin_nodules;skin_crusts_scabs;hair_loss,13,2026-12-12T09:46:04.803Z,LSD
+x02982,mendeley_field,Healthy,test,g:x02982,test,Healthy,,skin;mouth,fair,,10,2026-12-12T09:46:15.187Z,Healthy
+img01813,internal,Healthy,test,g:img01813,test,,unreadable,,,,11,2026-12-12T09:46:26.268Z,reject
+x01485,lumpy_unbal,LSD,test,g:x01485,test,,unreadable,,,,2,2026-12-12T09:46:27.960Z,reject
+img01581,internal,Healthy,train,g:img01581,mixed group,,unreadable,,,,1,2026-12-12T09:46:28.956Z,reject
+img00253,internal,FMD,test,g:img00252,test,FMD,,mouth,fair,mouth_vesicles;mouth_erosions;drooling_saliva,10,2026-12-12T09:46:38.820Z,FMD
+img03518,internal,LSD,test,g:img02727,test,LSD,,skin,good,skin_nodules,15,2026-12-12T09:46:53.400Z,LSD
+img01449,internal,Healthy,test,g:img01449,label looks wrong; test,FMD,,mouth,fair,mouth_erosions;mouth_vesicles,13,2026-12-12T09:47:05.916Z,FMD
+img03200,internal,LSD,test,g:img03200,test,,unreadable,,,,5,2026-12-12T09:47:10.476Z,reject
+img00846,internal,Healthy,test,g:img00846,test,,unreadable,,,,1,2026-12-12T09:47:11.726Z,reject
+img01157,internal,Healthy,test,g:img01157,test,,unreadable,,,,3,2026-12-12T09:47:14.883Z,reject
+img01042,internal,Healthy,train,g:img00761,mixed group,,unreadable,,,,1,2026-12-12T09:47:15.883Z,reject
+x03626,mendeley_field,LSD,test,g:x03626,test,LSD,,skin,good,skin_nodules,22,2026-12-12T09:47:38.099Z,LSD
+x02184,mendeley_field,FMD,test,g:x02184,test,FMD,,mouth,good,mouth_vesicles;drooling_saliva,10,2026-12-12T09:47:47.713Z,FMD
+x00164,cows_fmd,Healthy,train,g:img00984,mixed group,,unreadable,,,,3,2026-12-12T09:47:50.278Z,reject
+img01276,internal,Healthy,test,g:img01275,test,,unreadable,,,,3,2026-12-12T09:47:53.046Z,reject
+x00810,cows_fmd,LSD,test,g:x00810,test,LSD,,skin,fair,skin_nodules,9,2026-12-12T09:48:02.196Z,LSD
+x01318,cows_fmd,LSD,test,g:img02631,test,LSD,,skin,fair,skin_nodules,10,2026-12-12T09:48:11.731Z,LSD
+x03729,mendeley_field,LSD,test,g:x03729,test,LSD,,skin,fair,skin_nodules,16,2026-12-12T09:48:27.479Z,LSD
+img03247,internal,LSD,test,g:img03247,test,LSD,,skin,fair,skin_nodules,45,2026-12-12T09:49:12.727Z,LSD
+x00993,cows_fmd,LSD,test,g:x00993,test,LSD,,skin,good,skin_nodules,10,2026-12-12T09:49:22.326Z,LSD
+x00958,cows_fmd,LSD,train,g:x00958,label looks wrong,LSD,,skin,fair,skin_nodules,13,2026-12-12T09:49:35.693Z,LSD
+x00368,cows_fmd,Healthy,test,g:x00368,test,,unreadable,,,,2,2026-12-12T09:49:37.896Z,reject
+x01811,lumpy_unbal,LSD,test,g:x01811,test,,unreadable,,,,1,2026-12-12T09:49:38.704Z,reject
+x02226,mendeley_field,FMD,test,g:x02226,test,FMD,,feet,good,hoof_lesions,9,2026-12-12T09:49:47.626Z,FMD
+img04155,internal,LSD,test,g:img04155,test,LSD,,skin,fair,skin_nodules,10,2026-12-12T09:49:57.792Z,LSD
+x02424,mendeley_field,Healthy,train,g:x02424,label looks wrong,,unreadable,,,,4,2026-12-12T09:50:01.365Z,reject
+x02914,mendeley_field,Healthy,test,g:x02914,test,,unreadable,,,,2,2026-12-12T09:50:03.445Z,reject
+img01962,internal,Healthy,test,g:img01962,test,,unreadable,,,,1,2026-12-12T09:50:04.492Z,reject
+x00397,cows_fmd,Healthy,test,g:x00397,test,,unreadable,,,,1,2026-12-12T09:50:05.508Z,reject
+x00280,cows_fmd,Healthy,test,g:x00280,test,,unreadable,,,,1,2026-12-12T09:50:06.572Z,reject
+img00636,internal,FMD,test,g:img00014,test,FMD,,mouth,good,mouth_vesicles;drooling_saliva,10,2026-12-12T09:50:16.077Z,FMD
+rf_lsdv_00001,rf_lsdv,LSD,test,g:rf_lsdv_00001,test,,unreadable,,,,3,2026-12-12T09:50:19.232Z,reject
+x01366,lumpy_unbal,LSD,test,g:rf_lsdv_00984,test,,unreadable,,,,2,2026-12-12T09:50:21.109Z,reject
+x03193,mendeley_field,Healthy,test,g:x03193,test,,unreadable,,,,1,2026-12-12T09:50:22.079Z,reject
+img00874,internal,Healthy,test,g:img00874,test,,unreadable,,,,22,2026-12-12T09:50:44.009Z,reject
+x03174,mendeley_field,Healthy,test,g:x03174,test,,unreadable,,,,1,2026-12-12T09:50:45.024Z,reject
+x00621,cows_fmd,Healthy,train,g:x00621,mixed group,,unreadable,,,,1,2026-12-12T09:50:45.962Z,reject
+img02033,internal,Healthy,test,g:img02033,test,Healthy,,mouth,good,,9,2026-12-12T09:50:55.038Z,Healthy
+x02643,mendeley_field,Healthy,test,g:x02421,test,,unreadable,,,,2,2026-12-12T09:50:57.382Z,reject
+x03556,mendeley_field,LSD,test,g:x03556,test,LSD,,skin,good,skin_nodules,9,2026-12-12T09:51:06.639Z,LSD
+x03097,mendeley_field,Healthy,test,g:x03097,test,,unreadable,,,,2,2026-12-12T09:51:08.765Z,reject
+x00188,cows_fmd,Healthy,train,g:img00761,mixed group,,unreadable,,,,1,2026-12-12T09:51:09.756Z,reject
+x01456,lumpy_unbal,LSD,test,g:x01456,test,,unreadable,,,,1,2026-12-12T09:51:10.669Z,reject
+img00271,internal,FMD,test,g:img00270,test,FMD,,mouth,good,mouth_vesicles;mouth_erosions;drooling_saliva,10,2026-12-12T09:51:20.189Z,FMD
+x01947,lumpy_unbal,LSD,test,g:x01947,test,,unreadable,,,,3,2026-12-12T09:51:22.732Z,reject
+img04161,internal,LSD,test,g:img02972,test,LSD,,skin,poor,skin_nodules,13,2026-12-12T09:51:35.555Z,LSD
+x00740,cows_fmd,Healthy,test,g:x00740,test,,unreadable,,,,2,2026-12-12T09:51:37.904Z,reject
+x02665,mendeley_field,Healthy,test,g:x02665,test,,unreadable,,,,2,2026-12-12T09:51:39.556Z,reject
+x03179,mendeley_field,Healthy,test,g:x03179,test,,unreadable,,,,1,2026-12-12T09:51:40.745Z,reject
+img03215,internal,LSD,test,g:img03215,test,LSD,,skin,good,skin_nodules;skin_ulcer_necrosis;skin_crusts_scabs,17,2026-12-12T09:51:57.503Z,LSD
+x02063,zenodo_fmd,Healthy,val,g:x02063,label looks wrong,Healthy,,mouth,fair,,11,2026-12-12T09:52:08.786Z,Healthy
+img01596,internal,Healthy,test,g:img01596,test,,unreadable,,,,2,2026-12-12T09:52:10.938Z,reject
+x02453,mendeley_field,Healthy,test,g:x02453,test,,unreadable,,,,2,2026-12-12T09:52:12.680Z,reject
+img01569,internal,Healthy,test,g:img01569,test,,unreadable,,,,1,2026-12-12T09:52:13.664Z,reject
+img00188,internal,FMD,test,g:img00188,test,FMD,,mouth,fair,mouth_vesicles;drooling_saliva;mouth_erosions,13,2026-12-12T09:52:26.170Z,FMD
+x02806,mendeley_field,Healthy,test,g:x02806,test,Healthy,,skin,fair,,10,2026-12-12T09:52:36.068Z,Healthy
+x00685,cows_fmd,Healthy,test,g:x00685,test,,unreadable,,,,2,2026-12-12T09:52:38.056Z,reject
+x03697,mendeley_field,LSD,test,g:x03697,test,,unreadable,,,,3,2026-12-12T09:52:41.193Z,reject
+img03241,internal,LSD,test,g:img03241,test,LSD,,skin,good,skin_nodules;skin_ulcer_necrosis;skin_crusts_scabs,11,2026-12-12T09:52:51.884Z,LSD
+x02564,mendeley_field,Healthy,test,g:x02421,test,,unreadable,,,,3,2026-12-12T09:52:54.449Z,reject
+x03020,mendeley_field,Healthy,test,g:x03020,test,,unreadable,,,,2,2026-12-12T09:52:56.637Z,reject
+img01057,internal,Healthy,train,g:img00761,mixed group,,unreadable,,,,1,2026-12-12T09:52:57.528Z,reject
+x02620,mendeley_field,Healthy,test,g:x02620,test,,unreadable,,,,1,2026-12-12T09:52:58.561Z,reject
+x01150,cows_fmd,LSD,test,g:x01150,test,LSD,,skin,fair,skin_nodules,11,2026-12-12T09:53:09.331Z,LSD
+x01129,cows_fmd,LSD,test,g:x01129,test,,unreadable,,,,3,2026-12-12T09:53:11.952Z,reject
+x02317,mendeley_field,FMD,test,g:x02317,test,FMD,,feet,fair,hoof_lesions,7,2026-12-12T09:53:18.702Z,FMD
+x00985,cows_fmd,LSD,test,g:x00985,test,,unreadable,,,,2,2026-12-12T09:53:20.934Z,reject
+img02583,internal,LSD,test,g:img02583,test,LSD,,skin,good,skin_nodules;skin_crusts_scabs;skin_ulcer_necrosis,21,2026-12-12T09:53:42.115Z,LSD
+x02204,mendeley_field,FMD,test,g:x02204,test,FMD,,mouth,good,mouth_erosions,27,2026-12-12T09:54:09.380Z,FMD
+img02049,internal,Healthy,train,g:img02049,label looks wrong,FMD,,mouth,good,mouth_erosions;drooling_saliva,16,2026-12-12T09:54:25.781Z,FMD
+x02545,mendeley_field,Healthy,test,g:x02545,test,,unreadable,,,,2,2026-12-12T09:54:27.983Z,reject
+x01544,lumpy_unbal,LSD,test,g:x00650,mixed group; test,,unreadable,,,,1,2026-12-12T09:54:29.197Z,reject
+img02776,internal,LSD,test,g:img02776,test,LSD,,skin,fair,skin_nodules,10,2026-12-12T09:54:39.428Z,LSD
+x01016,cows_fmd,LSD,test,g:x01016,test,LSD,,skin,good,skin_nodules,14,2026-12-12T09:54:53.025Z,LSD
+img01917,internal,Healthy,test,g:img01917,test,,unreadable,,,,2,2026-12-12T09:54:55.062Z,reject
+img03322,internal,LSD,test,g:img03322,test,LSD,,skin,fair,skin_nodules,11,2026-12-12T09:55:06.328Z,LSD
+x00190,cows_fmd,Healthy,train,g:img00761,mixed group,,unreadable,,,,3,2026-12-12T09:55:09.106Z,reject
+x01920,lumpy_unbal,LSD,train,g:img00761,mixed group,,unreadable,,,,1,2026-12-12T09:55:10.116Z,reject
+x00130,cows_fmd,Healthy,test,g:x00130,test,,unreadable,,,,1,2026-12-12T09:55:11.217Z,reject
+x02510,mendeley_field,Healthy,test,g:x02510,test,FMD,,mouth,fair,drooling_saliva,14,2026-12-12T09:55:27.411Z,FMD
+img03082,internal,LSD,test,g:img03082,test,,unreadable,,,,5,2026-12-12T09:55:31.946Z,reject
+img04117,internal,LSD,test,g:img04116,test,LSD,,skin,fair,skin_nodules,10,2026-12-12T09:55:42.232Z,LSD
+x01767,lumpy_unbal,LSD,test,g:x01767,test,,unreadable,,,,2,2026-12-12T09:55:44.443Z,reject
+x02371,mendeley_field,FMD,test,g:x02371,test,FMD,,feet;mouth,fair,mouth_erosions;hoof_lesions,20,2026-12-12T09:56:04.242Z,FMD
+img03345,internal,LSD,test,g:img03345,test,LSD,,skin,good,skin_nodules;skin_crusts_scabs,17,2026-12-12T09:56:21.456Z,LSD
+x00506,cows_fmd,Healthy,test,g:x00506,test,Healthy,,skin;mouth,good,,11,2026-12-12T09:56:32.107Z,Healthy
+x02964,mendeley_field,Healthy,test,g:x02964,test,Healthy,,skin;mouth,fair,,27,2026-12-12T09:56:58.673Z,Healthy
+x02932,mendeley_field,Healthy,test,g:x02932,test,,unreadable,,,,13,2026-12-12T09:57:11.632Z,reject
+x03285,mendeley_field,Healthy,test,g:x03285,test,,unreadable,,,,1,2026-12-12T09:57:12.743Z,reject
+x01958,lumpy_unbal,LSD,test,g:rf_lsdv_00292,test,LSD,,skin,fair,skin_nodules,14,2026-12-12T09:57:26.971Z,LSD
+x00902,cows_fmd,LSD,test,g:x00902,test,LSD,,skin,fair,skin_nodules,11,2026-12-12T09:57:37.520Z,LSD
+x01792,lumpy_unbal,LSD,test,g:x01792,test,,unreadable,,,,3,2026-12-12T09:57:40.038Z,reject
+x03695,mendeley_field,LSD,train,g:x03695,label looks wrong,,unreadable,,,,2,2026-12-12T09:57:41.663Z,reject
+x00258,cows_fmd,Healthy,train,g:img01581,mixed group,,unreadable,,,,1,2026-12-12T09:57:42.664Z,reject
+x03396,mendeley_field,LSD,test,g:x03396,test,LSD,,skin,good,skin_nodules;skin_crusts_scabs,12,2026-12-12T09:57:54.287Z,LSD
+img00618,internal,FMD,test,g:img00618,test,FMD,,mouth,fair,mouth_vesicles;drooling_saliva,13,2026-12-12T09:58:07.051Z,FMD
+x01423,lumpy_unbal,LSD,train,g:img01581,mixed group,,unreadable,,,,22,2026-12-12T09:58:29.216Z,reject
+img02685,internal,LSD,test,g:img02685,test,,unreadable,,,,3,2026-12-12T09:58:32.530Z,reject
+x00640,cows_fmd,Healthy,train,g:x00640,mixed group,,unreadable,,,,1,2026-12-12T09:58:33.578Z,reject
+x03057,mendeley_field,Healthy,test,g:x03057,test,,unreadable,,,,7,2026-12-12T09:58:40.535Z,reject
+x03523,mendeley_field,LSD,test,g:x03523,test,,unreadable,,,,1,2026-12-12T09:58:41.832Z,reject
+x00100,cows_fmd,Healthy,test,g:x00100,test,,unreadable,,,,1,2026-12-12T09:58:42.896Z,reject
+x02088,zenodo_fmd,FMD,test,g:x02088,test,FMD,,mouth,fair,mouth_vesicles;mouth_erosions;drooling_saliva,13,2026-12-12T09:58:55.494Z,FMD
+x03110,mendeley_field,Healthy,test,g:x03110,test,,unreadable,,,,3,2026-12-12T09:58:58.266Z,reject
+x01415,lumpy_unbal,LSD,train,g:x00454,mixed group,,unreadable,,,,1,2026-12-12T09:58:59.761Z,reject
+x00083,cows_fmd,Healthy,test,g:x00083,test,,unreadable,,,,2,2026-12-12T09:59:01.480Z,reject
+x01300,cows_fmd,LSD,test,g:x01300,test,LSD,,skin,fair,skin_nodules;skin_crusts_scabs,23,2026-12-12T09:59:24.533Z,LSD
+x02947,mendeley_field,Healthy,test,g:x02947,test,,unreadable,,,,3,2026-12-12T09:59:27.197Z,reject
+x02253,mendeley_field,FMD,test,g:x02253,test,FMD,,feet,fair,hoof_lesions,15,2026-12-12T09:59:42.332Z,FMD
+rf_lsdv_00439,rf_lsdv,LSD,test,g:rf_lsdv_00439,test,LSD,,skin,poor,skin_nodules,14,2026-12-12T09:59:56.081Z,LSD
+x01888,lumpy_unbal,LSD,test,g:x01888,test,,unreadable,,,,8,2026-12-12T10:00:03.951Z,reject
+img02972,internal,LSD,test,g:img02972,test,LSD,,skin,fair,skin_nodules,11,2026-12-12T10:00:14.746Z,LSD
+x02829,mendeley_field,Healthy,test,g:x02829,test,Healthy,,skin,fair,,8,2026-12-12T10:00:22.778Z,Healthy
+img00758,internal,Healthy,test,g:img00758,test,,unreadable,,,,14,2026-12-12T10:00:36.982Z,reject
+img01328,internal,Healthy,train,g:img00761,mixed group,,unreadable,,,,1,2026-12-12T10:00:37.946Z,reject
+img00804,internal,Healthy,test,g:img00804,test,,unreadable,,,,1,2026-12-12T10:00:39.003Z,reject
+img01414,internal,Healthy,train,g:img00761,mixed group,,unreadable,,,,1,2026-12-12T10:00:39.992Z,reject
+x03419,mendeley_field,LSD,test,g:x03419,test,,unreadable,,,,5,2026-12-12T10:00:44.559Z,reject
+x00792,cows_fmd,LSD,test,g:x00792,test,,unreadable,,,,1,2026-12-12T10:00:45.575Z,reject
+img01255,internal,Healthy,train,g:img01255,label looks wrong,FMD,,mouth,fair,mouth_erosions,10,2026-12-12T10:00:55.278Z,FMD
+x00043,cows_fmd,Healthy,test,g:x00043,test,,unreadable,,,,2,2026-12-12T10:00:57.486Z,reject
+x03638,mendeley_field,LSD,test,g:x03638,test,LSD,,skin,good,skin_nodules,11,2026-12-12T10:01:08.426Z,LSD
+x01278,cows_fmd,LSD,test,g:rf_lsdv_00410,test,,unreadable,,,,2,2026-12-12T10:01:10.757Z,reject
+x02588,mendeley_field,Healthy,test,g:x02588,test,,unreadable,,,,1,2026-12-12T10:01:11.851Z,reject
+img00426,internal,FMD,test,g:img00014,test,FMD,,mouth,good,mouth_vesicles;drooling_saliva,10,2026-12-12T10:01:22.060Z,FMD
+x01925,lumpy_unbal,LSD,test,g:x01925,test,,unreadable,,,,2,2026-12-12T10:01:24.277Z,reject
+img00622,internal,FMD,test,g:img00012,test,FMD,,mouth,fair,drooling_saliva,8,2026-12-12T10:01:32.693Z,FMD
+x02581,mendeley_field,Healthy,test,g:x02581,test,Healthy,,skin;mouth,fair,,12,2026-12-12T10:01:44.593Z,Healthy
+x02727,mendeley_field,Healthy,test,g:x02727,test,,unreadable,,,,4,2026-12-12T10:01:48.929Z,reject
+img00813,internal,Healthy,train,g:img00761,mixed group,,unreadable,,,,2,2026-12-12T10:01:51.070Z,reject
+x02885,mendeley_field,Healthy,test,g:x02885,test,,unreadable,,,,1,2026-12-12T10:01:52.493Z,reject
+x03520,mendeley_field,LSD,test,g:x03520,test,LSD,,skin,fair,skin_nodules,10,2026-12-12T10:02:02.159Z,LSD
+x03661,mendeley_field,LSD,test,g:x03661,test,LSD,,skin;feet,fair,lameness_posture,29,2026-12-12T10:02:31.289Z,LSD
+rf_lsdv_00085,rf_lsdv,LSD,test,g:rf_lsdv_00085,test,LSD,,skin,fair,skin_nodules,11,2026-12-12T10:02:41.856Z,LSD
+x01635,lumpy_unbal,LSD,test,g:x01635,test,,unreadable,,,,2,2026-12-12T10:02:44.142Z,reject
+x02745,mendeley_field,Healthy,test,g:x02745,test,,unreadable,,,,1,2026-12-12T10:02:45.158Z,reject
+x00578,cows_fmd,Healthy,test,g:x00578,test,,unreadable,,,,1,2026-12-12T10:02:46.596Z,reject
+x00171,cows_fmd,Healthy,train,g:img00984,mixed group,,unreadable,,,,1,2026-12-12T10:02:47.534Z,reject
+img03650,internal,LSD,test,g:img03650,test,LSD,,skin,poor,skin_nodules,8,2026-12-12T10:02:55.089Z,LSD
+img02067,internal,Healthy,test,g:img02067,test,Healthy,,mouth,fair,,10,2026-12-12T10:03:05.146Z,Healthy
+x03704,mendeley_field,LSD,test,g:x03704,test,LSD,,skin,fair,skin_nodules;skin_crusts_scabs,10,2026-12-12T10:03:15.303Z,LSD
+x03382,mendeley_field,LSD,train,g:x03382,label looks wrong,FMD,,feet,fair,hoof_lesions,9,2026-12-12T10:03:24.154Z,FMD
+x01649,lumpy_unbal,LSD,test,g:x01649,test,,unreadable,,,,2,2026-12-12T10:03:25.958Z,reject
+x01656,lumpy_unbal,LSD,test,g:x01656,test,,unreadable,,,,1,2026-12-12T10:03:26.959Z,reject
+x02136,zenodo_fmd,FMD,test,g:x02136,test,FMD,,mouth,fair,mouth_erosions,8,2026-12-12T10:03:34.589Z,FMD
+x00197,cows_fmd,Healthy,train,g:img00761,mixed group,Healthy,,skin,fair,,8,2026-12-12T10:03:44.003Z,Healthy
+x00668,cows_fmd,Healthy,train,g:rf_lsdv_00327,mixed group,LSD,,skin,fair,skin_nodules,8,2026-12-12T10:03:51.703Z,LSD
+x03673,mendeley_field,LSD,test,g:x03673,test,LSD,,skin,fair,skin_nodules,6,2026-12-12T10:03:57.819Z,LSD
+x02483,mendeley_field,Healthy,train,g:x02483,label looks wrong,Healthy,,feet,fair,,10,2026-12-12T10:04:08.002Z,Healthy
+x03356,mendeley_field,Healthy,test,g:x03356,test,Healthy,,skin,fair,,8,2026-12-12T10:04:15.791Z,Healthy
+x03650,mendeley_field,LSD,test,g:x03650,test,LSD,,skin,fair,skin_nodules,18,2026-12-12T10:04:33.331Z,LSD
+x00720,cows_fmd,Healthy,test,g:x00719,test,Healthy,,mouth,fair,,19,2026-12-12T10:04:52.577Z,Healthy
+img02947,internal,LSD,test,g:img02947,test,LSD,,skin,fair,skin_nodules;skin_crusts_scabs,8,2026-12-12T10:05:00.184Z,LSD
+img03171,internal,LSD,test,g:img03171,test,,unreadable,,,,4,2026-12-12T10:05:04.318Z,reject
+x00633,cows_fmd,Healthy,test,g:x00633,test,,unreadable,,,,1,2026-12-12T10:05:05.384Z,reject
+img02886,internal,LSD,test,g:img02886,test,,unreadable,,,,1,2026-12-12T10:05:06.614Z,reject
+img04078,internal,LSD,test,g:img04078,test,LSD,,skin,poor,skin_nodules,7,2026-12-12T10:05:13.633Z,LSD
+rf_lsdv_00452,rf_lsdv,LSD,test,g:img03635,test,LSD,,skin,fair,skin_nodules,7,2026-12-12T10:05:20.165Z,LSD
+img01958,internal,Healthy,train,g:img00761,mixed group,,unreadable,,,,2,2026-12-12T10:05:21.900Z,reject
+x03511,mendeley_field,LSD,test,g:x03511,test,LSD,,skin,fair,skin_nodules,7,2026-12-12T10:05:28.608Z,LSD
+x00732,cows_fmd,Healthy,test,g:x00732,test,Healthy,,mouth,good,,6,2026-12-12T10:05:34.689Z,Healthy
+x02532,mendeley_field,Healthy,test,g:x02532,test,Healthy,,mouth;eye,fair,,12,2026-12-12T10:05:46.633Z,Healthy
+x00442,cows_fmd,Healthy,test,g:x00442,test,,unreadable,,,,2,2026-12-12T10:05:49.016Z,reject
+x00696,cows_fmd,Healthy,test,g:x00696,test,,unreadable,,,,1,2026-12-12T10:05:50.194Z,reject
+x00163,cows_fmd,Healthy,train,g:img00761,mixed group,,unreadable,,,,1,2026-12-12T10:05:51.245Z,reject
+x01861,lumpy_unbal,LSD,train,g:img01367,mixed group,,unreadable,,,,1,2026-12-12T10:05:52.198Z,reject
+x02602,mendeley_field,Healthy,test,g:x02602,test,,unreadable,,,,1,2026-12-12T10:05:53.141Z,reject
+x03025,mendeley_field,Healthy,test,g:x02899,test,,unreadable,,,,1,2026-12-12T10:05:54.136Z,reject
+img00270,internal,FMD,test,g:img00270,test,,unreadable,,,,8,2026-12-12T10:06:03.847Z,reject
+x00134,cows_fmd,Healthy,val,g:x00134,label looks wrong,FMD,,mouth,poor,mouth_erosions,10,2026-12-12T10:06:13.511Z,FMD
+x00060,cows_fmd,Healthy,test,g:x00060,test,,unreadable,,,,2,2026-12-12T10:06:15.283Z,reject
+x00783,cows_fmd,LSD,test,g:img02727,test,LSD,,skin,fair,skin_nodules;skin_crusts_scabs,9,2026-12-12T10:06:24.197Z,LSD
+img00273,internal,FMD,test,g:img00270,test,,unreadable,,,,3,2026-12-12T10:06:26.964Z,reject
+x00189,cows_fmd,Healthy,train,g:img00761,mixed group,,unreadable,,,,2,2026-12-12T10:06:28.747Z,reject
+img03522,internal,LSD,test,g:img03522,test,LSD,,skin,fair,skin_nodules,9,2026-12-12T10:06:37.831Z,LSD
+img00906,internal,Healthy,test,g:img00906,test,,unreadable,,,,3,2026-12-12T10:06:40.475Z,reject
+x01410,lumpy_unbal,LSD,test,g:x01410,test,,unreadable,,,,1,2026-12-12T10:06:41.659Z,reject
+img01315,internal,Healthy,test,g:img01315,test,,unreadable,,,,1,2026-12-12T10:06:42.926Z,reject
+x01369,lumpy_unbal,LSD,test,g:rf_lsdv_00331,test,,unreadable,,,,1,2026-12-12T10:06:43.930Z,reject
+x00917,cows_fmd,LSD,test,g:x00917,test,,unreadable,,,,1,2026-12-12T10:06:45.226Z,reject
+img01318,internal,Healthy,val,g:img01318,mixed group,,unreadable,,,,1,2026-12-12T10:06:46.161Z,reject
+img01662,internal,Healthy,test,g:img01662,test,,unreadable,,,,2,2026-12-12T10:06:47.740Z,reject
+x00602,cows_fmd,Healthy,train,g:x00602,label looks wrong,FMD,,mouth,fair,mouth_erosions,9,2026-12-12T10:06:56.636Z,FMD
+x02862,mendeley_field,Healthy,test,g:x02862,test,Healthy,,skin,fair,,8,2026-12-12T10:07:04.227Z,Healthy
+x03072,mendeley_field,Healthy,test,g:x03072,test,,unreadable,,,,3,2026-12-12T10:07:07.562Z,reject
+x01274,cows_fmd,LSD,test,g:rf_lsdv_00378,test,LSD,,skin,fair,skin_nodules,7,2026-12-12T10:07:14.565Z,LSD
+rf_lsdv_00308,rf_lsdv,LSD,test,g:rf_lsdv_00308,test,LSD,,skin,fair,skin_nodules,6,2026-12-12T10:07:20.600Z,LSD
+x03315,mendeley_field,Healthy,test,g:x03315,test,,unreadable,,,,2,2026-12-12T10:07:22.126Z,reject
+img03488,internal,LSD,test,g:img03486,test,LSD,,skin,fair,skin_nodules,4,2026-12-12T10:07:26.534Z,LSD
+x02681,mendeley_field,Healthy,test,g:x02681,test,,unreadable,,,,5,2026-12-12T10:07:31.370Z,reject
+img01019,internal,Healthy,test,g:img01019,test,,unreadable,,,,1,2026-12-12T10:07:32.292Z,reject
+x00454,cows_fmd,Healthy,train,g:x00454,mixed group,,unreadable,,,,1,2026-12-12T10:07:33.155Z,reject
+x00270,cows_fmd,Healthy,test,g:x00270,test,,unreadable,,,,1,2026-12-12T10:07:34.043Z,reject
+x02652,mendeley_field,Healthy,test,g:x02652,test,,unreadable,,,,1,2026-12-12T10:07:35.294Z,reject
+rf_lsdv_00034,rf_lsdv,LSD,test,g:rf_lsdv_00034,test,,unreadable,,,,1,2026-12-12T10:07:36.372Z,reject
+x01972,zenodo_fmd,Healthy,test,g:x01972,test,,unreadable,,,,1,2026-12-12T10:07:37.218Z,reject
+x03440,mendeley_field,LSD,test,g:x03440,test,,unreadable,,,,1,2026-12-12T10:07:38.634Z,reject
+x03651,mendeley_field,LSD,test,g:x03651,test,LSD,,skin,fair,skin_nodules,8,2026-12-12T10:07:49.771Z,LSD
+x02972,mendeley_field,Healthy,test,g:x02972,test,,unreadable,,,,5,2026-12-12T10:07:54.381Z,reject
+x01697,lumpy_unbal,LSD,test,g:x01697,test,,unreadable,,,,1,2026-12-12T10:07:55.867Z,reject
+x01048,cows_fmd,LSD,test,g:x01048,test,LSD,,skin,fair,skin_nodules;skin_crusts_scabs,7,2026-12-12T10:08:02.527Z,LSD
+img04041,internal,LSD,test,g:img04041,test,LSD,,skin,poor,skin_nodules;skin_crusts_scabs,6,2026-12-12T10:08:08.670Z,LSD
+x03546,mendeley_field,LSD,test,g:x03546,test,FMD,,feet,fair,hoof_lesions,13,2026-12-12T10:08:21.335Z,FMD
+rf_lsdv_00383,rf_lsdv,LSD,train,g:rf_lsdv_00327,mixed group,LSD,,skin,fair,skin_nodules,5,2026-12-12T10:08:26.712Z,LSD
+img00700,internal,FMD,test,g:img00700,test,FMD,,mouth,good,mouth_erosions,20,2026-12-12T10:08:46.737Z,FMD
+x01856,lumpy_unbal,LSD,train,g:img00761,mixed group,,unreadable,,,,18,2026-12-12T10:09:04.837Z,reject
+x03162,mendeley_field,Healthy,test,g:x03162,test,,unreadable,,,,1,2026-12-12T10:09:05.870Z,reject
+x03291,mendeley_field,Healthy,test,g:x03291,test,,unreadable,,,,1,2026-12-12T10:09:06.884Z,reject
+rf_lsdv_00285,rf_lsdv,LSD,test,g:img02727,test,LSD,,skin,fair,skin_nodules,10,2026-12-12T10:09:16.704Z,LSD
+x02560,mendeley_field,Healthy,test,g:x02560,test,,unreadable,,,,2,2026-12-12T10:09:18.671Z,reject
+x02443,mendeley_field,Healthy,test,g:x02443,test,,unreadable,,,,0,2026-12-12T10:09:18.888Z,reject
+x02644,mendeley_field,Healthy,test,g:x02644,test,,unreadable,,,,1,2026-12-12T10:09:19.727Z,reject
+img01945,internal,Healthy,val,g:img01945,label looks wrong,FMD,,mouth,good,mouth_vesicles;mouth_erosions;drooling_saliva,7,2026-12-12T10:09:26.914Z,FMD
+x00232,cows_fmd,Healthy,test,g:x00232,test,,unreadable,,,,2,2026-12-12T10:09:28.795Z,reject
+x01755,lumpy_unbal,LSD,test,g:x01755,label looks wrong; test,,unreadable,,,,1,2026-12-12T10:09:29.976Z,reject
+img02001,internal,Healthy,test,g:img02001,test,,unreadable,,,,2,2026-12-12T10:09:31.717Z,reject
+x03448,mendeley_field,LSD,test,g:x03448,test,,unreadable,,,,8,2026-12-12T10:09:39.356Z,reject
+x00289,cows_fmd,Healthy,test,g:x00289,test,,unreadable,,,,1,2026-12-12T10:09:40.432Z,reject
+x00224,cows_fmd,Healthy,test,g:x00224,test,,unreadable,,,,2,2026-12-12T10:09:42.653Z,reject
+img00094,internal,FMD,test,g:img00094,test,FMD,,feet,fair,hoof_lesions,7,2026-12-12T10:09:49.377Z,FMD
+img00814,internal,Healthy,train,g:img00761,mixed group,Healthy,,skin,fair,,101,2026-12-12T10:11:29.917Z,Healthy
+x00942,cows_fmd,LSD,test,g:img03635,test,LSD,,skin,good,skin_nodules,17,2026-12-12T10:11:46.844Z,LSD
+x01727,lumpy_unbal,LSD,test,g:x01727,test,Healthy,,skin,good,,7,2026-12-12T10:11:54.018Z,Healthy
+x02473,mendeley_field,Healthy,test,g:x02473,test,Healthy,,skin,good,,6,2026-12-12T10:11:59.899Z,Healthy
+img00252,internal,FMD,test,g:img00252,test,FMD,,mouth,good,mouth_erosions;drooling_saliva,12,2026-12-12T10:12:12.308Z,FMD
+img01495,internal,Healthy,test,g:img01495,test,,unreadable,,,,4,2026-12-12T10:12:16.742Z,reject
+x00709,cows_fmd,Healthy,test,g:x00709,test,Healthy,,mouth,good,,7,2026-12-12T10:12:23.596Z,Healthy
+x03346,mendeley_field,Healthy,test,g:x03346,test,,unreadable,,,,2,2026-12-12T10:12:25.908Z,reject
+img01238,internal,Healthy,train,g:img01238,label looks wrong,,unreadable,,,,2,2026-12-12T10:12:27.483Z,reject
+rf_lsdv_00426,rf_lsdv,LSD,test,g:rf_lsdv_00426,test,LSD,,skin,fair,skin_nodules,8,2026-12-12T10:12:35.347Z,LSD
+img00345,internal,FMD,test,g:img00345,test,FMD,,feet,good,hoof_lesions,10,2026-12-12T10:12:45.130Z,FMD
+x02410,mendeley_field,FMD,test,g:x02410,test,FMD,,mouth,fair,mouth_erosions,9,2026-12-12T10:12:53.755Z,FMD
+img00652,internal,FMD,test,g:img00014,test,FMD,,mouth,fair,drooling_saliva,9,2026-12-12T10:13:02.648Z,FMD
+x03272,mendeley_field,Healthy,test,g:x02899,test,,unreadable,,,,3,2026-12-12T10:13:06.005Z,reject
+x01439,lumpy_unbal,LSD,train,g:img00984,mixed group,,unreadable,,,,1,2026-12-12T10:13:06.804Z,reject
+x03143,mendeley_field,Healthy,test,g:x03143,test,,unreadable,,,,1,2026-12-12T10:13:07.834Z,reject
+x02152,zenodo_fmd,FMD,test,g:x02152,test,FMD,,mouth,fair,mouth_erosions;drooling_saliva,13,2026-12-12T10:13:20.596Z,FMD
+x01733,lumpy_unbal,LSD,test,g:x01733,test,,unreadable,,,,4,2026-12-12T10:13:24.764Z,reject
+x02026,zenodo_fmd,Healthy,test,g:x02026,test,,unreadable,,,,1,2026-12-12T10:13:25.781Z,reject
+img01863,internal,Healthy,test,g:img01863,test,,unreadable,,,,1,2026-12-12T10:13:26.699Z,reject
+img03273,internal,LSD,test,g:img03273,test,LSD,,skin,fair,skin_nodules,5,2026-12-12T10:13:31.938Z,LSD
+img00223,internal,FMD,test,g:img00223,test,,unreadable,,,,4,2026-12-12T10:13:36.356Z,reject
+x01269,cows_fmd,LSD,test,g:img03635,test,LSD,,skin,fair,skin_nodules,7,2026-12-12T10:13:43.076Z,LSD
+x01282,cows_fmd,LSD,test,g:img02947,test,LSD,,skin,fair,skin_nodules,7,2026-12-12T10:13:50.477Z,LSD
+img00461,internal,FMD,test,g:img00014,test,FMD,,mouth,fair,drooling_saliva,7,2026-12-12T10:13:57.496Z,FMD
+x00846,cows_fmd,LSD,test,g:x00846,test,LSD,,skin,poor,skin_nodules,6,2026-12-12T10:14:03.417Z,LSD
+x02705,mendeley_field,Healthy,test,g:x02705,test,,unreadable,,,,6,2026-12-12T10:14:09.417Z,reject
+x01069,cows_fmd,LSD,test,g:x01069,test,LSD,,skin,fair,skin_nodules,9,2026-12-12T10:14:18.109Z,LSD
+x02491,mendeley_field,Healthy,test,g:x02491,test,,unreadable,,,,17,2026-12-12T10:14:34.829Z,reject
+x00821,cows_fmd,LSD,test,g:x00821,test,,unreadable,,,,3,2026-12-12T10:14:37.472Z,reject
+x03591,mendeley_field,LSD,test,g:x03591,test,,unreadable,,,,1,2026-12-12T10:14:38.502Z,reject
+x00606,cows_fmd,Healthy,train,g:x00606,label looks wrong,,unreadable,,,,2,2026-12-12T10:14:40.132Z,reject
+x01532,lumpy_unbal,LSD,train,g:x00640,mixed group,,unreadable,,,,1,2026-12-12T10:14:40.996Z,reject
+img03188,internal,LSD,test,g:img03188,test,LSD,,skin,poor,skin_nodules,8,2026-12-12T10:14:48.874Z,LSD
+x01529,lumpy_unbal,LSD,test,g:x01529,test,,unreadable,,,,3,2026-12-12T10:14:51.961Z,reject
+x03408,mendeley_field,LSD,test,g:x03408,test,LSD,,skin,poor,skin_nodules,5,2026-12-12T10:14:57.212Z,LSD
+x00354,cows_fmd,Healthy,test,g:x00354,test,,unreadable,,,,2,2026-12-12T10:14:58.723Z,reject
+x00705,cows_fmd,Healthy,test,g:x00705,test,Healthy,,mouth,fair,,5,2026-12-12T10:15:04.018Z,Healthy
+img00845,internal,Healthy,train,g:img00761,mixed group,,unreadable,,,,2,2026-12-12T10:15:05.786Z,reject
+x01602,lumpy_unbal,LSD,test,g:x01602,test,,unreadable,,,,1,2026-12-12T10:15:06.799Z,reject
+img01259,internal,Healthy,train,g:img01259,label looks wrong,,unreadable,,,,2,2026-12-12T10:15:08.409Z,reject
+x00211,cows_fmd,Healthy,train,g:img00761,mixed group,,unreadable,,,,1,2026-12-12T10:15:09.312Z,reject
+x03774,mendeley_field,LSD,test,g:x03774,test,LSD,,skin,fair,skin_nodules,6,2026-12-12T10:15:15.342Z,LSD
+x02117,zenodo_fmd,FMD,test,g:x02117,test,FMD,,mouth,good,mouth_erosions,9,2026-12-12T10:15:24.655Z,FMD
+img02820,internal,LSD,test,g:img02820,test,,unreadable,,,,2,2026-12-12T10:15:26.378Z,reject
+img00123,internal,FMD,test,g:img00123,test,FMD,,mouth,fair,mouth_erosions,7,2026-12-12T10:15:33.034Z,FMD
+x01526,lumpy_unbal,LSD,train,g:img00761,mixed group,,unreadable,,,,2,2026-12-12T10:15:34.775Z,reject
+img01047,internal,Healthy,train,g:img00761,mixed group,,unreadable,,,,1,2026-12-12T10:15:35.770Z,reject
+x02891,mendeley_field,Healthy,test,g:x02891,test,,unreadable,,,,1,2026-12-12T10:15:36.598Z,reject
+x00611,cows_fmd,Healthy,test,g:x00611,test,,unreadable,,,,1,2026-12-12T10:15:37.600Z,reject
+x00262,cows_fmd,Healthy,test,g:x00262,test,,unreadable,,,,1,2026-12-12T10:15:38.456Z,reject
+x03376,mendeley_field,LSD,test,g:x03376,test,LSD,,skin,fair,skin_nodules,5,2026-12-12T10:15:43.317Z,LSD
+x03810,mendeley_field,LSD,test,g:x03810,test,LSD,,skin,fair,skin_nodules,5,2026-12-12T10:15:48.393Z,LSD
+img00493,internal,FMD,test,g:img00032,test,FMD,,mouth,fair,drooling_saliva,8,2026-12-12T10:15:55.975Z,FMD
+x01900,lumpy_unbal,LSD,test,g:x01900,test,,unreadable,,,,3,2026-12-12T10:15:59.288Z,reject
+rf_lsdv_00350,rf_lsdv,LSD,test,g:rf_lsdv_00350,test,,unreadable,,,,1,2026-12-12T10:16:00.335Z,reject
+x03834,mendeley_field,LSD,test,g:x03834,test,,unreadable,,,,1,2026-12-12T10:16:01.289Z,reject
+img00159,internal,FMD,test,g:img00159,test,FMD,,mouth,fair,mouth_erosions,6,2026-12-12T10:16:07.545Z,FMD
+img02023,internal,Healthy,train,g:img02023,label looks wrong,FMD,,mouth,fair,mouth_erosions;drooling_saliva,9,2026-12-12T10:16:16.460Z,FMD
+x02631,mendeley_field,Healthy,test,g:x02631,test,,unreadable,,,,3,2026-12-12T10:16:19.658Z,reject
+x00650,cows_fmd,Healthy,test,g:x00650,mixed group; test,,unreadable,,,,1,2026-12-12T10:16:20.598Z,reject
+x03263,mendeley_field,Healthy,test,g:x03263,test,,unreadable,,,,1,2026-12-12T10:16:21.441Z,reject
+x03602,mendeley_field,LSD,test,g:x03602,test,,unreadable,,,,1,2026-12-12T10:16:22.724Z,reject
+x01394,lumpy_unbal,LSD,test,g:img02701,test,LSD,,skin,fair,skin_nodules,7,2026-12-12T10:16:29.467Z,LSD
+x00135,cows_fmd,Healthy,val,g:x00134,label looks wrong,FMD,,mouth,poor,mouth_erosions,6,2026-12-12T10:16:35.299Z,FMD
+img02060,internal,Healthy,val,g:img02060,label looks wrong,,unreadable,,,,3,2026-12-12T10:16:38.629Z,reject
+x00862,cows_fmd,LSD,test,g:x00862,test,,unreadable,,,,1,2026-12-12T10:16:39.961Z,reject
+x02621,mendeley_field,Healthy,val,g:x02621,label looks wrong,,unreadable,,,,4,2026-12-12T10:16:43.856Z,reject
+img02701,internal,LSD,test,g:img02701,test,LSD,,skin,good,skin_nodules;skin_crusts_scabs;skin_ulcer_necrosis,9,2026-12-12T10:16:53.119Z,LSD
+x02612,mendeley_field,Healthy,test,g:x02612,test,Healthy,,skin,good,,6,2026-12-12T10:16:58.741Z,Healthy
+x03760,mendeley_field,LSD,train,g:x03404,label looks wrong,,unreadable,,,,4,2026-12-12T10:17:02.271Z,reject
+img01695,internal,Healthy,test,g:img01695,test,,unreadable,,,,1,2026-12-12T10:17:03.350Z,reject
+x02717,mendeley_field,Healthy,test,g:x02717,test,,unreadable,,,,1,2026-12-12T10:17:04.381Z,reject
+img01078,internal,Healthy,test,g:img01078,test,,unreadable,,,,1,2026-12-12T10:17:05.210Z,reject
+x00927,cows_fmd,LSD,test,g:x00927,test,LSD,,skin,fair,skin_nodules,6,2026-12-12T10:17:11.573Z,LSD
+x01954,lumpy_unbal,LSD,train,g:rf_lsdv_00432,label looks wrong,LSD,,skin,poor,skin_nodules,8,2026-12-12T10:17:19.298Z,LSD
+x03129,mendeley_field,Healthy,test,g:x03129,test,LSD,,skin,poor,skin_nodules,8,2026-12-12T10:17:27.577Z,LSD
+img00984,internal,Healthy,train,g:img00984,mixed group,,unreadable,,,,7,2026-12-12T10:17:34.552Z,reject
+x01823,lumpy_unbal,LSD,test,g:x01823,test,,unreadable,,,,2,2026-12-12T10:17:36.147Z,reject
+x01625,lumpy_unbal,LSD,test,g:x01625,label looks wrong; test,,unreadable,,,,1,2026-12-12T10:17:37.130Z,reject
+x00016,cows_fmd,Healthy,test,g:x00016,test,,unreadable,,,,1,2026-12-12T10:17:37.991Z,reject
+x01984,zenodo_fmd,Healthy,test,g:x01984,test,,unreadable,,,,1,2026-12-12T10:17:39.005Z,reject
+x01675,lumpy_unbal,LSD,test,g:x01675,test,,unreadable,,,,1,2026-12-12T10:17:39.930Z,reject
+x00422,cows_fmd,Healthy,test,g:x00422,test,,unreadable,,,,1,2026-12-12T10:17:40.803Z,reject
+img01364,internal,Healthy,test,g:img01364,test,,unreadable,,,,1,2026-12-12T10:17:41.697Z,reject
+img00150,internal,FMD,test,g:img00150,test,FMD,,feet,fair,hoof_lesions,10,2026-12-12T10:17:51.371Z,FMD
+img00170,internal,FMD,test,g:img00170,test,FMD,,feet,good,hoof_lesions,8,2026-12-12T10:17:59.623Z,FMD
+img03705,internal,LSD,test,g:img02701,test,LSD,,skin,poor,skin_nodules;skin_crusts_scabs,11,2026-12-12T10:18:10.464Z,LSD
+x03763,mendeley_field,LSD,test,g:x03763,test,LSD,,skin,fair,skin_nodules,6,2026-12-12T10:18:16.795Z,LSD
+img01208,internal,Healthy,test,g:img01208,test,,unreadable,,,,2,2026-12-12T10:18:18.963Z,reject
+x00067,cows_fmd,Healthy,test,g:x00067,test,,unreadable,,,,1,2026-12-12T10:18:20.073Z,reject
+x02305,mendeley_field,FMD,test,g:x02305,test,,unreadable,,,,1,2026-12-12T10:18:21.543Z,reject
+x00173,cows_fmd,Healthy,test,g:x00173,test,,unreadable,,,,1,2026-12-12T10:18:22.396Z,reject
+x01033,cows_fmd,LSD,test,g:x01033,test,,unreadable,,,,2,2026-12-12T10:18:24.481Z,reject
+x00948,cows_fmd,LSD,test,g:x00948,test,LSD,,skin,fair,skin_nodules,6,2026-12-12T10:18:30.791Z,LSD
+x02421,mendeley_field,Healthy,test,g:x02421,test,,unreadable,,,,4,2026-12-12T10:18:34.515Z,reject
+x01614,lumpy_unbal,LSD,test,g:x01614,test,,unreadable,,,,1,2026-12-12T10:18:35.361Z,reject
+x02384,mendeley_field,FMD,test,g:x02384,test,FMD,,feet,fair,hoof_lesions,6,2026-12-12T10:18:41.749Z,FMD
+x03692,mendeley_field,LSD,train,g:x03692,label looks wrong,,unreadable,,,,4,2026-12-12T10:18:45.991Z,reject
+x02012,zenodo_fmd,Healthy,test,g:x02012,test,,unreadable,,,,1,2026-12-12T10:18:46.936Z,reject
+img01519,internal,Healthy,test,g:img01519,test,,unreadable,,,,1,2026-12-12T10:18:47.772Z,reject
+x02999,mendeley_field,Healthy,test,g:x02999,test,,unreadable,,,,1,2026-12-12T10:18:48.648Z,reject
+x00719,cows_fmd,Healthy,test,g:x00719,test,,unreadable,,,,1,2026-12-12T10:18:49.634Z,reject
+x02967,mendeley_field,Healthy,test,g:x02923,test,,unreadable,,,,1,2026-12-12T10:18:50.478Z,reject
+x00838,cows_fmd,LSD,test,g:x00838,test,LSD,,skin,fair,skin_nodules,7,2026-12-12T10:18:57.827Z,LSD
+x01822,lumpy_unbal,LSD,train,g:img00761,mixed group,,unreadable,,,,2,2026-12-12T10:18:59.414Z,reject
+x00411,cows_fmd,Healthy,test,g:x00411,test,,unreadable,,,,1,2026-12-12T10:19:00.343Z,reject
+img01534,internal,Healthy,test,g:img01534,test,,unreadable,,,,1,2026-12-12T10:19:01.219Z,reject
+x03122,mendeley_field,Healthy,test,g:x03122,test,,unreadable,,,,1,2026-12-12T10:19:02.265Z,reject
+x01165,cows_fmd,LSD,test,g:x01165,test,LSD,,skin,fair,skin_nodules,6,2026-12-12T10:19:08.357Z,LSD
+x02816,mendeley_field,Healthy,test,g:x02816,test,,unreadable,,,,2,2026-12-12T10:19:10.097Z,reject
+x01240,cows_fmd,LSD,test,g:img02571,test,LSD,,skin,fair,skin_nodules;skin_crusts_scabs,7,2026-12-12T10:19:17.394Z,LSD
+img00987,internal,Healthy,test,g:img00987,test,,unreadable,,,,2,2026-12-12T10:19:19.776Z,reject
+x00431,cows_fmd,Healthy,test,g:x00431,test,,unreadable,,,,1,2026-12-12T10:19:20.931Z,reject
+x00310,cows_fmd,Healthy,test,g:x00310,test,,unreadable,,,,1,2026-12-12T10:19:21.880Z,reject
+x02270,mendeley_field,FMD,test,g:x02270,test,FMD,,feet,fair,hoof_lesions,9,2026-12-12T10:19:30.709Z,FMD
+x00050,cows_fmd,Healthy,test,g:x00050,test,,unreadable,,,,2,2026-12-12T10:19:32.899Z,reject
+img02992,internal,LSD,test,g:img02992,test,LSD,,skin,fair,skin_nodules;skin_crusts_scabs;skin_ulcer_necrosis,7,2026-12-12T10:19:40.164Z,LSD
+img00272,internal,FMD,test,g:img00270,test,,unreadable,,,,2,2026-12-12T10:19:41.736Z,reject
+img03557,internal,LSD,test,g:img02631,test,LSD,,skin,fair,skin_nodules,7,2026-12-12T10:19:48.732Z,LSD
+img00338,internal,FMD,test,g:img00058,test,,unreadable,,,,4,2026-12-12T10:19:52.960Z,reject
+x03484,mendeley_field,LSD,test,g:x03484,test,LSD,,skin,fair,skin_nodules,7,2026-12-12T10:20:00.107Z,LSD
+x00299,cows_fmd,Healthy,train,g:img00761,mixed group,,unreadable,,,,2,2026-12-12T10:20:01.928Z,reject
+x01800,lumpy_unbal,LSD,test,g:x01800,test,,unreadable,,,,1,2026-12-12T10:20:02.995Z,reject
+x03017,mendeley_field,Healthy,test,g:x03017,test,,unreadable,,,,1,2026-12-12T10:20:03.995Z,reject
+x03755,mendeley_field,LSD,train,g:x03755,label looks wrong,,unreadable,,,,1,2026-12-12T10:20:04.842Z,reject
+img01075,internal,Healthy,train,g:img00761,mixed group,,unreadable,,,,1,2026-12-12T10:20:05.669Z,reject
+img00110,internal,FMD,train,g:img00110,label looks wrong,,unreadable,,,,1,2026-12-12T10:20:06.597Z,reject
+x02075,zenodo_fmd,FMD,test,g:x02075,test,FMD,,mouth,good,mouth_erosions,6,2026-12-12T10:20:12.439Z,FMD
+x03202,mendeley_field,Healthy,test,g:x03202,test,,unreadable,,,,2,2026-12-12T10:20:14.030Z,reject
+img01943,internal,Healthy,test,g:img01943,test,,unreadable,,,,1,2026-12-12T10:20:14.969Z,reject
+x03499,mendeley_field,LSD,train,g:x03499,label looks wrong,,unreadable,,,,1,2026-12-12T10:20:16.078Z,reject
+x03562,mendeley_field,LSD,test,g:x03562,test,,unreadable,,,,1,2026-12-12T10:20:17.156Z,reject
+x02504,mendeley_field,Healthy,test,g:x02504,test,,unreadable,,,,1,2026-12-12T10:20:17.939Z,reject
+img00014,internal,FMD,test,g:img00014,test,FMD,,mouth,good,drooling_saliva,11,2026-12-12T10:20:28.613Z,FMD
+img00941,internal,Healthy,test,g:img00941,test,,unreadable,,,,2,2026-12-12T10:20:30.676Z,reject
+img01765,internal,Healthy,test,g:img01765,test,,unreadable,,,,1,2026-12-12T10:20:31.478Z,reject
+x01685,lumpy_unbal,LSD,test,g:x01685,test,,unreadable,,,,1,2026-12-12T10:20:32.941Z,reject
+img02042,internal,Healthy,train,g:img02042,label looks wrong,,unreadable,,,,1,2026-12-12T10:20:34.354Z,reject
+x01951,lumpy_unbal,LSD,test,g:x00674,test,,unreadable,,,,1,2026-12-12T10:20:35.480Z,reject
+x02670,mendeley_field,Healthy,test,g:x02670,test,,unreadable,,,,1,2026-12-12T10:20:36.411Z,reject
+x02784,mendeley_field,Healthy,test,g:x02784,test,,unreadable,,,,1,2026-12-12T10:20:37.395Z,reject
+x02285,mendeley_field,FMD,test,g:x02285,test,Healthy,,feet,good,,7,2026-12-12T10:20:44.775Z,Healthy
+x01743,lumpy_unbal,LSD,test,g:x01743,test,,unreadable,,,,2,2026-12-12T10:20:47.160Z,reject
+x00873,cows_fmd,LSD,test,g:x00873,test,LSD,,skin,fair,skin_nodules,6,2026-12-12T10:20:53.491Z,LSD
+x02399,mendeley_field,FMD,test,g:x02399,test,FMD,,feet,good,hoof_lesions,5,2026-12-12T10:20:58.628Z,FMD
+x03214,mendeley_field,Healthy,test,g:x03214,test,,unreadable,,,,4,2026-12-12T10:21:02.586Z,reject
+img01650,internal,Healthy,test,g:img01650,test,,unreadable,,,,1,2026-12-12T10:21:03.447Z,reject
+x02361,mendeley_field,FMD,test,g:x02361,test,FMD,,mouth,good,mouth_erosions,9,2026-12-12T10:21:12.721Z,FMD
+x02522,mendeley_field,Healthy,test,g:x02522,test,,unreadable,,,,2,2026-12-12T10:21:14.724Z,reject
+img00203,internal,FMD,test,g:img00203,test,FMD,,mouth,fair,mouth_erosions,6,2026-12-12T10:21:20.427Z,FMD
+x02294,mendeley_field,FMD,test,g:x02294,test,,unreadable,,,,4,2026-12-12T10:21:23.941Z,reject
+img02915,internal,LSD,test,g:img02915,test,,unreadable,,,,1,2026-12-12T10:21:24.872Z,reject
+img04140,internal,LSD,test,g:img02727,test,,unreadable,,,,3,2026-12-12T10:21:27.439Z,reject
+x00603,cows_fmd,Healthy,train,g:x00603,label looks wrong,,unreadable,,,,2,2026-12-12T10:21:29.260Z,reject
+x02170,zenodo_fmd,FMD,test,g:x02170,test,FMD,,mouth,fair,drooling_saliva,9,2026-12-12T10:21:38.061Z,FMD
+img02988,internal,LSD,test,g:img02701,test,LSD,,skin,good,skin_nodules,9,2026-12-12T10:21:47.285Z,LSD
+x02103,zenodo_fmd,FMD,test,g:x02103,test,FMD,,feet,good,hoof_lesions,7,2026-12-12T10:21:54.009Z,FMD
+img01455,internal,Healthy,train,g:img01455,label looks wrong,,unreadable,,,,5,2026-12-12T10:21:59.164Z,reject
+x01534,lumpy_unbal,LSD,test,g:x01534,test,,unreadable,,,,1,2026-12-12T10:22:00.210Z,reject
+x02175,mendeley_field,FMD,test,g:img00270,test,FMD,,mouth,fair,mouth_erosions,9,2026-12-12T10:22:09.357Z,FMD
+x01542,lumpy_unbal,LSD,train,g:img00984,mixed group,,unreadable,,,,2,2026-12-12T10:22:11.014Z,reject
+x02068,zenodo_fmd,FMD,test,g:x02068,test,,unreadable,,,,2,2026-12-12T10:22:12.530Z,reject
+img01367,internal,Healthy,train,g:img01367,mixed group,,unreadable,,,,1,2026-12-12T10:22:13.484Z,reject
+x03431,mendeley_field,LSD,test,g:x03431,test,LSD,,skin,fair,skin_nodules,8,2026-12-12T10:22:21.938Z,LSD
+x01879,lumpy_unbal,LSD,test,g:x01879,test,,unreadable,,,,4,2026-12-12T10:22:26.146Z,reject
+img00072,internal,FMD,test,g:img00072,test,FMD,,feet,fair,hoof_lesions,6,2026-12-12T10:22:32.207Z,FMD
+x01112,cows_fmd,LSD,test,g:x01112,test,,unreadable,,,,2,2026-12-12T10:22:34.057Z,reject
+x00329,cows_fmd,Healthy,train,g:img00761,mixed group,,unreadable,,,,1,2026-12-12T10:22:34.971Z,reject
+img03635,internal,LSD,test,g:img03635,test,,unreadable,,,,2,2026-12-12T10:22:37.468Z,reject
+x03535,mendeley_field,LSD,test,g:x03535,test,,unreadable,,,,2,2026-12-12T10:22:39.309Z,reject
+x02232,mendeley_field,FMD,test,g:x02232,test,,unreadable,,,,1,2026-12-12T10:22:40.512Z,reject
+x02480,mendeley_field,Healthy,test,g:x02480,test,,unreadable,,,,1,2026-12-12T10:22:41.529Z,reject
+img00423,internal,FMD,test,g:img00423,test,FMD,,feet,good,hoof_lesions,7,2026-12-12T10:22:48.176Z,FMD
+img00709,internal,FMD,test,g:img00709,test,FMD,,mouth,fair,mouth_erosions,7,2026-12-12T10:22:55.409Z,FMD
+x00451,cows_fmd,Healthy,test,g:x00451,test,,unreadable,,,,4,2026-12-12T10:22:59.013Z,reject
+x02327,mendeley_field,FMD,test,g:x02327,test,FMD,,feet,good,hoof_lesions,9,2026-12-12T10:23:08.462Z,FMD
+img02571,internal,LSD,test,g:img02571,test,LSD,,skin,fair,skin_nodules,5,2026-12-12T10:23:13.932Z,LSD
+x01103,cows_fmd,LSD,test,g:x01103,test,LSD,,skin,fair,skin_nodules,6,2026-12-12T10:23:20.359Z,LSD
+x01939,lumpy_unbal,LSD,test,g:x01939,test,,unreadable,,,,2,2026-12-12T10:23:22.156Z,reject
+x00186,cows_fmd,Healthy,test,g:x00186,test,,unreadable,,,,1,2026-12-12T10:23:23.439Z,reject
+x02770,mendeley_field,Healthy,test,g:x02770,test,,unreadable,,,,5,2026-12-12T10:23:28.128Z,reject
+img01072,internal,Healthy,train,g:img00761,mixed group,,unreadable,,,,1,2026-12-12T10:23:29.239Z,reject
+x03038,mendeley_field,Healthy,test,g:x03038,test,,unreadable,,,,1,2026-12-12T10:23:30.114Z,reject
+x00184,cows_fmd,Healthy,train,g:img00761,mixed group,,unreadable,,,,1,2026-12-12T10:23:30.912Z,reject
+x02543,mendeley_field,Healthy,val,g:x02543,label looks wrong,,unreadable,,,,1,2026-12-12T10:23:31.917Z,reject
+img00058,internal,FMD,test,g:img00058,test,,unreadable,,,,1,2026-12-12T10:23:32.938Z,reject
+x00185,cows_fmd,Healthy,train,g:img00761,mixed group,,unreadable,,,,1,2026-12-12T10:23:33.975Z,reject
+x03007,mendeley_field,Healthy,test,g:x03007,test,,unreadable,,,,1,2026-12-12T10:23:34.991Z,reject
+x03134,mendeley_field,Healthy,test,g:x03134,test,,unreadable,,,,1,2026-12-12T10:23:35.973Z,reject
+x00462,cows_fmd,Healthy,test,g:x00462,test,,unreadable,,,,1,2026-12-12T10:23:36.861Z,reject
+img00197,internal,FMD,test,g:img00197,test,FMD,,feet,poor,hoof_lesions,6,2026-12-12T10:23:43.077Z,FMD
+img01816,internal,Healthy,test,g:img01816,test,,unreadable,,,,2,2026-12-12T10:23:44.786Z,reject
+x03268,mendeley_field,Healthy,test,g:x02899,test,,unreadable,,,,1,2026-12-12T10:23:46.091Z,reject
+x03746,mendeley_field,LSD,test,g:x03746,test,,unreadable,,,,2,2026-12-12T10:23:48.016Z,reject
+x03186,mendeley_field,Healthy,test,g:x03186,test,,unreadable,,,,1,2026-12-12T10:23:48.910Z,reject
+x03228,mendeley_field,Healthy,test,g:x03228,test,,unreadable,,,,1,2026-12-12T10:23:49.882Z,reject
+x02852,mendeley_field,Healthy,test,g:x02852,test,,unreadable,,,,1,2026-12-12T10:23:50.867Z,reject
+x02340,mendeley_field,FMD,test,g:x02340,test,FMD,,mouth,poor,drooling_saliva,9,2026-12-12T10:23:59.481Z,FMD
+x01776,lumpy_unbal,LSD,test,g:x01776,test,Healthy,,skin;mouth,poor,,11,2026-12-12T10:24:10.498Z,Healthy
+x01249,cows_fmd,LSD,test,g:rf_lsdv_00258,test,LSD,,skin,fair,skin_nodules,9,2026-12-12T10:24:19.232Z,LSD
+x02058,zenodo_fmd,Healthy,train,g:x02058,label looks wrong,FMD,,mouth,poor,mouth_erosions,8,2026-12-12T10:24:27.542Z,FMD
+img01626,internal,Healthy,test,g:img01626,test,,unreadable,,,,2,2026-12-12T10:24:29.501Z,reject
+x03786,mendeley_field,LSD,test,g:x03786,test,,unreadable,,,,1,2026-12-12T10:24:30.769Z,reject
+x02230,mendeley_field,FMD,test,g:x02230,test,FMD,,feet,fair,hoof_lesions,5,2026-12-12T10:24:35.834Z,FMD
+rf_lsdv_00097,rf_lsdv,LSD,test,g:rf_lsdv_00097,test,,unreadable,,,,5,2026-12-12T10:24:40.445Z,reject
+img02856,internal,LSD,test,g:img02856,test,,unreadable,,,,1,2026-12-12T10:24:41.711Z,reject
+x00020,cows_fmd,Healthy,train,g:img00761,mixed group,,unreadable,,,,1,2026-12-12T10:24:42.759Z,reject
+x01849,lumpy_unbal,LSD,test,g:x01849,test,,unreadable,,,,1,2026-12-12T10:24:43.697Z,reject
+img02755,internal,LSD,test,g:img02755,test,,unreadable,,,,1,2026-12-12T10:24:44.680Z,reject
+x01479,lumpy_unbal,LSD,test,g:x01479,test,,unreadable,,,,1,2026-12-12T10:24:45.904Z,reject
+img03138,internal,LSD,test,g:img03138,test,,unreadable,,,,3,2026-12-12T10:24:49.340Z,reject
+img01492,internal,Healthy,train,g:img00984,mixed group,,unreadable,,,,1,2026-12-12T10:24:50.325Z,reject
+x00248,cows_fmd,Healthy,test,g:x00248,test,,unreadable,,,,1,2026-12-12T10:24:51.212Z,reject
+x01201,cows_fmd,LSD,test,g:x01201,test,,unreadable,,,,1,2026-12-12T10:24:52.403Z,reject
+x03492,mendeley_field,LSD,test,g:x03492,test,,unreadable,,,,1,2026-12-12T10:24:53.593Z,reject
+x00305,cows_fmd,Healthy,test,g:x00305,test,,unreadable,,,,1,2026-12-12T10:24:54.560Z,reject
+img01472,internal,Healthy,test,g:img01472,test,,unreadable,,,,1,2026-12-12T10:24:55.500Z,reject
+x00475,cows_fmd,Healthy,test,g:x00475,test,,unreadable,,,,1,2026-12-12T10:24:56.348Z,reject
+x03086,mendeley_field,Healthy,test,g:x03086,test,,unreadable,,,,1,2026-12-12T10:24:57.687Z,reject
+img04026,internal,LSD,test,g:img04026,test,LSD,,skin,fair,skin_nodules;skin_crusts_scabs,7,2026-12-12T10:25:05.182Z,LSD
+img02875,internal,LSD,test,g:img02608,test,LSD,,skin,fair,skin_nodules,7,2026-12-12T10:25:12.313Z,LSD
+x01752,lumpy_unbal,LSD,test,g:x01752,label looks wrong; test,,unreadable,,,,2,2026-12-12T10:25:14.133Z,reject
+x03321,mendeley_field,Healthy,test,g:x03321,test,,unreadable,,,,1,2026-12-12T10:25:15.180Z,reject
+x01245,cows_fmd,LSD,test,g:rf_lsdv_00241,test,LSD,,skin,fair,skin_nodules,12,2026-12-12T10:25:27.659Z,LSD
+x02569,mendeley_field,Healthy,test,g:x02569,test,,unreadable,,,,2,2026-12-12T10:25:29.296Z,reject
+x01950,lumpy_unbal,LSD,train,g:img00761,mixed group,,unreadable,,,,4,2026-12-12T10:25:32.854Z,reject
+x03251,mendeley_field,Healthy,test,g:x03251,test,,unreadable,,,,2,2026-12-12T10:25:34.470Z,reject
+img02631,internal,LSD,test,g:img02631,test,,unreadable,,,,1,2026-12-12T10:25:35.596Z,reject
+x00179,cows_fmd,Healthy,train,g:img00761,mixed group,,unreadable,,,,1,2026-12-12T10:25:36.443Z,reject
+img02051,internal,Healthy,train,g:img02051,label looks wrong,,unreadable,,,,1,2026-12-12T10:25:37.552Z,reject
+rf_lsdv_00022,rf_lsdv,LSD,test,g:rf_lsdv_00022,test,,unreadable,,,,1,2026-12-12T10:25:38.435Z,reject
+img01102,internal,Healthy,test,g:img01102,test,,unreadable,,,,1,2026-12-12T10:25:39.350Z,reject
+img01933,internal,Healthy,train,g:img00984,mixed group,,unreadable,,,,1,2026-12-12T10:25:40.239Z,reject
+x01258,cows_fmd,LSD,test,g:x01258,test,LSD,,skin,poor,skin_nodules,5,2026-12-12T10:25:45.615Z,LSD
+img02046,internal,Healthy,test,g:img02046,test,Healthy,,mouth,good,,7,2026-12-12T10:25:52.708Z,Healthy
+x02590,mendeley_field,Healthy,test,g:x02590,test,,unreadable,,,,3,2026-12-12T10:25:55.922Z,reject
+x03384,mendeley_field,LSD,test,g:x03384,test,LSD,,skin,fair,skin_nodules,6,2026-12-12T10:26:01.972Z,LSD
+img03117,internal,LSD,test,g:img03117,test,LSD,,skin,good,skin_nodules;skin_crusts_scabs;hair_loss;skin_ulcer_necrosis,11,2026-12-12T10:26:12.569Z,LSD
+x00089,cows_fmd,Healthy,test,g:x00089,test,,unreadable,,,,2,2026-12-12T10:26:14.537Z,reject
+x00526,cows_fmd,Healthy,test,g:x00526,test,,unreadable,,,,1,2026-12-12T10:26:15.490Z,reject
+img00112,internal,FMD,test,g:img00112,test,FMD,,mouth,fair,mouth_erosions,6,2026-12-12T10:26:21.872Z,FMD
+img03432,internal,LSD,test,g:img03432,test,,unreadable,,,,3,2026-12-12T10:26:24.544Z,reject
+img01262,internal,Healthy,test,g:img01236,test,,unreadable,,,,1,2026-12-12T10:26:25.398Z,reject
+x02194,mendeley_field,FMD,test,g:x02194,test,FMD,,mouth,fair,mouth_erosions,7,2026-12-12T10:26:31.934Z,FMD
+img00304,internal,FMD,test,g:img00304,test,FMD,,feet,fair,hoof_lesions,5,2026-12-12T10:26:37.198Z,FMD
+img03376,internal,LSD,test,g:img03376,test,LSD,,skin,fair,skin_nodules,7,2026-12-12T10:26:44.031Z,LSD
+x03614,mendeley_field,LSD,test,g:x03614,test,,unreadable,,,,2,2026-12-12T10:26:46.301Z,reject
+img00083,internal,FMD,test,g:img00083,test,FMD,,mouth,good,mouth_erosions,6,2026-12-12T10:26:51.825Z,FMD
+img01123,internal,Healthy,test,g:img01123,test,,unreadable,,,,2,2026-12-12T10:26:53.414Z,reject
+x00513,cows_fmd,Healthy,test,g:x00513,test,,unreadable,,,,1,2026-12-12T10:26:54.257Z,reject
+x02923,mendeley_field,Healthy,test,g:x02923,test,,unreadable,,,,1,2026-12-12T10:26:55.181Z,reject
+img00144,internal,FMD,test,g:img00144,test,FMD,,mouth,good,mouth_erosions,7,2026-12-12T10:27:02.494Z,FMD
+img01672,internal,Healthy,train,g:img00984,mixed group,,unreadable,,,,8,2026-12-12T10:27:10.910Z,reject
+img03300,internal,LSD,test,g:img03300,test,,unreadable,,,,1,2026-12-12T10:27:12.219Z,reject
+img00360,internal,FMD,test,g:img00360,test,FMD,,mouth,fair,mouth_erosions,9,2026-12-12T10:27:20.944Z,FMD
+img03437,internal,LSD,test,g:img03437,test,,unreadable,,,,4,2026-12-12T10:27:24.742Z,reject
+x01435,lumpy_unbal,LSD,train,g:x00621,mixed group,,unreadable,,,,1,2026-12-12T10:27:25.632Z,reject
+x01537,lumpy_unbal,LSD,val,g:img01318,mixed group,,unreadable,,,,1,2026-12-12T10:27:26.481Z,reject
+img00784,internal,Healthy,test,g:img00784,test,,unreadable,,,,1,2026-12-12T10:27:27.284Z,reject
+x01564,lumpy_unbal,LSD,test,g:x01564,test,,unreadable,,,,1,2026-12-12T10:27:28.115Z,reject
+x01433,lumpy_unbal,LSD,test,g:x01433,test,,unreadable,,,,1,2026-12-12T10:27:28.960Z,reject
+x03563,mendeley_field,LSD,train,g:x03563,label looks wrong,,unreadable,,,,1,2026-12-12T10:27:29.867Z,reject
+x03457,mendeley_field,LSD,test,g:x03457,test,,unreadable,,,,2,2026-12-12T10:27:32.321Z,reject
+x00327,cows_fmd,Healthy,test,g:x00327,test,,unreadable,,,,1,2026-12-12T10:27:33.209Z,reject
+x01726,lumpy_unbal,LSD,train,g:x01726,label looks wrong,,unreadable,,,,1,2026-12-12T10:27:34.046Z,reject
+img00324,internal,FMD,test,g:img00324,test,FMD,,mouth,fair,mouth_erosions,13,2026-12-12T10:27:47.451Z,FMD
+img03059,internal,LSD,test,g:img03059,test,,unreadable,,,,3,2026-12-12T10:27:50.329Z,reject
+x03683,mendeley_field,LSD,test,g:x03683,test,,unreadable,,,,1,2026-12-12T10:27:51.674Z,reject
+x01377,lumpy_unbal,LSD,test,g:x01377,test,,unreadable,,,,1,2026-12-12T10:27:52.584Z,reject
+x00388,cows_fmd,Healthy,test,g:x00388,test,,unreadable,,,,1,2026-12-12T10:27:53.481Z,reject
+x03800,mendeley_field,LSD,test,g:x03523,test,,unreadable,,,,1,2026-12-12T10:27:54.581Z,reject
+x01623,lumpy_unbal,LSD,train,g:img00761,mixed group,,unreadable,,,,1,2026-12-12T10:27:55.436Z,reject
+img01458,internal,Healthy,train,g:img01458,label looks wrong,,unreadable,,,,1,2026-12-12T10:27:56.326Z,reject
+x01188,cows_fmd,LSD,test,g:img03398,test,,unreadable,,,,1,2026-12-12T10:27:57.343Z,reject
+img00325,internal,FMD,test,g:img00325,test,,unreadable,,,,1,2026-12-12T10:27:58.142Z,reject
+x02848,mendeley_field,Healthy,test,g:x02848,test,,unreadable,,,,1,2026-12-12T10:27:59.043Z,reject
+x03577,mendeley_field,LSD,test,g:x03577,test,,unreadable,,,,1,2026-12-12T10:27:59.799Z,reject
+img03152,internal,LSD,test,g:img03152,test,,unreadable,,,,1,2026-12-12T10:28:00.693Z,reject
+x01346,cows_fmd,LSD,test,g:x01346,test,,unreadable,,,,1,2026-12-12T10:28:02.117Z,reject
+x03026,mendeley_field,Healthy,test,g:x02899,test,,unreadable,,,,1,2026-12-12T10:28:02.932Z,reject
+x01466,lumpy_unbal,LSD,test,g:x01466,test,,unreadable,,,,1,2026-12-12T10:28:03.801Z,reject
+x00210,cows_fmd,Healthy,test,g:x00210,test,,unreadable,,,,1,2026-12-12T10:28:04.554Z,reject
+img01284,internal,Healthy,test,g:img01282,test,,unreadable,,,,1,2026-12-12T10:28:05.505Z,reject
+x01328,cows_fmd,LSD,test,g:rf_lsdv_00439,test,,unreadable,,,,2,2026-12-12T10:28:07.710Z,reject
+x01591,lumpy_unbal,LSD,test,g:x01591,test,,unreadable,,,,1,2026-12-12T10:28:08.610Z,reject
+x01791,lumpy_unbal,LSD,train,g:x01791,label looks wrong,,unreadable,,,,1,2026-12-12T10:28:09.571Z,reject
+x00140,cows_fmd,Healthy,train,g:img01433,label looks wrong,,unreadable,,,,1,2026-12-12T10:28:10.776Z,reject
+img01045,internal,Healthy,train,g:img00761,mixed group,,unreadable,,,,2,2026-12-12T10:28:12.876Z,reject
+x03717,mendeley_field,LSD,train,g:x03717,label looks wrong,,unreadable,,,,1,2026-12-12T10:28:13.949Z,reject
+img03704,internal,LSD,test,g:img03704,test,LSD,,skin,fair,skin_nodules;skin_crusts_scabs,10,2026-12-12T10:28:23.629Z,LSD
+img02022,internal,Healthy,train,g:img02022,label looks wrong,,unreadable,,,,3,2026-12-12T10:28:26.827Z,reject
+x02131,zenodo_fmd,FMD,test,g:x02131,test,FMD,,mouth,fair,mouth_erosions,6,2026-12-12T10:28:32.699Z,FMD
+rf_lsdv_00066,rf_lsdv,LSD,test,g:rf_lsdv_00066,test,,unreadable,,,,3,2026-12-12T10:28:35.339Z,reject
+x01219,cows_fmd,LSD,test,g:x01219,test,LSD,,skin,fair,skin_nodules,6,2026-12-12T10:28:40.972Z,LSD
+x01496,lumpy_unbal,LSD,test,g:x01496,test,,unreadable,,,,2,2026-12-12T10:28:42.588Z,reject
+img03575,internal,LSD,test,g:img03575,test,LSD,,skin,fair,skin_nodules,9,2026-12-12T10:28:51.717Z,LSD
+x02899,mendeley_field,Healthy,test,g:x02899,test,,unreadable,,,,2,2026-12-12T10:28:53.520Z,reject
+x03472,mendeley_field,LSD,test,g:x03472,test,,unreadable,,,,1,2026-12-12T10:28:54.390Z,reject
+x03796,mendeley_field,LSD,test,g:x03796,test,,unreadable,,,,1,2026-12-12T10:28:55.194Z,reject
+img02647,internal,LSD,test,g:img02647,test,,unreadable,,,,12,2026-12-12T10:29:07.833Z,reject

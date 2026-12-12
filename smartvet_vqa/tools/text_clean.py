@@ -168,7 +168,7 @@ def upload():
         L[c] = [str(int(float(C.at[i, k]))) if f and i in C.index else "" for i, f in zip(L.id, L.fix)]
     assert not (L.fix.ne("") & L.fix_w.eq("")).any(), "a fixed photo has no size in photo_fix.csv"
     assert set(M.index) <= set(L.id), "a blur plan photo is not in the list: run python tools/text_clean.py again"
-    assert L.split.isin(["train", "val", "test"]).all(), "a photo of the list has no split"
+    assert L.split.isin(["train", "val", "test", "external"]).all(), "a photo of the list has no split"
     L["blur_kind"] = L.id.map(M.kind).fillna(""); L["blur_boxes"] = L.id.map(M.boxes).fillna("")
     os.makedirs(OUT, exist_ok=True); f = os.path.join(OUT, "photos_nb11.csv")
     L[["id", "source", "label", "split", "split_group", "fix", "fix_angle", "fix_box", "fix_w", "fix_h", "blur_kind", "blur_boxes"]].to_csv(f, index=False)

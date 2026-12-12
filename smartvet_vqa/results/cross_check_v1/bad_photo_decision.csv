@@ -1,0 +1,586 @@
+id,source,label,why_shown,decision,seen
+img02049,internal,Healthy,"Healthy, no animal found",wrong,1
+img02006,internal,Healthy,"Healthy, no animal found",keep,1
+img02033,internal,Healthy,"Healthy, no animal found",keep,1
+img01447,internal,Healthy,"Healthy, no animal found",keep,1
+img02306,internal,Healthy,"Healthy, no animal found",notphoto,1
+img01394,internal,Healthy,"Healthy, no animal found",notphoto,1
+img02045,internal,Healthy,"Healthy, no animal found",keep,1
+img01232,internal,Healthy,"Healthy, no animal found",notphoto,1
+img01450,internal,Healthy,"Healthy, no animal found",keep,1
+img02022,internal,Healthy,"Healthy, no animal found",wrong,1
+img01427,internal,Healthy,"Healthy, no animal found",keep,1
+img01325,internal,Healthy,"Healthy, no animal found",notphoto,1
+img01869,internal,Healthy,"Healthy, no animal found",notcattle,1
+img01996,internal,Healthy,"Healthy, no animal found",keep,1
+img01276,internal,Healthy,"Healthy, no animal found",keep,1
+img02056,internal,Healthy,"Healthy, no animal found",keep,1
+img01449,internal,Healthy,"Healthy, no animal found",wrong,1
+img01255,internal,Healthy,"Healthy, no animal found",wrong,1
+img02035,internal,Healthy,"Healthy, no animal found",keep,1
+img02012,internal,Healthy,"Healthy, no animal found",keep,1
+img02067,internal,Healthy,"Healthy, no animal found",keep,1
+img02052,internal,Healthy,"Healthy, no animal found",keep,1
+img02032,internal,Healthy,"Healthy, no animal found",keep,1
+img02010,internal,Healthy,"Healthy, no animal found",keep,1
+img01641,internal,Healthy,"Healthy, no animal found",notcattle,1
+img01458,internal,Healthy,"Healthy, no animal found",wrong,1
+img02017,internal,Healthy,"Healthy, no animal found",keep,1
+img01332,internal,Healthy,"Healthy, no animal found",notphoto,1
+img01897,internal,Healthy,"Healthy, no animal found",keep,1
+img02051,internal,Healthy,"Healthy, no animal found",wrong,1
+img01269,internal,Healthy,"Healthy, no animal found",keep,1
+img01945,internal,Healthy,"Healthy, no animal found",wrong,1
+img01753,internal,Healthy,"Healthy, no animal found",notphoto,1
+img01166,internal,Healthy,"Healthy, no animal found",keep,1
+img01238,internal,Healthy,"Healthy, no animal found",wrong,1
+img01637,internal,Healthy,"Healthy, no animal found",notphoto,1
+img02060,internal,Healthy,"Healthy, no animal found",wrong,1
+img01674,internal,Healthy,"Healthy, no animal found",keep,1
+img01221,internal,Healthy,"Healthy, no animal found",keep,1
+img02039,internal,Healthy,"Healthy, no animal found",keep,1
+img01455,internal,Healthy,"Healthy, no animal found",wrong,1
+img02043,internal,Healthy,"Healthy, no animal found",keep,1
+img02020,internal,Healthy,"Healthy, no animal found",keep,1
+img01132,internal,Healthy,"Healthy, no animal found",collage,1
+img02011,internal,Healthy,"Healthy, no animal found",notcattle,1
+img01440,internal,Healthy,"Healthy, no animal found",notcattle,1
+img02023,internal,Healthy,"Healthy, no animal found",wrong,1
+img02042,internal,Healthy,"Healthy, no animal found",wrong,1
+img01852,internal,Healthy,"Healthy, no animal found",keep,1
+img01242,internal,Healthy,"Healthy, no animal found",keep,1
+img01433,internal,Healthy,"Healthy, no animal found",keep,1
+img01259,internal,Healthy,"Healthy, no animal found",wrong,1
+img02028,internal,Healthy,"Healthy, no animal found",keep,1
+x00134,cows_fmd,Healthy,"Healthy, no animal found",wrong,1
+x00135,cows_fmd,Healthy,"Healthy, no animal found",wrong,1
+x00136,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00140,cows_fmd,Healthy,"Healthy, no animal found",wrong,1
+x00141,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00144,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00146,cows_fmd,Healthy,"Healthy, no animal found",notphoto,1
+x00282,cows_fmd,Healthy,"Healthy, no animal found",notphoto,1
+x00348,cows_fmd,Healthy,"Healthy, no animal found",notphoto,1
+x00374,cows_fmd,Healthy,"Healthy, no animal found",notcattle,1
+x00404,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00420,cows_fmd,Healthy,"Healthy, no animal found",notphoto,1
+x00432,cows_fmd,Healthy,"Healthy, no animal found",notcattle,1
+x00444,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00445,cows_fmd,Healthy,"Healthy, no animal found",notphoto,1
+x00455,cows_fmd,Healthy,"Healthy, no animal found",notcattle,1
+x00542,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00557,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00565,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00566,cows_fmd,Healthy,"Healthy, no animal found",notphoto,1
+x00569,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00572,cows_fmd,Healthy,"Healthy, no animal found",notphoto,1
+x00578,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00601,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00602,cows_fmd,Healthy,"Healthy, no animal found",wrong,1
+x00603,cows_fmd,Healthy,"Healthy, no animal found",wrong,1
+x00606,cows_fmd,Healthy,"Healthy, no animal found",wrong,1
+x00611,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00634,cows_fmd,Healthy,"Healthy, no animal found",collage,1
+x00660,cows_fmd,Healthy,"Healthy, no animal found",collage,1
+x00666,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00674,cows_fmd,Healthy,"Healthy, no animal found",collage,1
+x00705,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00706,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00707,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00708,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00709,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00711,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00712,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00713,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00714,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00715,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00717,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00718,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00721,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00724,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00727,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00728,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00729,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00731,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00732,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00733,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00734,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00735,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00737,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00738,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x00739,cows_fmd,Healthy,"Healthy, no animal found",keep,1
+x01959,zenodo_fmd,Healthy,"Healthy, no animal found",keep,1
+x01960,zenodo_fmd,Healthy,"Healthy, no animal found",keep,1
+x01961,zenodo_fmd,Healthy,"Healthy, no animal found",keep,1
+x01963,zenodo_fmd,Healthy,"Healthy, no animal found",keep,1
+x01971,zenodo_fmd,Healthy,"Healthy, no animal found",keep,1
+x01984,zenodo_fmd,Healthy,"Healthy, no animal found",keep,1
+x01985,zenodo_fmd,Healthy,"Healthy, no animal found",keep,1
+x01993,zenodo_fmd,Healthy,"Healthy, no animal found",notphoto,1
+x01994,zenodo_fmd,Healthy,"Healthy, no animal found",notphoto,1
+x02002,zenodo_fmd,Healthy,"Healthy, no animal found",notphoto,1
+x02005,zenodo_fmd,Healthy,"Healthy, no animal found",notphoto,1
+x02008,zenodo_fmd,Healthy,"Healthy, no animal found",notphoto,1
+x02014,zenodo_fmd,Healthy,"Healthy, no animal found",notphoto,1
+x02019,zenodo_fmd,Healthy,"Healthy, no animal found",notphoto,1
+x02021,zenodo_fmd,Healthy,"Healthy, no animal found",notphoto,1
+x02033,zenodo_fmd,Healthy,"Healthy, no animal found",notphoto,1
+x02034,zenodo_fmd,Healthy,"Healthy, no animal found",notphoto,1
+x02043,zenodo_fmd,Healthy,"Healthy, no animal found",notphoto,1
+x02056,zenodo_fmd,Healthy,"Healthy, no animal found",notphoto,1
+x02057,zenodo_fmd,Healthy,"Healthy, no animal found",wrong,1
+x02058,zenodo_fmd,Healthy,"Healthy, no animal found",wrong,1
+x02060,zenodo_fmd,Healthy,"Healthy, no animal found",notcattle,1
+x02063,zenodo_fmd,Healthy,"Healthy, no animal found",wrong,1
+x02424,mendeley_field,Healthy,"Healthy, no animal found",wrong,1
+x02429,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02432,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02435,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02441,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02455,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02460,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02483,mendeley_field,Healthy,"Healthy, no animal found",wrong,1
+x02492,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02494,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02501,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02514,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02518,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02527,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02538,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02543,mendeley_field,Healthy,"Healthy, no animal found",wrong,1
+x02547,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02578,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02582,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02584,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02598,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02601,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02621,mendeley_field,Healthy,"Healthy, no animal found",wrong,1
+x02627,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02630,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02634,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02637,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02640,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02649,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02656,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02658,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02659,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02661,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02662,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02663,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02682,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02718,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02761,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02828,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x02840,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x03049,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x03098,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+x03175,mendeley_field,Healthy,"Healthy, no animal found",notphoto,1
+rf_lsdv_00100,rf_lsdv,Healthy,"Healthy, no animal found",notphoto,1
+rf_lsdv_00101,rf_lsdv,Healthy,"Healthy, no animal found",notphoto,1
+x02159,zenodo_fmd,FMD,detector: horse 0.9799,notphoto,1
+img00107,internal,FMD,detector: horse 0.9643,keep,1
+img00162,internal,FMD,detector: horse 0.9291,keep,1
+x02162,zenodo_fmd,FMD,detector: horse 0.9276,notphoto,1
+img00280,internal,FMD,detector: sheep 0.9174,keep,1
+img00421,internal,FMD,detector: horse 0.9142,keep,1
+img00102,internal,FMD,detector: horse 0.8778,keep,1
+img00184,internal,FMD,detector: horse 0.8738,keep,1
+x02108,zenodo_fmd,FMD,detector: horse 0.8467,keep,1
+img00105,internal,FMD,detector: horse 0.8344,keep,1
+img00065,internal,FMD,detector: horse 0.822,keep,1
+img00014,internal,FMD,detector: horse 0.7978,keep,1
+img00380,internal,FMD,detector: horse 0.7972,keep,1
+x02164,zenodo_fmd,FMD,detector: horse 0.7694,notphoto,1
+img00081,internal,FMD,detector: horse 0.7659,keep,1
+x02080,zenodo_fmd,FMD,detector: sheep 0.7635,keep,1
+x02157,zenodo_fmd,FMD,detector: horse 0.7628,notphoto,1
+x02107,zenodo_fmd,FMD,detector: horse 0.752,keep,1
+x02221,mendeley_field,FMD,detector: sheep 0.7517,keep,1
+x02123,zenodo_fmd,FMD,detector: horse 0.7439,keep,1
+img00218,internal,FMD,detector: sheep 0.7429,keep,1
+img00110,internal,FMD,detector: horse 0.7428,wrong,1
+x02187,mendeley_field,FMD,detector: sheep 0.7427,keep,1
+x02124,zenodo_fmd,FMD,detector: sheep 0.7424,notcattle,1
+img00121,internal,FMD,detector: horse 0.7413,keep,1
+img00721,internal,FMD,detector: horse 0.7175,keep,1
+x02351,mendeley_field,FMD,detector: horse 0.6995,notphoto,1
+x02277,mendeley_field,FMD,detector: horse 0.6948,keep,1
+img00174,internal,FMD,detector: horse 0.6796,keep,1
+x02099,zenodo_fmd,FMD,detector: horse 0.6711,keep,1
+x02160,zenodo_fmd,FMD,detector: horse 0.6609,notphoto,1
+x02357,mendeley_field,FMD,detector: horse 0.6573,keep,1
+x02208,mendeley_field,FMD,detector: horse 0.651,keep,1
+x02304,mendeley_field,FMD,detector: horse 0.6386,keep,1
+img00219,internal,FMD,detector: horse 0.6234,keep,1
+x02362,mendeley_field,FMD,detector: horse 0.6197,keep,1
+x02201,mendeley_field,FMD,detector: horse 0.6094,keep,1
+img00094,internal,FMD,detector: sheep 0.6033,keep,1
+x02252,mendeley_field,FMD,detector: sheep 0.5816,keep,1
+img00369,internal,FMD,detector: horse 0.5683,keep,1
+img00198,internal,FMD,detector: horse 0.5572,keep,1
+img00610,internal,FMD,detector: sheep 0.5545,keep,1
+img00083,internal,FMD,detector: horse 0.549,keep,1
+x02363,mendeley_field,FMD,detector: horse 0.5469,keep,1
+img00211,internal,FMD,detector: sheep 0.5466,keep,1
+img00026,internal,FMD,detector: horse 0.5456,keep,1
+img00423,internal,FMD,detector: sheep 0.5405,keep,1
+img00222,internal,FMD,detector: horse 0.5254,keep,1
+x02243,mendeley_field,FMD,detector: sheep 0.5237,keep,1
+img00189,internal,FMD,detector: horse 0.5148,keep,1
+img00166,internal,FMD,detector: horse 0.5031,keep,1
+x00508,cows_fmd,Healthy,detector: horse 0.9983,notphoto,1
+x02526,mendeley_field,Healthy,detector: horse 0.9961,notphoto,1
+x00654,cows_fmd,Healthy,detector: sheep 0.9946,collage,1
+x02910,mendeley_field,Healthy,detector: horse 0.9942,collage,1
+x00630,cows_fmd,Healthy,detector: horse 0.9941,collage,1
+x02549,mendeley_field,Healthy,detector: horse 0.9934,notphoto,1
+img01115,internal,Healthy,detector: horse 0.9928,keep,1
+x02691,mendeley_field,Healthy,detector: horse 0.9905,notphoto,1
+x02599,mendeley_field,Healthy,detector: horse 0.9904,keep,1
+x00012,cows_fmd,Healthy,detector: horse 0.9891,notphoto,1
+x02759,mendeley_field,Healthy,detector: horse 0.989,notphoto,1
+x02049,zenodo_fmd,Healthy,detector: horse 0.9889,notphoto,1
+x02431,mendeley_field,Healthy,detector: horse 0.9877,notphoto,1
+img01362,internal,Healthy,detector: horse 0.9859,notphoto,1
+x02422,mendeley_field,Healthy,detector: horse 0.9856,keep,1
+x00651,cows_fmd,Healthy,detector: horse 0.9852,notphoto,1
+x03227,mendeley_field,Healthy,detector: horse 0.9813,keep,1
+x02633,mendeley_field,Healthy,detector: horse 0.975,keep,1
+x02417,mendeley_field,Healthy,detector: horse 0.9749,keep,1
+x02062,zenodo_fmd,Healthy,detector: sheep 0.9745,keep,1
+x02957,mendeley_field,Healthy,detector: horse 0.974,keep,1
+x02067,zenodo_fmd,Healthy,detector: horse 0.9731,keep,1
+x03218,mendeley_field,Healthy,detector: horse 0.9731,notphoto,1
+x00034,cows_fmd,Healthy,detector: horse 0.9716,keep,1
+x02532,mendeley_field,Healthy,detector: horse 0.9694,keep,1
+x03216,mendeley_field,Healthy,detector: horse 0.9678,notphoto,1
+x02028,zenodo_fmd,Healthy,detector: horse 0.964,notphoto,1
+x02544,mendeley_field,Healthy,detector: horse 0.9635,keep,1
+x02054,zenodo_fmd,Healthy,detector: horse 0.9597,keep,1
+x02004,zenodo_fmd,Healthy,detector: horse 0.9583,notphoto,1
+x02942,mendeley_field,Healthy,detector: horse 0.9566,notphoto,1
+x00409,cows_fmd,Healthy,detector: horse 0.9562,notphoto,1
+x02943,mendeley_field,Healthy,detector: horse 0.9562,notphoto,1
+img00802,internal,Healthy,detector: horse 0.956,notphoto,1
+x02499,mendeley_field,Healthy,detector: horse 0.9552,keep,1
+x02007,zenodo_fmd,Healthy,detector: horse 0.9542,notphoto,1
+img01815,internal,Healthy,detector: sheep 0.954,notphoto,1
+x02719,mendeley_field,Healthy,detector: sheep 0.954,notphoto,1
+x02534,mendeley_field,Healthy,detector: horse 0.9532,keep,1
+x01996,zenodo_fmd,Healthy,detector: horse 0.9524,notphoto,1
+img01849,internal,Healthy,detector: sheep 0.9494,notphoto,1
+x02586,mendeley_field,Healthy,detector: sheep 0.947,keep,1
+x02511,mendeley_field,Healthy,detector: horse 0.9441,keep,1
+x02604,mendeley_field,Healthy,detector: horse 0.9428,notphoto,1
+x02660,mendeley_field,Healthy,detector: horse 0.9423,keep,1
+x03232,mendeley_field,Healthy,detector: horse 0.9402,notphoto,1
+x02886,mendeley_field,Healthy,detector: horse 0.9341,notphoto,1
+x00628,cows_fmd,Healthy,detector: horse 0.9327,keep,1
+x00086,cows_fmd,Healthy,detector: horse 0.9311,keep,1
+x02053,zenodo_fmd,Healthy,detector: horse 0.9254,keep,1
+x02652,mendeley_field,Healthy,detector: horse 0.9247,keep,1
+x03280,mendeley_field,Healthy,detector: horse 0.9237,notphoto,1
+x00376,cows_fmd,Healthy,detector: sheep 0.9235,notphoto,1
+x03177,mendeley_field,Healthy,detector: horse 0.9227,notphoto,1
+x02856,mendeley_field,Healthy,detector: sheep 0.9215,notphoto,1
+x00662,cows_fmd,Healthy,detector: horse 0.9211,notphoto,1
+x02832,mendeley_field,Healthy,detector: horse 0.9186,notphoto,1
+x02001,zenodo_fmd,Healthy,detector: horse 0.9153,notphoto,1
+x02037,zenodo_fmd,Healthy,detector: horse 0.9128,notphoto,1
+x02866,mendeley_field,Healthy,detector: horse 0.9094,notphoto,1
+x00720,cows_fmd,Healthy,detector: sheep 0.909,keep,1
+x02903,mendeley_field,Healthy,detector: horse 0.9056,notphoto,1
+x00655,cows_fmd,Healthy,detector: horse 0.9002,notphoto,1
+x02681,mendeley_field,Healthy,detector: horse 0.8976,keep,1
+x02624,mendeley_field,Healthy,detector: horse 0.8944,keep,1
+x02795,mendeley_field,Healthy,detector: sheep 0.8919,keep,1
+x02571,mendeley_field,Healthy,detector: horse 0.8912,keep,1
+x02533,mendeley_field,Healthy,detector: horse 0.8907,keep,1
+x02940,mendeley_field,Healthy,detector: horse 0.8844,keep,1
+x00723,cows_fmd,Healthy,detector: sheep 0.8833,keep,1
+x02597,mendeley_field,Healthy,detector: horse 0.8831,keep,1
+x02676,mendeley_field,Healthy,detector: horse 0.8815,keep,1
+x02860,mendeley_field,Healthy,detector: horse 0.8756,keep,1
+x02755,mendeley_field,Healthy,detector: horse 0.875,notphoto,1
+x02810,mendeley_field,Healthy,detector: horse 0.8742,notphoto,1
+x02664,mendeley_field,Healthy,detector: horse 0.8732,keep,1
+x02754,mendeley_field,Healthy,detector: horse 0.8722,notphoto,1
+x02476,mendeley_field,Healthy,detector: horse 0.8697,keep,1
+x02469,mendeley_field,Healthy,detector: horse 0.8648,keep,1
+x02038,zenodo_fmd,Healthy,detector: horse 0.864,notphoto,1
+x03170,mendeley_field,Healthy,detector: horse 0.8596,keep,1
+img02041,internal,Healthy,detector: sheep 0.859,keep,1
+x01991,zenodo_fmd,Healthy,detector: horse 0.8583,keep,1
+x02505,mendeley_field,Healthy,detector: horse 0.8522,keep,1
+x02885,mendeley_field,Healthy,detector: horse 0.846,keep,1
+x02036,zenodo_fmd,Healthy,detector: horse 0.8361,notphoto,1
+x01999,zenodo_fmd,Healthy,detector: horse 0.8358,notphoto,1
+x02423,mendeley_field,Healthy,detector: horse 0.829,keep,1
+x03176,mendeley_field,Healthy,detector: horse 0.8208,notphoto,1
+x03318,mendeley_field,Healthy,detector: sheep 0.8177,keep,1
+x02588,mendeley_field,Healthy,detector: horse 0.8101,keep,1
+img01977,internal,Healthy,detector: sheep 0.8083,notphoto,1
+img01549,internal,Healthy,detector: sheep 0.8056,notphoto,1
+x02042,zenodo_fmd,Healthy,detector: horse 0.7963,notphoto,1
+x02675,mendeley_field,Healthy,detector: horse 0.7959,notphoto,1
+x02680,mendeley_field,Healthy,detector: sheep 0.7919,keep,1
+x02041,zenodo_fmd,Healthy,detector: horse 0.7907,notphoto,1
+x00726,cows_fmd,Healthy,detector: sheep 0.7905,keep,1
+x00716,cows_fmd,Healthy,detector: horse 0.7809,keep,1
+x02626,mendeley_field,Healthy,detector: horse 0.7807,keep,1
+x00415,cows_fmd,Healthy,detector: sheep 0.7749,notphoto,1
+x02470,mendeley_field,Healthy,detector: horse 0.7603,notphoto,1
+x02485,mendeley_field,Healthy,detector: horse 0.7438,keep,1
+x02471,mendeley_field,Healthy,detector: horse 0.7424,notphoto,1
+x02625,mendeley_field,Healthy,detector: horse 0.7334,keep,1
+x02614,mendeley_field,Healthy,detector: horse 0.7317,notphoto,1
+x00604,cows_fmd,Healthy,detector: sheep 0.7257,keep,1
+x03242,mendeley_field,Healthy,detector: horse 0.7206,notphoto,1
+x02726,mendeley_field,Healthy,detector: horse 0.713,notphoto,1
+x02678,mendeley_field,Healthy,detector: horse 0.7118,keep,1
+x02024,zenodo_fmd,Healthy,detector: horse 0.7107,notphoto,1
+x02523,mendeley_field,Healthy,detector: horse 0.709,notphoto,1
+x02495,mendeley_field,Healthy,detector: horse 0.7035,keep,1
+x02500,mendeley_field,Healthy,detector: horse 0.6976,keep,1
+x02418,mendeley_field,Healthy,detector: horse 0.6905,keep,1
+x02496,mendeley_field,Healthy,detector: horse 0.6824,keep,1
+img02057,internal,Healthy,detector: sheep 0.6758,keep,1
+x02498,mendeley_field,Healthy,detector: horse 0.6641,notphoto,1
+x01997,zenodo_fmd,Healthy,detector: horse 0.6598,notphoto,1
+x01986,zenodo_fmd,Healthy,detector: horse 0.6596,keep,1
+x02563,mendeley_field,Healthy,detector: horse 0.6395,notphoto,1
+x02454,mendeley_field,Healthy,detector: horse 0.6329,keep,1
+x02006,zenodo_fmd,Healthy,detector: horse 0.6317,notphoto,1
+x02657,mendeley_field,Healthy,detector: horse 0.6271,keep,1
+x00722,cows_fmd,Healthy,detector: sheep 0.6259,keep,1
+x02787,mendeley_field,Healthy,detector: sheep 0.6118,notphoto,1
+x00719,cows_fmd,Healthy,detector: sheep 0.6012,keep,1
+x02420,mendeley_field,Healthy,detector: horse 0.5908,notphoto,1
+x02458,mendeley_field,Healthy,detector: horse 0.5854,keep,1
+x02590,mendeley_field,Healthy,detector: horse 0.5823,keep,1
+x02000,zenodo_fmd,Healthy,detector: horse 0.5731,notphoto,1
+x00344,cows_fmd,Healthy,detector: sheep 0.5694,notphoto,1
+x00490,cows_fmd,Healthy,detector: horse 0.5611,notphoto,1
+x01987,zenodo_fmd,Healthy,detector: horse 0.5412,notphoto,1
+x02653,mendeley_field,Healthy,detector: horse 0.5396,notphoto,1
+img01202,internal,Healthy,detector: horse 0.5219,keep,1
+x02009,zenodo_fmd,Healthy,detector: horse 0.5173,notphoto,1
+x02035,zenodo_fmd,Healthy,detector: horse 0.5167,notphoto,1
+x02497,mendeley_field,Healthy,detector: horse 0.5065,keep,1
+img02808,internal,LSD,detector: sheep 0.9975,notphoto,1
+x01515,lumpy_unbal,LSD,detector: horse 0.9972,notphoto,1
+img04128,internal,LSD,detector: horse 0.9965,notphoto,1
+x00973,cows_fmd,LSD,detector: horse 0.9945,keep,1
+img03672,internal,LSD,detector: horse 0.9931,keep,1
+x01624,lumpy_unbal,LSD,detector: horse 0.9926,notphoto,1
+img04099,internal,LSD,detector: horse 0.9921,keep,1
+x01922,lumpy_unbal,LSD,detector: horse 0.9919,notphoto,1
+img04117,internal,LSD,detector: horse 0.9913,keep,1
+img04104,internal,LSD,detector: horse 0.9912,keep,1
+x01761,lumpy_unbal,LSD,detector: horse 0.9912,notphoto,1
+x01669,lumpy_unbal,LSD,detector: horse 0.99,notphoto,1
+x01864,lumpy_unbal,LSD,detector: sheep 0.9897,notphoto,1
+x00783,cows_fmd,LSD,detector: horse 0.9891,keep,1
+x01719,lumpy_unbal,LSD,detector: horse 0.9884,notphoto,1
+x01798,lumpy_unbal,LSD,detector: horse 0.9879,notphoto,1
+x01613,lumpy_unbal,LSD,detector: horse 0.9867,notphoto,1
+img04039,internal,LSD,detector: horse 0.9856,keep,1
+x01558,lumpy_unbal,LSD,detector: horse 0.9853,notphoto,1
+img04151,internal,LSD,detector: horse 0.9852,keep,1
+x01078,cows_fmd,LSD,detector: horse 0.9842,keep,1
+x01259,cows_fmd,LSD,detector: horse 0.982,keep,1
+rf_lsdv_00438,rf_lsdv,LSD,detector: sheep 0.9814,keep,1
+x01584,lumpy_unbal,LSD,detector: sheep 0.9812,notphoto,1
+x03645,mendeley_field,LSD,detector: sheep 0.9809,keep,1
+x01420,lumpy_unbal,LSD,detector: horse 0.9802,notphoto,1
+x01825,lumpy_unbal,LSD,detector: horse 0.977,notphoto,1
+x01625,lumpy_unbal,LSD,detector: horse 0.9759,wrong,1
+x01810,lumpy_unbal,LSD,detector: sheep 0.9756,notphoto,1
+x01147,cows_fmd,LSD,detector: horse 0.9751,keep,1
+x01752,lumpy_unbal,LSD,detector: sheep 0.9751,wrong,1
+img03592,internal,LSD,detector: horse 0.9748,keep,1
+img03518,internal,LSD,detector: horse 0.9738,keep,1
+x03614,mendeley_field,LSD,detector: horse 0.9718,keep,1
+x03556,mendeley_field,LSD,detector: horse 0.9716,keep,1
+x01013,cows_fmd,LSD,detector: horse 0.9708,keep,1
+x03760,mendeley_field,LSD,detector: horse 0.9704,wrong,1
+x01673,lumpy_unbal,LSD,detector: horse 0.97,collage,1
+img02801,internal,LSD,detector: sheep 0.9699,keep,1
+x01349,cows_fmd,LSD,detector: horse 0.9684,keep,1
+img03543,internal,LSD,detector: horse 0.9681,keep,1
+img03575,internal,LSD,detector: horse 0.9646,keep,1
+img04014,internal,LSD,detector: horse 0.9635,collage,1
+img02853,internal,LSD,detector: horse 0.9623,keep,1
+x03831,mendeley_field,LSD,detector: horse 0.9595,keep,1
+x01563,lumpy_unbal,LSD,detector: horse 0.9575,collage,1
+x01174,cows_fmd,LSD,detector: horse 0.9573,keep,1
+img03145,internal,LSD,detector: horse 0.9494,keep,1
+rf_lsdv_00383,rf_lsdv,LSD,detector: sheep 0.9489,keep,1
+x03482,mendeley_field,LSD,detector: horse 0.9487,collage,1
+x01552,lumpy_unbal,LSD,detector: horse 0.9481,collage,1
+img02700,internal,LSD,detector: sheep 0.9479,collage,1
+img04095,internal,LSD,detector: horse 0.9469,keep,1
+x03404,mendeley_field,LSD,detector: horse 0.9466,collage,1
+x03408,mendeley_field,LSD,detector: horse 0.9463,keep,1
+x03461,mendeley_field,LSD,detector: horse 0.939,keep,1
+x01490,lumpy_unbal,LSD,detector: horse 0.9354,collage,1
+img03051,internal,LSD,detector: horse 0.9351,keep,1
+x03549,mendeley_field,LSD,detector: sheep 0.9324,collage,1
+x01370,lumpy_unbal,LSD,detector: horse 0.9323,collage,1
+x00978,cows_fmd,LSD,detector: sheep 0.9295,keep,1
+img04115,internal,LSD,detector: horse 0.9292,keep,1
+x03755,mendeley_field,LSD,detector: horse 0.929,wrong,1
+img02632,internal,LSD,detector: horse 0.9286,collage,1
+img03258,internal,LSD,detector: horse 0.928,notcattle,1
+x03811,mendeley_field,LSD,detector: horse 0.9276,notphoto,1
+x01460,lumpy_unbal,LSD,detector: sheep 0.9274,notphoto,1
+img02788,internal,LSD,detector: sheep 0.9264,keep,1
+x03819,mendeley_field,LSD,detector: horse 0.9263,notphoto,1
+x01304,cows_fmd,LSD,detector: horse 0.9245,notphoto,1
+x01048,cows_fmd,LSD,detector: horse 0.9241,keep,1
+x01140,cows_fmd,LSD,detector: horse 0.9238,keep,1
+x01618,lumpy_unbal,LSD,detector: horse 0.9235,notphoto,1
+x01799,lumpy_unbal,LSD,detector: horse 0.923,keep,1
+x01630,lumpy_unbal,LSD,detector: horse 0.9227,notphoto,1
+x01783,lumpy_unbal,LSD,detector: horse 0.9202,notphoto,1
+x01782,lumpy_unbal,LSD,detector: horse 0.9179,notphoto,1
+x01102,cows_fmd,LSD,detector: sheep 0.9155,keep,1
+img02831,internal,LSD,detector: horse 0.9142,notphoto,1
+x01639,lumpy_unbal,LSD,detector: horse 0.9125,keep,1
+x01704,lumpy_unbal,LSD,detector: horse 0.9119,notphoto,1
+x00992,cows_fmd,LSD,detector: horse 0.9107,notphoto,1
+img03506,internal,LSD,detector: sheep 0.9104,keep,1
+x01131,cows_fmd,LSD,detector: horse 0.9071,notphoto,1
+x03768,mendeley_field,LSD,detector: horse 0.9071,notphoto,1
+x00872,cows_fmd,LSD,detector: horse 0.9052,keep,1
+x01567,lumpy_unbal,LSD,detector: sheep 0.9013,notphoto,1
+rf_lsdv_00375,rf_lsdv,LSD,detector: sheep 0.8993,keep,1
+x01243,cows_fmd,LSD,detector: horse 0.8987,keep,1
+x01087,cows_fmd,LSD,detector: horse 0.8959,keep,1
+x03555,mendeley_field,LSD,detector: horse 0.8943,notphoto,1
+x01060,cows_fmd,LSD,detector: horse 0.8924,keep,1
+img02817,internal,LSD,detector: horse 0.8889,keep,1
+x01090,cows_fmd,LSD,detector: horse 0.8886,keep,1
+x00917,cows_fmd,LSD,detector: horse 0.8834,keep,1
+x01137,cows_fmd,LSD,detector: horse 0.8826,keep,1
+img03513,internal,LSD,detector: sheep 0.8824,keep,1
+img02727,internal,LSD,detector: horse 0.8818,notphoto,1
+x01253,cows_fmd,LSD,detector: sheep 0.8813,keep,1
+x03789,mendeley_field,LSD,detector: horse 0.8803,keep,1
+x01234,cows_fmd,LSD,detector: sheep 0.88,keep,1
+x03722,mendeley_field,LSD,detector: horse 0.8758,keep,1
+img02729,internal,LSD,detector: sheep 0.8751,notphoto,1
+x01755,lumpy_unbal,LSD,detector: horse 0.8738,wrong,1
+x03685,mendeley_field,LSD,detector: horse 0.8721,keep,1
+x01491,lumpy_unbal,LSD,detector: horse 0.8715,notphoto,1
+x01632,lumpy_unbal,LSD,detector: horse 0.8708,collage,1
+img02855,internal,LSD,detector: horse 0.8705,notphoto,1
+x01389,lumpy_unbal,LSD,detector: horse 0.8704,notphoto,1
+x01863,lumpy_unbal,LSD,detector: sheep 0.8694,notphoto,1
+x01138,cows_fmd,LSD,detector: horse 0.8683,keep,1
+x03717,mendeley_field,LSD,detector: sheep 0.866,wrong,1
+img03363,internal,LSD,detector: horse 0.8653,keep,1
+x00958,cows_fmd,LSD,detector: sheep 0.8588,wrong,1
+x01726,lumpy_unbal,LSD,detector: horse 0.8577,wrong,1
+x01264,cows_fmd,LSD,detector: sheep 0.855,keep,1
+x01701,lumpy_unbal,LSD,detector: horse 0.8548,notphoto,1
+x01838,lumpy_unbal,LSD,detector: horse 0.8537,notphoto,1
+x01066,cows_fmd,LSD,detector: sheep 0.8531,keep,1
+x01587,lumpy_unbal,LSD,detector: horse 0.8522,notphoto,1
+x01911,lumpy_unbal,LSD,detector: sheep 0.8507,notphoto,1
+img03635,internal,LSD,detector: sheep 0.8492,keep,1
+x03720,mendeley_field,LSD,detector: horse 0.8483,notphoto,1
+x00942,cows_fmd,LSD,detector: sheep 0.8472,keep,1
+img03469,internal,LSD,detector: horse 0.8462,keep,1
+x03654,mendeley_field,LSD,detector: horse 0.8433,keep,1
+img04036,internal,LSD,detector: horse 0.8396,notphoto,1
+img02584,internal,LSD,detector: horse 0.8323,keep,1
+x01134,cows_fmd,LSD,detector: horse 0.8298,keep,1
+x01121,cows_fmd,LSD,detector: sheep 0.8248,notphoto,1
+x03662,mendeley_field,LSD,detector: horse 0.8237,notphoto,1
+x01583,lumpy_unbal,LSD,detector: horse 0.8231,notphoto,1
+img02876,internal,LSD,detector: sheep 0.8224,notphoto,1
+x03832,mendeley_field,LSD,detector: horse 0.8193,keep,1
+x01569,lumpy_unbal,LSD,detector: horse 0.8183,notphoto,1
+x01616,lumpy_unbal,LSD,detector: horse 0.8153,notphoto,1
+x01182,cows_fmd,LSD,detector: horse 0.8127,keep,1
+x00951,cows_fmd,LSD,detector: sheep 0.812,keep,1
+x01092,cows_fmd,LSD,detector: sheep 0.8082,keep,1
+img02863,internal,LSD,detector: horse 0.8048,notphoto,1
+x01777,lumpy_unbal,LSD,detector: horse 0.7945,notphoto,1
+rf_lsdv_00426,rf_lsdv,LSD,detector: sheep 0.7911,keep,1
+x01344,cows_fmd,LSD,detector: horse 0.7907,keep,1
+img03665,internal,LSD,detector: horse 0.7888,keep,1
+x00912,cows_fmd,LSD,detector: horse 0.7819,keep,1
+x01540,lumpy_unbal,LSD,detector: sheep 0.7803,notphoto,1
+img02692,internal,LSD,detector: horse 0.777,keep,1
+x01100,cows_fmd,LSD,detector: sheep 0.771,notphoto,1
+x01699,lumpy_unbal,LSD,detector: sheep 0.7682,notphoto,1
+img03819,internal,LSD,detector: horse 0.7677,keep,1
+x01086,cows_fmd,LSD,detector: sheep 0.7673,keep,1
+img04025,internal,LSD,detector: horse 0.7642,notphoto,1
+img02844,internal,LSD,detector: horse 0.7628,keep,1
+img04048,internal,LSD,detector: horse 0.7562,notphoto,1
+img02915,internal,LSD,detector: sheep 0.754,keep,1
+x01402,lumpy_unbal,LSD,detector: sheep 0.7487,keep,1
+x03403,mendeley_field,LSD,detector: horse 0.7471,notphoto,1
+img03517,internal,LSD,detector: horse 0.7443,keep,1
+x01067,cows_fmd,LSD,detector: sheep 0.7418,keep,1
+x03440,mendeley_field,LSD,detector: horse 0.7382,keep,1
+x01110,cows_fmd,LSD,detector: sheep 0.7359,keep,1
+rf_lsdv_00405,rf_lsdv,LSD,detector: sheep 0.7348,keep,1
+x03499,mendeley_field,LSD,detector: horse 0.7309,wrong,1
+x01791,lumpy_unbal,LSD,detector: sheep 0.7267,wrong,1
+x01368,lumpy_unbal,LSD,detector: sheep 0.7206,keep,1
+x01637,lumpy_unbal,LSD,detector: horse 0.7111,notphoto,1
+x03850,mendeley_field,LSD,detector: sheep 0.7073,notphoto,1
+x03552,mendeley_field,LSD,detector: horse 0.7025,keep,1
+x03593,mendeley_field,LSD,detector: horse 0.6959,keep,1
+img04009,internal,LSD,detector: horse 0.69,keep,1
+x03602,mendeley_field,LSD,detector: horse 0.6875,keep,1
+x01916,lumpy_unbal,LSD,detector: horse 0.6785,notphoto,1
+x01874,lumpy_unbal,LSD,detector: horse 0.6784,notphoto,1
+img02763,internal,LSD,detector: horse 0.6728,keep,1
+x01135,cows_fmd,LSD,detector: sheep 0.6701,keep,1
+img02935,internal,LSD,detector: sheep 0.6678,keep,1
+x03588,mendeley_field,LSD,detector: horse 0.6653,keep,1
+x01293,cows_fmd,LSD,detector: horse 0.6576,keep,1
+x03563,mendeley_field,LSD,detector: horse 0.6501,wrong,1
+rf_lsdv_00249,rf_lsdv,LSD,detector: sheep 0.6494,keep,1
+img03371,internal,LSD,detector: horse 0.6493,keep,1
+x03497,mendeley_field,LSD,detector: horse 0.6375,notphoto,1
+x01115,cows_fmd,LSD,detector: horse 0.6364,notphoto,1
+x03479,mendeley_field,LSD,detector: horse 0.6345,notphoto,1
+x03715,mendeley_field,LSD,detector: horse 0.6227,notphoto,1
+rf_lsdv_00251,rf_lsdv,LSD,detector: horse 0.6218,notphoto,1
+x01428,lumpy_unbal,LSD,detector: horse 0.62,notphoto,1
+x03582,mendeley_field,LSD,detector: horse 0.6172,keep,1
+img04031,internal,LSD,detector: horse 0.6116,notphoto,1
+rf_lsdv_00278,rf_lsdv,LSD,detector: horse 0.6037,keep,1
+img04155,internal,LSD,detector: horse 0.6019,keep,1
+x01064,cows_fmd,LSD,detector: horse 0.5988,keep,1
+rf_lsdv_00452,rf_lsdv,LSD,detector: sheep 0.5902,keep,1
+img02587,internal,LSD,detector: sheep 0.5873,keep,1
+x03583,mendeley_field,LSD,detector: horse 0.5827,keep,1
+x03692,mendeley_field,LSD,detector: horse 0.5822,wrong,1
+x03641,mendeley_field,LSD,detector: horse 0.5801,keep,1
+x03430,mendeley_field,LSD,detector: horse 0.5786,keep,1
+x01310,cows_fmd,LSD,detector: horse 0.5776,keep,1
+img03076,internal,LSD,detector: horse 0.5773,keep,1
+x03791,mendeley_field,LSD,detector: horse 0.5753,keep,1
+rf_lsdv_00391,rf_lsdv,LSD,detector: horse 0.5634,keep,1
+x01113,cows_fmd,LSD,detector: sheep 0.5624,notphoto,1
+x03476,mendeley_field,LSD,detector: horse 0.5594,keep,1
+x03695,mendeley_field,LSD,detector: horse 0.5554,wrong,1
+rf_lsdv_00285,rf_lsdv,LSD,detector: sheep 0.5554,keep,1
+x03840,mendeley_field,LSD,detector: horse 0.5513,notphoto,1
+x03443,mendeley_field,LSD,detector: horse 0.539,keep,1
+x01056,cows_fmd,LSD,detector: sheep 0.5357,keep,1
+x01870,lumpy_unbal,LSD,detector: sheep 0.5281,notphoto,1
+x03485,mendeley_field,LSD,detector: horse 0.5183,keep,1
+x03382,mendeley_field,LSD,detector: horse 0.5144,wrong,1
+x01954,lumpy_unbal,LSD,detector: horse 0.5103,wrong,1
+x01139,cows_fmd,LSD,detector: horse 0.5029,keep,1
+img03978,internal,LSD,detector: horse 0.502,keep,1
+img02819,internal,LSD,detector: horse 0.5017,notphoto,1
+x03592,mendeley_field,LSD,detector: horse 0.5013,notphoto,1

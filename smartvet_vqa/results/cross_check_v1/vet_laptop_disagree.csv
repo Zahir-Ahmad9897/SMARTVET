@@ -1,0 +1,22 @@
+id,source,label,diagnosis,quality,signs,split,split_group,why
+x02057,zenodo_fmd,Healthy,FMD,fair,mouth_erosions,train,g:x02057,label looks wrong
+x01541,lumpy_unbal,LSD,Healthy,good,,test,g:x01541,test
+x03841,mendeley_field,LSD,FMD,good,hoof_lesions,test,g:x03841,test
+x01411,lumpy_unbal,LSD,Healthy,good,,train,g:img00984,mixed group
+img01449,internal,Healthy,FMD,fair,mouth_erosions;mouth_vesicles,test,g:img01449,label looks wrong; test
+img02049,internal,Healthy,FMD,good,mouth_erosions;drooling_saliva,train,g:img02049,label looks wrong
+x02510,mendeley_field,Healthy,FMD,fair,drooling_saliva,test,g:x02510,test
+img01255,internal,Healthy,FMD,fair,mouth_erosions,train,g:img01255,label looks wrong
+x03382,mendeley_field,LSD,FMD,fair,hoof_lesions,train,g:x03382,label looks wrong
+x00668,cows_fmd,Healthy,LSD,fair,skin_nodules,train,g:rf_lsdv_00327,mixed group
+x00134,cows_fmd,Healthy,FMD,poor,mouth_erosions,val,g:x00134,label looks wrong
+x00602,cows_fmd,Healthy,FMD,fair,mouth_erosions,train,g:x00602,label looks wrong
+x03546,mendeley_field,LSD,FMD,fair,hoof_lesions,test,g:x03546,test
+img01945,internal,Healthy,FMD,good,mouth_vesicles;mouth_erosions;drooling_saliva,val,g:img01945,label looks wrong
+x01727,lumpy_unbal,LSD,Healthy,good,,test,g:x01727,test
+img02023,internal,Healthy,FMD,fair,mouth_erosions;drooling_saliva,train,g:img02023,label looks wrong
+x00135,cows_fmd,Healthy,FMD,poor,mouth_erosions,val,g:x00134,label looks wrong
+x03129,mendeley_field,Healthy,LSD,poor,skin_nodules,test,g:x03129,test
+x02285,mendeley_field,FMD,Healthy,good,,test,g:x02285,test
+x01776,lumpy_unbal,LSD,Healthy,poor,,test,g:x01776,test
+x02058,zenodo_fmd,Healthy,FMD,poor,mouth_erosions,train,g:x02058,label looks wrong

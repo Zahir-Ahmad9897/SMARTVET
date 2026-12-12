@@ -1,0 +1,193 @@
+{
+ "version": "v2",
+ "date": "2026-12-12",
+ "photos": 4252,
+ "seed": 42,
+ "rule": "test = photos kept by the vet (laptop vet check 2026-12-12, vet diagnosis as label); rest: StratifiedGroupKFold 10 folds on label|source, groups = split_group, fold 0 = val; groups over 30 photos forced to train",
+ "relabelled_by_vet": [
+  [
+   "img02049",
+   "Healthy",
+   "FMD"
+  ],
+  [
+   "img01449",
+   "Healthy",
+   "FMD"
+  ],
+  [
+   "img01255",
+   "Healthy",
+   "FMD"
+  ],
+  [
+   "img01945",
+   "Healthy",
+   "FMD"
+  ],
+  [
+   "img02023",
+   "Healthy",
+   "FMD"
+  ],
+  [
+   "x00134",
+   "Healthy",
+   "FMD"
+  ],
+  [
+   "x00135",
+   "Healthy",
+   "FMD"
+  ],
+  [
+   "x00602",
+   "Healthy",
+   "FMD"
+  ],
+  [
+   "x00668",
+   "Healthy",
+   "LSD"
+  ],
+  [
+   "x01411",
+   "LSD",
+   "Healthy"
+  ],
+  [
+   "x01541",
+   "LSD",
+   "Healthy"
+  ],
+  [
+   "x01727",
+   "LSD",
+   "Healthy"
+  ],
+  [
+   "x01776",
+   "LSD",
+   "Healthy"
+  ],
+  [
+   "x02057",
+   "Healthy",
+   "FMD"
+  ],
+  [
+   "x02058",
+   "Healthy",
+   "FMD"
+  ],
+  [
+   "x02285",
+   "FMD",
+   "Healthy"
+  ],
+  [
+   "x02510",
+   "Healthy",
+   "FMD"
+  ],
+  [
+   "x03129",
+   "Healthy",
+   "LSD"
+  ],
+  [
+   "x03382",
+   "LSD",
+   "FMD"
+  ],
+  [
+   "x03546",
+   "LSD",
+   "FMD"
+  ],
+  [
+   "x03841",
+   "LSD",
+   "FMD"
+  ]
+ ],
+ "dropped_group_mates": [
+  "rf_lsdv_00432"
+ ],
+ "per_split_and_class": {
+  "test": {
+   "FMD": 71,
+   "Healthy": 35,
+   "LSD": 98
+  },
+  "train": {
+   "FMD": 580,
+   "Healthy": 1493,
+   "LSD": 1589
+  },
+  "val": {
+   "FMD": 64,
+   "Healthy": 150,
+   "LSD": 172
+  }
+ },
+ "per_split_and_source": {
+  "test": {
+   "cows_fmd": 43,
+   "internal": 79,
+   "lumpy_unbal": 7,
+   "mendeley_field": 56,
+   "mendeley_lumpy": 0,
+   "rf_fmd_moaz": 0,
+   "rf_lsdv": 8,
+   "zenodo_fmd": 11
+  },
+  "train": {
+   "cows_fmd": 760,
+   "internal": 1064,
+   "lumpy_unbal": 361,
+   "mendeley_field": 1249,
+   "mendeley_lumpy": 2,
+   "rf_fmd_moaz": 5,
+   "rf_lsdv": 108,
+   "zenodo_fmd": 113
+  },
+  "val": {
+   "cows_fmd": 81,
+   "internal": 118,
+   "lumpy_unbal": 39,
+   "mendeley_field": 126,
+   "mendeley_lumpy": 0,
+   "rf_fmd_moaz": 1,
+   "rf_lsdv": 9,
+   "zenodo_fmd": 12
+  }
+ },
+ "blurred_share": {
+  "test": {
+   "FMD": 0.0563,
+   "Healthy": 0.0571,
+   "LSD": 0.0612
+  },
+  "train": {
+   "FMD": 0.1345,
+   "Healthy": 0.1346,
+   "LSD": 0.1347
+  },
+  "val": {
+   "FMD": 0.1094,
+   "Healthy": 0.1067,
+   "LSD": 0.1105
+  }
+ },
+ "blur_rows": {
+  "decoy": 456,
+  "text": 91
+ },
+ "mixed_label_groups": {
+  "groups": 0,
+  "photos": 0,
+  "per_split": {}
+ },
+ "note": "test labels = vet diagnosis (gold, blind); train and val labels = folder names (UNVERIFIED). Notebook 11 must run again with this mask plan."
+}

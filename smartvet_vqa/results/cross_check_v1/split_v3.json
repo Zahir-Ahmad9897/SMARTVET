@@ -1,0 +1,159 @@
+{
+ "version": "v3",
+ "date": "2026-12-12",
+ "photos": 3998,
+ "seed": 42,
+ "external_sources": [
+  "zenodo_fmd",
+  "rf_lsdv"
+ ],
+ "rule": "external = held-out sources (photos with a near-copy in another source dropped); internal: test = copy groups of the vet-kept photos only (frozen 2026-12-12, no filling), 10 % val per class by whole copy groups, each source its share; rest train; groups over 30 photos to train",
+ "dropped_external_copies": [
+  "x01983",
+  "x02076",
+  "x02077",
+  "x02147",
+  "rf_lsdv_00222",
+  "rf_lsdv_00236",
+  "rf_lsdv_00239",
+  "rf_lsdv_00246",
+  "rf_lsdv_00249",
+  "rf_lsdv_00271",
+  "rf_lsdv_00273",
+  "rf_lsdv_00285",
+  "rf_lsdv_00304",
+  "rf_lsdv_00317",
+  "rf_lsdv_00322",
+  "rf_lsdv_00344",
+  "rf_lsdv_00346",
+  "rf_lsdv_00382",
+  "rf_lsdv_00383",
+  "rf_lsdv_00384",
+  "rf_lsdv_00388",
+  "rf_lsdv_00402",
+  "rf_lsdv_00408",
+  "rf_lsdv_00416",
+  "rf_lsdv_00448",
+  "rf_lsdv_00452"
+ ],
+ "per_split_and_class": {
+  "external": {
+   "FMD": 86,
+   "Healthy": 11,
+   "LSD": 22
+  },
+  "test": {
+   "FMD": 67,
+   "Healthy": 94,
+   "LSD": 127
+  },
+  "train": {
+   "FMD": 503,
+   "Healthy": 1309,
+   "LSD": 1392
+  },
+  "val": {
+   "FMD": 62,
+   "Healthy": 156,
+   "LSD": 169
+  }
+ },
+ "share_per_split": {
+  "train": 0.801,
+  "val": 0.097,
+  "test": 0.072,
+  "external": 0.03
+ },
+ "per_split_and_source": {
+  "external": {
+   "cows_fmd": 0,
+   "internal": 0,
+   "lumpy_unbal": 0,
+   "mendeley_field": 0,
+   "mendeley_lumpy": 0,
+   "rf_fmd_moaz": 0,
+   "rf_lsdv": 23,
+   "zenodo_fmd": 96
+  },
+  "test": {
+   "cows_fmd": 75,
+   "internal": 106,
+   "lumpy_unbal": 14,
+   "mendeley_field": 93,
+   "mendeley_lumpy": 0,
+   "rf_fmd_moaz": 0,
+   "rf_lsdv": 0,
+   "zenodo_fmd": 0
+  },
+  "train": {
+   "cows_fmd": 688,
+   "internal": 1007,
+   "lumpy_unbal": 339,
+   "mendeley_field": 1162,
+   "mendeley_lumpy": 2,
+   "rf_fmd_moaz": 6,
+   "rf_lsdv": 0,
+   "zenodo_fmd": 0
+  },
+  "val": {
+   "cows_fmd": 91,
+   "internal": 121,
+   "lumpy_unbal": 41,
+   "mendeley_field": 134,
+   "mendeley_lumpy": 0,
+   "rf_fmd_moaz": 0,
+   "rf_lsdv": 0,
+   "zenodo_fmd": 0
+  }
+ },
+ "label_by_per_split": {
+  "external": {
+   "folder": 0,
+   "vet": 119
+  },
+  "test": {
+   "folder": 0,
+   "vet": 288
+  },
+  "train": {
+   "folder": 3204,
+   "vet": 0
+  },
+  "val": {
+   "folder": 387,
+   "vet": 0
+  }
+ },
+ "blurred_share": {
+  "external": {
+   "FMD": 0.0,
+   "Healthy": 0.0,
+   "LSD": 0.0
+  },
+  "test": {
+   "FMD": 0.0597,
+   "Healthy": 0.0638,
+   "LSD": 0.063
+  },
+  "train": {
+   "FMD": 0.1511,
+   "Healthy": 0.1513,
+   "LSD": 0.1509
+  },
+  "val": {
+   "FMD": 0.1452,
+   "Healthy": 0.1474,
+   "LSD": 0.1479
+  }
+ },
+ "blur_rows": {
+  "decoy": 468,
+  "text": 91
+ },
+ "decoy_rule": {
+  "max_hide": 0.1,
+  "over_limit": 0,
+  "no_animal": 0
+ },
+ "note": "test photos with label_by = folder are copies in the group of a vet-kept photo. Notebook 11 must run again with this mask plan."
+}

@@ -145,7 +145,7 @@
  "shortcut_test": {
   "model": "logistic regression on has_text, text_frac, n_boxes, class_word, blurred",
   "cv": "5-fold grouped by split_group, seed 42",
-  "balanced_accuracy": 0.3339,
+  "balanced_accuracy": 0.3307,
   "chance": 0.3333
  },
  "class_words_seen": []

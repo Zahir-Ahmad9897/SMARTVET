@@ -1,0 +1,17 @@
+{
+ "photos_in_final_list": 3491,
+ "project_clean": 1591,
+ "new_kept": 1900,
+ "missing_from_notebook_table": 0,
+ "similarity": "upright DINOv2-B only (the notebook rule also uses rotations, mirror and image hashes)",
+ "pairs_at_or_above_0.93": 0,
+ "pairs_0.9_to_0.93": 212,
+ "borderline_by_kind": {
+  "project-new": 90,
+  "project-project": 76,
+  "new-new": 46
+ },
+ "borderline_two_different_labels": 21,
+ "photos_in_a_borderline_pair": 313,
+ "highest_similarity_left": 0.9293000102043152
+}

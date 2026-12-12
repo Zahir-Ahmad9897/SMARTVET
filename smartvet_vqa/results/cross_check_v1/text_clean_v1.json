@@ -1,0 +1,111 @@
+{
+ "date": "2026-12-11",
+ "seed": 42,
+ "pad_x": 0.2,
+ "pad_y": 1.0,
+ "dropped_added_text": 126,
+ "dropped_blur_over_30pct": [
+  "img00213",
+  "img00353",
+  "img00357",
+  "img00703",
+  "img02612",
+  "img02616",
+  "img02746",
+  "img02754",
+  "img02924",
+  "img02940",
+  "x00954",
+  "x00981",
+  "x00986"
+ ],
+ "max_area": 0.3,
+ "eufmd_up": 2.5,
+ "photos_left": 4849,
+ "per_split_and_class": {
+  "test": {
+   "FMD": 72,
+   "Healthy": 194,
+   "LSD": 210
+  },
+  "train": {
+   "FMD": 581,
+   "Healthy": 1668,
+   "LSD": 1657
+  },
+  "val": {
+   "FMD": 69,
+   "Healthy": 187,
+   "LSD": 211
+  }
+ },
+ "blurred_per_split_and_class": {
+  "test": {
+   "FMD": 3,
+   "Healthy": 8,
+   "LSD": 9
+  },
+  "train": {
+   "FMD": 67,
+   "Healthy": 192,
+   "LSD": 191
+  },
+  "val": {
+   "FMD": 9,
+   "Healthy": 24,
+   "LSD": 28
+  }
+ },
+ "blurred_share": {
+  "test": {
+   "FMD": 0.0417,
+   "Healthy": 0.0412,
+   "LSD": 0.0429
+  },
+  "train": {
+   "FMD": 0.1153,
+   "Healthy": 0.1151,
+   "LSD": 0.1153
+  },
+  "val": {
+   "FMD": 0.1304,
+   "Healthy": 0.1283,
+   "LSD": 0.1327
+  }
+ },
+ "text": 80,
+ "decoy": 451,
+ "note": "Decoy shapes are copied from real kept text photos (mostly corner logos). Class names UNVERIFIED.",
+ "recheck_2026_12_12": {
+  "photos": 12,
+  "dropped": [
+   "img00356",
+   "img02576",
+   "img02803",
+   "img04129",
+   "x00216",
+   "x00241",
+   "x00433",
+   "x00441",
+   "x00521",
+   "x01095"
+  ],
+  "blurred_by_hand_box": [
+   "img00205",
+   "img04167"
+  ],
+  "photos_left": 4839,
+  "blurred_share": {
+   "test/FMD": 0.0417,
+   "test/Healthy": 0.0412,
+   "test/LSD": 0.0431,
+   "train/FMD": 0.1172,
+   "train/Healthy": 0.1155,
+   "train/LSD": 0.116,
+   "val/FMD": 0.1304,
+   "val/Healthy": 0.1283,
+   "val/LSD": 0.1333
+  },
+  "note": "OCR on the clean photos (notebook 11) found text on 12 unblurred photos; student K/L, hand boxes checked by eye."
+ }
+}

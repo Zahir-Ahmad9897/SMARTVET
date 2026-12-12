@@ -1,0 +1,135 @@
+{
+ "rule": "stage 1 only: MD5, pHash+dHash <= 6, also mirrored. Upper limit of new photos; embedding search not run.",
+ "reference_photos": 2317,
+ "new_photos_read": 9402,
+ "unreadable": 1,
+ "per_source": {
+  "cows_fmd/foot-and-mouth": {
+   "photos": 746,
+   "copy_of_project": 745,
+   "by_type": {
+    "exact": 745
+   },
+   "copy_of_a_copy": 0,
+   "new_photos": 1,
+   "new_unique_kept": 1
+  },
+  "cows_fmd/healthy": {
+   "photos": 1291,
+   "copy_of_project": 546,
+   "by_type": {
+    "exact": 546
+   },
+   "copy_of_a_copy": 0,
+   "new_photos": 745,
+   "new_unique_kept": 744
+  },
+  "cows_fmd/lumpy": {
+   "photos": 1207,
+   "copy_of_project": 583,
+   "by_type": {
+    "exact": 583
+   },
+   "copy_of_a_copy": 1,
+   "new_photos": 623,
+   "new_unique_kept": 609
+  },
+  "lumpy_bal/lumpy1": {
+   "photos": 2091,
+   "copy_of_project": 644,
+   "by_type": {
+    "near": 644
+   },
+   "copy_of_a_copy": 4,
+   "new_photos": 1443,
+   "new_unique_kept": 0
+  },
+  "lumpy_unbal/lumpy": {
+   "photos": 1019,
+   "copy_of_project": 174,
+   "by_type": {
+    "near": 174
+   },
+   "copy_of_a_copy": 1,
+   "new_photos": 844,
+   "new_unique_kept": 605
+  },
+  "mendeley_field/FMD": {
+   "photos": 247,
+   "copy_of_project": 4,
+   "by_type": {
+    "near": 3,
+    "flip": 1
+   },
+   "copy_of_a_copy": 0,
+   "new_photos": 243,
+   "new_unique_kept": 243
+  },
+  "mendeley_field/HEALTHY FMD": {
+   "photos": 268,
+   "copy_of_project": 0,
+   "by_type": {},
+   "copy_of_a_copy": 0,
+   "new_photos": 268,
+   "new_unique_kept": 267
+  },
+  "mendeley_field/HEALTHY LSD": {
+   "photos": 692,
+   "copy_of_project": 0,
+   "by_type": {},
+   "copy_of_a_copy": 0,
+   "new_photos": 692,
+   "new_unique_kept": 692
+  },
+  "mendeley_field/LSD": {
+   "photos": 476,
+   "copy_of_project": 0,
+   "by_type": {},
+   "copy_of_a_copy": 0,
+   "new_photos": 476,
+   "new_unique_kept": 475
+  },
+  "mendeley_lumpy/Lumpy Skin": {
+   "photos": 324,
+   "copy_of_project": 130,
+   "by_type": {
+    "near": 130
+   },
+   "copy_of_a_copy": 1,
+   "new_photos": 193,
+   "new_unique_kept": 2
+  },
+  "mendeley_lumpy/Normal Skin": {
+   "photos": 700,
+   "copy_of_project": 44,
+   "by_type": {
+    "near": 44
+   },
+   "copy_of_a_copy": 0,
+   "new_photos": 656,
+   "new_unique_kept": 0
+  },
+  "zenodo_fmd/0": {
+   "photos": 172,
+   "copy_of_project": 23,
+   "by_type": {
+    "near": 22,
+    "flip": 1
+   },
+   "copy_of_a_copy": 0,
+   "new_photos": 149,
+   "new_unique_kept": 109
+  },
+  "zenodo_fmd/1": {
+   "photos": 169,
+   "copy_of_project": 64,
+   "by_type": {
+    "near": 64
+   },
+   "copy_of_a_copy": 0,
+   "new_photos": 105,
+   "new_unique_kept": 104
+  }
+ },
+ "new_unique_total": 3851
+}

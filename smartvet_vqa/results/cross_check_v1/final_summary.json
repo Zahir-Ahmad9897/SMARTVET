@@ -1,0 +1,32 @@
+{
+ "rule": "notebook 09: md5, image hash <= 6, rotation-aware DINOv2-B similarity >= 0.93",
+ "new_photos_checked": 5462,
+ "status": {
+  "new": 3917,
+  "copy_of_project": 848,
+  "copy_of_new": 697
+ },
+ "kept": 3917,
+ "kept_per_source_class": {
+  "cows_fmd/foot-and-mouth": 1,
+  "cows_fmd/healthy": 639,
+  "cows_fmd/lumpy": 455,
+  "lumpy_unbal/lumpy": 571,
+  "mendeley_field/FMD": 236,
+  "mendeley_field/HEALTHY FMD": 261,
+  "mendeley_field/HEALTHY LSD": 678,
+  "mendeley_field/LSD": 459,
+  "mendeley_lumpy/Lumpy Skin": 2,
+  "rf_fmd_moaz/FMD": 13,
+  "rf_lsdv/mixed": 397,
+  "zenodo_fmd/0": 104,
+  "zenodo_fmd/1": 101
+ },
+ "kept_per_label": {
+  "Healthy": 1682,
+  "LSD": 1487,
+  "no label": 397,
+  "FMD": 351
+ },
+ "note": "Class names come from folder names (UNVERIFIED). Bad photos (toys, collages, non-cattle) are not removed here."
+}

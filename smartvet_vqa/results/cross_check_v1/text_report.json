@@ -1,0 +1,613 @@
+{
+ "photos": 4988,
+ "with_text": 219,
+ "with_class_word": 92,
+ "per_class": [
+  {
+   "label": "FMD",
+   "photos": 750,
+   "with_text": 107,
+   "class_word": 70,
+   "text_frac_mean": 0.0037,
+   "share_with_text": 0.143
+  },
+  {
+   "label": "Healthy",
+   "photos": 2117,
+   "with_text": 68,
+   "class_word": 8,
+   "text_frac_mean": 0.0017,
+   "share_with_text": 0.032
+  },
+  {
+   "label": "LSD",
+   "photos": 2121,
+   "with_text": 44,
+   "class_word": 14,
+   "text_frac_mean": 0.0018,
+   "share_with_text": 0.021
+  }
+ ],
+ "per_source_and_class": [
+  {
+   "source": "cows_fmd",
+   "label": "FMD",
+   "photos": 1,
+   "with_text": 0,
+   "class_word": 0
+  },
+  {
+   "source": "cows_fmd",
+   "label": "Healthy",
+   "photos": 592,
+   "with_text": 36,
+   "class_word": 7
+  },
+  {
+   "source": "cows_fmd",
+   "label": "LSD",
+   "photos": 451,
+   "with_text": 11,
+   "class_word": 4
+  },
+  {
+   "source": "internal",
+   "label": "FMD",
+   "photos": 414,
+   "with_text": 105,
+   "class_word": 69
+  },
+  {
+   "source": "internal",
+   "label": "Healthy",
+   "photos": 495,
+   "with_text": 27,
+   "class_word": 1
+  },
+  {
+   "source": "internal",
+   "label": "LSD",
+   "photos": 549,
+   "with_text": 15,
+   "class_word": 9
+  },
+  {
+   "source": "lumpy_unbal",
+   "label": "LSD",
+   "photos": 527,
+   "with_text": 17,
+   "class_word": 1
+  },
+  {
+   "source": "mendeley_field",
+   "label": "FMD",
+   "photos": 236,
+   "with_text": 0,
+   "class_word": 0
+  },
+  {
+   "source": "mendeley_field",
+   "label": "Healthy",
+   "photos": 939,
+   "with_text": 5,
+   "class_word": 0
+  },
+  {
+   "source": "mendeley_field",
+   "label": "LSD",
+   "photos": 459,
+   "with_text": 1,
+   "class_word": 0
+  },
+  {
+   "source": "mendeley_lumpy",
+   "label": "LSD",
+   "photos": 2,
+   "with_text": 0,
+   "class_word": 0
+  },
+  {
+   "source": "rf_fmd_moaz",
+   "label": "FMD",
+   "photos": 6,
+   "with_text": 0,
+   "class_word": 0
+  },
+  {
+   "source": "rf_lsdv",
+   "label": "Healthy",
+   "photos": 2,
+   "with_text": 0,
+   "class_word": 0
+  },
+  {
+   "source": "rf_lsdv",
+   "label": "LSD",
+   "photos": 133,
+   "with_text": 0,
+   "class_word": 0
+  },
+  {
+   "source": "zenodo_fmd",
+   "label": "FMD",
+   "photos": 93,
+   "with_text": 2,
+   "class_word": 1
+  },
+  {
+   "source": "zenodo_fmd",
+   "label": "Healthy",
+   "photos": 89,
+   "with_text": 0,
+   "class_word": 0
+  }
+ ],
+ "shortcut_test": {
+  "model": "logistic regression on has_text, text_frac, n_boxes, class_word",
+  "cv": "5-fold grouped by split_group, seed 42",
+  "balanced_accuracy": 0.3749,
+  "chance": 0.3333
+ },
+ "class_words_seen": [
+  {
+   "id": "img00330",
+   "label": "FMD",
+   "words": "european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00729",
+   "label": "FMD",
+   "words": "fe | 2012 | european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00726",
+   "label": "FMD",
+   "words": "control of foottand-mouth disease"
+  },
+  {
+   "id": "img00701",
+   "label": "FMD",
+   "words": "eafid | european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00363",
+   "label": "FMD",
+   "words": "european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00735",
+   "label": "FMD",
+   "words": "european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00706",
+   "label": "FMD",
+   "words": "efnd | european commission for tn | control of foot-and-mouth | sease"
+  },
+  {
+   "id": "img00371",
+   "label": "FMD",
+   "words": "eofmd | european commission for the"
+  },
+  {
+   "id": "img00347",
+   "label": "FMD",
+   "words": "european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00718",
+   "label": "FMD",
+   "words": "european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00337",
+   "label": "FMD",
+   "words": "eufnd | european commission for the | ontrol of foot-and-mouth diseas"
+  },
+  {
+   "id": "img00357",
+   "label": "FMD",
+   "words": "e fmd | european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00727",
+   "label": "FMD",
+   "words": "eofnad | european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00715",
+   "label": "FMD",
+   "words": "eafnd | european commission for the | control of foot-and-mouthr disease"
+  },
+  {
+   "id": "img00721",
+   "label": "FMD",
+   "words": "e fd | european commission for the | control of footand-mouth disease"
+  },
+  {
+   "id": "img00699",
+   "label": "FMD",
+   "words": "contmouth disease"
+  },
+  {
+   "id": "img00722",
+   "label": "FMD",
+   "words": "curopean commission for the | control of footand mouth disease"
+  },
+  {
+   "id": "img00710",
+   "label": "FMD",
+   "words": "european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00717",
+   "label": "FMD",
+   "words": "eufd | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00350",
+   "label": "FMD",
+   "words": "eofmd | european commission forte | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00424",
+   "label": "FMD",
+   "words": "fnd | curopcan commission tor the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00361",
+   "label": "FMD",
+   "words": "european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00374",
+   "label": "FMD",
+   "words": "european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00086",
+   "label": "FMD",
+   "words": "ommission for the | ontrol | oot-and mouith disease"
+  },
+  {
+   "id": "img00709",
+   "label": "FMD",
+   "words": "eofnd | european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00334",
+   "label": "FMD",
+   "words": "european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00351",
+   "label": "FMD",
+   "words": "efimd | european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00131",
+   "label": "FMD",
+   "words": "elfmd"
+  },
+  {
+   "id": "img00328",
+   "label": "FMD",
+   "words": "european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00695",
+   "label": "FMD",
+   "words": "e fnd | european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00353",
+   "label": "FMD",
+   "words": "edfd | control of foot-and-oith disease"
+  },
+  {
+   "id": "img00376",
+   "label": "FMD",
+   "words": "eofmd"
+  },
+  {
+   "id": "img00352",
+   "label": "FMD",
+   "words": "european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00355",
+   "label": "FMD",
+   "words": "eofmd | euuropean commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00730",
+   "label": "FMD",
+   "words": "ofmd | european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00703",
+   "label": "FMD",
+   "words": "eofnd | european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00366",
+   "label": "FMD",
+   "words": "'european | Commission | fnd | for the | 46 | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00087",
+   "label": "FMD",
+   "words": "europe | n for the | contro | nouth disease"
+  },
+  {
+   "id": "img00343",
+   "label": "FMD",
+   "words": "frd | european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00743",
+   "label": "FMD",
+   "words": "e fmd | european commission forthe"
+  },
+  {
+   "id": "img00696",
+   "label": "FMD",
+   "words": "control of fooralnd-mouth disease"
+  },
+  {
+   "id": "img00708",
+   "label": "FMD",
+   "words": "edfma | european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00725",
+   "label": "FMD",
+   "words": "eaid | european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00372",
+   "label": "FMD",
+   "words": "e fmd | european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00348",
+   "label": "FMD",
+   "words": "fnd | eur | ne | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00719",
+   "label": "FMD",
+   "words": "e fndd | european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00329",
+   "label": "FMD",
+   "words": "european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00694",
+   "label": "FMD",
+   "words": "european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00723",
+   "label": "FMD",
+   "words": "frd | european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img01804",
+   "label": "Healthy",
+   "words": "HEALTHY RETURNS FOR COw-CALF PRODUCERS"
+  },
+  {
+   "id": "img02595",
+   "label": "LSD",
+   "words": "LumpySkinDiscasoVirus"
+  },
+  {
+   "id": "img02940",
+   "label": "LSD",
+   "words": "Ensure Local Cattle and | Buffaloes free from | Lumpy Skin Disease"
+  },
+  {
+   "id": "img02746",
+   "label": "LSD",
+   "words": "ANIMAL FAIRS | BANNED DUE TO | LUMPY SKIN | DISEASE"
+  },
+  {
+   "id": "img02924",
+   "label": "LSD",
+   "words": "LUMPY SKIN DISEASE OUTBREAK"
+  },
+  {
+   "id": "img02754",
+   "label": "LSD",
+   "words": "Lumpy Skin Disease | Bangladesh"
+  },
+  {
+   "id": "img04144",
+   "label": "LSD",
+   "words": "free | from | Lumpy | Skin | Diseaset"
+  },
+  {
+   "id": "img02780",
+   "label": "LSD",
+   "words": "An Incidence of | Lumpy Skin | Disease In 20 Days | Old Cow Calf"
+  },
+  {
+   "id": "img02962",
+   "label": "LSD",
+   "words": "The CEQ Story | OVER 67,000 CATTLE DIED SO FAR DUE | To LUMPY SKIN DISEASE IN INDIA: GOVERNMENT"
+  },
+  {
+   "id": "img02612",
+   "label": "LSD",
+   "words": "Skin | Disease | Lumpy"
+  },
+  {
+   "id": "img00744",
+   "label": "FMD",
+   "words": "european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00712",
+   "label": "FMD",
+   "words": "'fnd | european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00713",
+   "label": "FMD",
+   "words": "foot-and mouth dlsease"
+  },
+  {
+   "id": "img00714",
+   "label": "FMD",
+   "words": "e fmd | european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00724",
+   "label": "FMD",
+   "words": "european commission forthe | control of foot-and-mouth"
+  },
+  {
+   "id": "img00739",
+   "label": "FMD",
+   "words": "eafid | european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00333",
+   "label": "FMD",
+   "words": "european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00732",
+   "label": "FMD",
+   "words": "eafmd | european commission for the | control of foot-and touth disease"
+  },
+  {
+   "id": "img00342",
+   "label": "FMD",
+   "words": "european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00741",
+   "label": "FMD",
+   "words": "efmd | european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00373",
+   "label": "FMD",
+   "words": "efid | european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00711",
+   "label": "FMD",
+   "words": "e fmd | european commission for the | control of footand-mouth disease"
+  },
+  {
+   "id": "img00705",
+   "label": "FMD",
+   "words": "e fmd | european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00362",
+   "label": "FMD",
+   "words": "european commission for the | control of foot-and-mouth disease:"
+  },
+  {
+   "id": "img00738",
+   "label": "FMD",
+   "words": "european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00354",
+   "label": "FMD",
+   "words": "european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00716",
+   "label": "FMD",
+   "words": "eafmd | european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00358",
+   "label": "FMD",
+   "words": "e fmd | european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00733",
+   "label": "FMD",
+   "words": "fnd | european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "img00707",
+   "label": "FMD",
+   "words": "european commission for the | control of foot-and-mouth disease"
+  },
+  {
+   "id": "x00255",
+   "label": "Healthy",
+   "words": "to keep | cows healthy? | How"
+  },
+  {
+   "id": "x00302",
+   "label": "Healthy",
+   "words": "HAPPY AND | HEALTHY cOWS"
+  },
+  {
+   "id": "x00332",
+   "label": "Healthy",
+   "words": "Maintaining | Appetite for | Healthy Cattle | Barn Tall"
+  },
+  {
+   "id": "x00389",
+   "label": "Healthy",
+   "words": "HealthyLife programme | dolry cow"
+  },
+  {
+   "id": "x00405",
+   "label": "Healthy",
+   "words": "Dairy farmers keep their cOWS | healthy by making sure they have | Healthy cows produce healthy milk;"
+  },
+  {
+   "id": "x00463",
+   "label": "Healthy",
+   "words": "A healthy cow | on its side is | not immobilized; it can rise whenever it | chcoses"
+  },
+  {
+   "id": "x00477",
+   "label": "Healthy",
+   "words": "A Healthy | Thriving Calf | Profitable | Calf:"
+  },
+  {
+   "id": "x00954",
+   "label": "LSD",
+   "words": "Lumpy Skin disease | hits cOwS in Rajasthan"
+  },
+  {
+   "id": "x00981",
+   "label": "LSD",
+   "words": "ForumIAS | Lumpy skin | disease in | cattle worries | livestock farmers"
+  },
+  {
+   "id": "x00986",
+   "label": "LSD",
+   "words": "TO | LATEST NEWS | LUMpy SKIN | DISEASE"
+  },
+  {
+   "id": "x01011",
+   "label": "LSD",
+   "words": "Lumpy skin disease can Iead | to big economic losses for cattle fanners"
+  },
+  {
+   "id": "x01580",
+   "label": "LSD",
+   "words": "FOOT AND Mouth | DISEASE (FMDI | Cattle"
+  },
+  {
+   "id": "x02156",
+   "label": "FMD",
+   "words": "e fmd"
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "photos": 5472,
+ "project": 1555,
+ "new": 3917,
+ "copy_groups_with_two_photos": 0,
+ "split_groups": 4809,
+ "split_groups_with_one_photo": 4520,
+ "largest_split_group": 97,
+ "photos_in_groups_over_20": 231,
+ "split_groups_with_two_class_names": 15,
+ "dropped": 484,
+ "left": 4988,
+ "dropped_per_reason": {
+  "video frame, no class": 256,
+  "not a real photo": 155,
+  "stretched strip after the fix": 48,
+  "cut-out on a plain background": 23,
+  "black corners, the fix would keep under half": 2
+ },
+ "left_per_class": {
+  "LSD": 2121,
+  "Healthy": 2117,
+  "FMD": 750
+ },
+ "left_per_source_and_class": {
+  "cows_fmd": {
+   "FMD": 1,
+   "Healthy": 592,
+   "LSD": 451
+  },
+  "internal": {
+   "FMD": 414,
+   "Healthy": 495,
+   "LSD": 549
+  },
+  "lumpy_unbal": {
+   "FMD": 0,
+   "Healthy": 0,
+   "LSD": 527
+  },
+  "mendeley_field": {
+   "FMD": 236,
+   "Healthy": 939,
+   "LSD": 459
+  },
+  "mendeley_lumpy": {
+   "FMD": 0,
+   "Healthy": 0,
+   "LSD": 2
+  },
+  "rf_fmd_moaz": {
+   "FMD": 6,
+   "Healthy": 0,
+   "LSD": 0
+  },
+  "rf_lsdv": {
+   "FMD": 0,
+   "Healthy": 2,
+   "LSD": 133
+  },
+  "zenodo_fmd": {
+   "FMD": 93,
+   "Healthy": 89,
+   "LSD": 0
+  }
+ },
+ "borderline_pairs": 631,
+ "borderline_pairs_both_in_list": 631,
+ "borderline_pairs_in_two_split_groups": 0,
+ "frozen": {
+  "version": "v1",
+  "date": "2026-12-11",
+  "photos_left": 4988,
+  "note": "photo list of the dataset stage; change it only with a new version"
+ }
+}

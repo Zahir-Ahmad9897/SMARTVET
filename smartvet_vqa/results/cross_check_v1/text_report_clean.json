@@ -1,0 +1,152 @@
+{
+ "photos": 4839,
+ "with_text": 0,
+ "with_class_word": 0,
+ "per_class": [
+  {
+   "label": "FMD",
+   "photos": 721,
+   "with_text": 0,
+   "class_word": 0,
+   "text_frac_mean": 0.0,
+   "share_with_text": 0.0
+  },
+  {
+   "label": "Healthy",
+   "photos": 2044,
+   "with_text": 0,
+   "class_word": 0,
+   "text_frac_mean": 0.0,
+   "share_with_text": 0.0
+  },
+  {
+   "label": "LSD",
+   "photos": 2074,
+   "with_text": 0,
+   "class_word": 0,
+   "text_frac_mean": 0.0,
+   "share_with_text": 0.0
+  }
+ ],
+ "per_source_and_class": [
+  {
+   "source": "cows_fmd",
+   "label": "FMD",
+   "photos": 1,
+   "with_text": 0,
+   "class_word": 0
+  },
+  {
+   "source": "cows_fmd",
+   "label": "Healthy",
+   "photos": 551,
+   "with_text": 0,
+   "class_word": 0
+  },
+  {
+   "source": "cows_fmd",
+   "label": "LSD",
+   "photos": 440,
+   "with_text": 0,
+   "class_word": 0
+  },
+  {
+   "source": "internal",
+   "label": "FMD",
+   "photos": 387,
+   "with_text": 0,
+   "class_word": 0
+  },
+  {
+   "source": "internal",
+   "label": "Healthy",
+   "photos": 468,
+   "with_text": 0,
+   "class_word": 0
+  },
+  {
+   "source": "internal",
+   "label": "LSD",
+   "photos": 531,
+   "with_text": 0,
+   "class_word": 0
+  },
+  {
+   "source": "lumpy_unbal",
+   "label": "LSD",
+   "photos": 510,
+   "with_text": 0,
+   "class_word": 0
+  },
+  {
+   "source": "mendeley_field",
+   "label": "FMD",
+   "photos": 236,
+   "with_text": 0,
+   "class_word": 0
+  },
+  {
+   "source": "mendeley_field",
+   "label": "Healthy",
+   "photos": 934,
+   "with_text": 0,
+   "class_word": 0
+  },
+  {
+   "source": "mendeley_field",
+   "label": "LSD",
+   "photos": 458,
+   "with_text": 0,
+   "class_word": 0
+  },
+  {
+   "source": "mendeley_lumpy",
+   "label": "LSD",
+   "photos": 2,
+   "with_text": 0,
+   "class_word": 0
+  },
+  {
+   "source": "rf_fmd_moaz",
+   "label": "FMD",
+   "photos": 6,
+   "with_text": 0,
+   "class_word": 0
+  },
+  {
+   "source": "rf_lsdv",
+   "label": "Healthy",
+   "photos": 2,
+   "with_text": 0,
+   "class_word": 0
+  },
+  {
+   "source": "rf_lsdv",
+   "label": "LSD",
+   "photos": 133,
+   "with_text": 0,
+   "class_word": 0
+  },
+  {
+   "source": "zenodo_fmd",
+   "label": "FMD",
+   "photos": 91,
+   "with_text": 0,
+   "class_word": 0
+  },
+  {
+   "source": "zenodo_fmd",
+   "label": "Healthy",
+   "photos": 89,
+   "with_text": 0,
+   "class_word": 0
+  }
+ ],
+ "shortcut_test": {
+  "model": "logistic regression on has_text, text_frac, n_boxes, class_word, blurred",
+  "cv": "5-fold grouped by split_group, seed 42",
+  "balanced_accuracy": 0.3339,
+  "chance": 0.3333
+ },
+ "class_words_seen": []
+}

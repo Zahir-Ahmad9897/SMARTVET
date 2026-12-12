@@ -1,0 +1,13 @@
+id,source,label,words,student,boxes,blur_area,final
+img00205,internal,FMD,PLadc,keep,"[[0.64, 0.7, 1.0, 1.0]]",0.108,"keep, blur"
+img00356,internal,FMD,eofd,drop,,0.0,drop
+img02576,internal,LSD,damy,drop,,0.0,drop
+img02803,internal,LSD,H8 T,drop,,0.0,drop
+img04129,internal,LSD,suttersteck,drop,,0.0,drop
+img04167,internal,LSD,SUBSCRIBE,keep,"[[0.36, 0.86, 0.76, 1.0], [0.92, 0.0, 1.0, 0.09]]",0.0632,"keep, blur"
+x00216,cows_fmd,Healthy,Gupta Dairy Farm 9034455583,drop,,0.0,drop
+x00241,cows_fmd,Healthy,NedaP,drop,,0.0,drop
+x00433,cows_fmd,Healthy,Besh,drop,,0.0,drop
+x00441,cows_fmd,Healthy,Jam],drop,,0.0,drop
+x00521,cows_fmd,Healthy,1125148421,drop,,0.0,drop
+x01095,cows_fmd,LSD,dh,keep,"[[0.0, 0.0, 0.32, 1.0]]",0.32,drop (blur over 30%)

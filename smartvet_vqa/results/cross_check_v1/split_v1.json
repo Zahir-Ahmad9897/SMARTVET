@@ -1,0 +1,102 @@
+{
+ "version": "v1",
+ "date": "2026-12-11",
+ "photos": 4988,
+ "seed": 42,
+ "rule": "StratifiedGroupKFold 10 folds on label|source, groups = split_group (sim >= 0.90); fold 0 test, fold 1 val; groups over 30 photos forced to train",
+ "per_split": {
+  "train": 4022,
+  "test": 488,
+  "val": 478
+ },
+ "per_split_and_class": {
+  "test": {
+   "FMD": 76,
+   "Healthy": 199,
+   "LSD": 213
+  },
+  "train": {
+   "FMD": 605,
+   "Healthy": 1726,
+   "LSD": 1691
+  },
+  "val": {
+   "FMD": 69,
+   "Healthy": 192,
+   "LSD": 217
+  }
+ },
+ "class_share_per_split": {
+  "test": {
+   "FMD": 0.156,
+   "Healthy": 0.408,
+   "LSD": 0.436
+  },
+  "train": {
+   "FMD": 0.15,
+   "Healthy": 0.429,
+   "LSD": 0.42
+  },
+  "val": {
+   "FMD": 0.144,
+   "Healthy": 0.402,
+   "LSD": 0.454
+  }
+ },
+ "per_split_and_source": {
+  "test": {
+   "cows_fmd": 101,
+   "internal": 145,
+   "lumpy_unbal": 54,
+   "mendeley_field": 157,
+   "mendeley_lumpy": 0,
+   "rf_fmd_moaz": 0,
+   "rf_lsdv": 13,
+   "zenodo_fmd": 18
+  },
+  "train": {
+   "cows_fmd": 842,
+   "internal": 1174,
+   "lumpy_unbal": 420,
+   "mendeley_field": 1325,
+   "mendeley_lumpy": 2,
+   "rf_fmd_moaz": 6,
+   "rf_lsdv": 107,
+   "zenodo_fmd": 146
+  },
+  "val": {
+   "cows_fmd": 101,
+   "internal": 139,
+   "lumpy_unbal": 53,
+   "mendeley_field": 152,
+   "mendeley_lumpy": 0,
+   "rf_fmd_moaz": 0,
+   "rf_lsdv": 15,
+   "zenodo_fmd": 18
+  }
+ },
+ "groups_forced_to_train": {
+  "g:x00692": 97,
+  "g:img00761": 33
+ },
+ "groups_per_split": {
+  "test": 448,
+  "train": 3606,
+  "val": 449
+ },
+ "mixed_label_groups": {
+  "groups": 15,
+  "photos": 69,
+  "per_split": {
+   "train": 59,
+   "test": 6,
+   "val": 4
+  }
+ },
+ "fixed_photos_per_split": {
+  "train": 197,
+  "test": 27,
+  "val": 24
+ },
+ "note": "Class names UNVERIFIED (folder names). The test part is not vet-checked yet (gate 1.5). New split: it does not match the old split of cattle-lsd-fmd-vqa."
+}

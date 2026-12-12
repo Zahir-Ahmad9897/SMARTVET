@@ -1,0 +1,169 @@
+id,reason,source,class
+x00192,student: drawing page,cows_fmd,healthy
+x00159,student: drawing page,cows_fmd,healthy
+img01421,student: drawing page,internal,Healthy
+img01856,student: drawing page,internal,Healthy
+img02416,student: drawing page,internal,Healthy
+x00031,student: drawing page,cows_fmd,healthy
+x00126,student: drawing page,cows_fmd,healthy
+img01236,student: drawing page,internal,Healthy
+x01365,student: drawing page,lumpy_unbal,lumpy
+x00039,student: drawing page,cows_fmd,healthy
+x02090,student: drawing page,zenodo_fmd,1
+x01855,student: drawing page,lumpy_unbal,lumpy
+x00030,student: drawing page,cows_fmd,healthy
+x01969,student: drawing page,zenodo_fmd,0
+img02667,student: drawing page,internal,LSD
+x01407,student: drawing page,lumpy_unbal,lumpy
+img02756,student: drawing page,internal,LSD
+x01988,student: drawing page,zenodo_fmd,0
+img01041,student: drawing page,internal,Healthy
+x02013,student: drawing page,zenodo_fmd,0
+x01520,student: drawing page,lumpy_unbal,lumpy
+x01642,student: drawing page,lumpy_unbal,lumpy
+img01110,student: drawing page,internal,Healthy
+x02016,student: drawing page,zenodo_fmd,0
+x00014,student: drawing page + student: pair check,cows_fmd,healthy
+x02155,student: drawing page,zenodo_fmd,1
+x01998,student: drawing page,zenodo_fmd,0
+x01924,student: drawing page,lumpy_unbal,lumpy
+x00320,student: drawing page,cows_fmd,healthy
+rf_lsdv_00084,student: drawing page,rf_lsdv,mixed
+x01915,student: drawing page,lumpy_unbal,lumpy
+x01756,student: drawing page,lumpy_unbal,lumpy
+x01413,student: drawing page,lumpy_unbal,lumpy
+x02094,student: drawing page,zenodo_fmd,1
+x01628,student: drawing page,lumpy_unbal,lumpy
+rf_lsdv_00040,student: drawing page,rf_lsdv,mixed
+x02027,student: drawing page,zenodo_fmd,0
+x01834,student: drawing page,lumpy_unbal,lumpy
+img00819,student: drawing page,internal,Healthy
+x00425,student: drawing page,cows_fmd,healthy
+img01988,student: drawing page,internal,Healthy
+img02534,student: drawing page,internal,Healthy
+x02109,student: drawing page,zenodo_fmd,1
+x01577,student: drawing page,lumpy_unbal,lumpy
+x01498,student: drawing page,lumpy_unbal,lumpy
+img02737,student: drawing page + student: pair check,internal,LSD
+img03821,student: drawing page,internal,LSD
+img00936,student: drawing page,internal,Healthy
+x02044,student: drawing page,zenodo_fmd,0
+img02003,student: drawing page,internal,Healthy
+img02549,student: drawing page,internal,Healthy
+x00244,student: drawing page,cows_fmd,healthy
+img02874,student: drawing page,internal,LSD
+img02824,student: drawing page,internal,LSD
+img00763,student: drawing page,internal,Healthy
+x00435,student: drawing page,cows_fmd,healthy
+x02015,student: drawing page,zenodo_fmd,0
+img01763,student: drawing page,internal,Healthy
+img02323,student: drawing page,internal,Healthy
+x01904,student: drawing page,lumpy_unbal,lumpy
+rf_lsdv_00081,student: drawing page,rf_lsdv,mixed
+x01554,student: drawing page,lumpy_unbal,lumpy
+x02022,student: drawing page,zenodo_fmd,0
+x01995,student: drawing page,zenodo_fmd,0
+img02565,student: drawing page + student: pair check,internal,LSD
+img01655,student: drawing page,internal,Healthy
+img02247,student: drawing page,internal,Healthy
+img01919,student: drawing page,internal,Healthy
+img02465,student: drawing page,internal,Healthy
+x00339,student: drawing page,cows_fmd,healthy
+img01854,student: drawing page,internal,Healthy
+img02414,student: drawing page,internal,Healthy
+img00826,student: drawing page,internal,Healthy
+x02120,student: drawing page,zenodo_fmd,1
+x00447,student: drawing page,cows_fmd,healthy
+img02768,student: drawing page,internal,LSD
+rf_lsdv_00093,student: drawing page,rf_lsdv,mixed
+img04103,student: drawing page,internal,LSD
+x01356,student: drawing page + student: pair check,lumpy_unbal,lumpy
+x01927,student: drawing page,lumpy_unbal,lumpy
+x01038,student: drawing page,cows_fmd,lumpy
+x01513,student: drawing page,lumpy_unbal,lumpy
+img01417,student: drawing page,internal,Healthy
+rf_lsdv_00359,student: drawing page,rf_lsdv,mixed
+x01237,student: drawing page,cows_fmd,lumpy
+x01384,student: drawing page,lumpy_unbal,lumpy
+x00334,student: drawing page,cows_fmd,healthy
+x02102,student: drawing page,zenodo_fmd,1
+img02766,student: drawing page,internal,LSD
+img04056,student: drawing page + student: pair check,internal,LSD
+x00459,student: drawing page,cows_fmd,healthy
+img03607,student: drawing page,internal,LSD
+img00761,student: pair check,internal,Healthy
+img00837,student: pair check,internal,Healthy
+img00985,student: pair check,internal,Healthy
+img01008,student: pair check,internal,Healthy
+img01027,student: pair check,internal,Healthy
+img01044,student: pair check,internal,Healthy
+x00010,student: pair check,cows_fmd,healthy
+x00028,student: pair check + Claude eye: not a photo,cows_fmd,healthy
+x00156,student: pair check,cows_fmd,healthy
+x00170,student: pair check,cows_fmd,healthy
+x00194,student: pair check + Claude eye: not a photo,cows_fmd,healthy
+x01071,student: pair check,cows_fmd,lumpy
+x00474,Claude eye: not a photo,cows_fmd,healthy
+x00051,Claude eye: not a photo,cows_fmd,healthy
+x01497,Claude eye: not a photo,lumpy_unbal,lumpy
+img01987,Claude eye: not a photo,internal,Healthy
+img02533,Claude eye: not a photo,internal,Healthy
+x01412,Claude eye: not a photo,lumpy_unbal,lumpy
+img02366,Claude eye: not a photo,internal,Healthy
+x00659,Claude eye: not a photo,cows_fmd,healthy
+img02649,Claude eye: not a photo,internal,LSD
+x01519,Claude eye: not a photo,lumpy_unbal,lumpy
+img00794,Claude eye: not a photo,internal,Healthy
+x00040,Claude eye: not a photo,cows_fmd,healthy
+img02650,Claude eye: not a photo,internal,LSD
+x00381,Claude eye: not a photo,cows_fmd,healthy
+x00167,Claude eye: not a photo,cows_fmd,healthy
+x01421,Claude eye: not a photo,lumpy_unbal,lumpy
+x01467,Claude eye: not a photo,lumpy_unbal,lumpy
+img01941,Claude eye: not a photo,internal,Healthy
+img02487,Claude eye: not a photo,internal,Healthy
+x01781,Claude eye: not a photo,lumpy_unbal,lumpy
+img00790,Claude eye: not a photo,internal,Healthy
+x00175,Claude eye: not a photo,cows_fmd,healthy
+x01909,Claude eye: not a photo,lumpy_unbal,lumpy
+x00466,Claude eye: not a photo,cows_fmd,healthy
+x00246,Claude eye: not a photo,cows_fmd,healthy
+img02877,Claude eye: not a photo,internal,LSD
+img01342,Claude eye: not a photo,internal,Healthy
+img02905,Claude eye: not a photo,internal,LSD
+x01516,Claude eye: not a photo,lumpy_unbal,lumpy
+x01424,Claude eye: not a photo,lumpy_unbal,lumpy
+x00252,Claude eye: not a photo,cows_fmd,healthy
+img01954,Claude eye: not a photo,internal,Healthy
+img02500,Claude eye: not a photo,internal,Healthy
+x01475,Claude eye: not a photo,lumpy_unbal,lumpy
+img02843,Claude eye: not a photo,internal,LSD
+x01775,Claude eye: not a photo,lumpy_unbal,lumpy
+x00352,Claude eye: not a photo,cows_fmd,healthy
+x00436,Claude eye: not a photo,cows_fmd,healthy
+x00108,Claude eye: not a photo,cows_fmd,healthy
+x00307,Claude eye: not a photo,cows_fmd,healthy
+img02916,Claude eye: not a photo,internal,LSD
+x02097,Claude eye: not a photo,zenodo_fmd,1
+x01444,Claude eye: not a photo,lumpy_unbal,lumpy
+x02104,Claude eye: not a photo,zenodo_fmd,1
+img00989,Claude eye: not a photo,internal,Healthy
+x02010,Claude eye: not a photo,zenodo_fmd,0
+x01674,Claude eye: not a photo,lumpy_unbal,lumpy
+x01709,Claude eye: not a photo,lumpy_unbal,lumpy
+x01876,Claude eye: not a photo,lumpy_unbal,lumpy
+img00893,Claude eye: not a photo,internal,Healthy
+x01474,Claude eye: not a photo,lumpy_unbal,lumpy
+img01529,Claude eye: not a photo,internal,Healthy
+rf_lsdv_00054,Claude eye: not a photo,rf_lsdv,mixed
+img00753,Claude eye: not a photo,internal,Healthy
+x01640,Claude eye: not a photo,lumpy_unbal,lumpy
+x01385,Claude eye: not a photo,lumpy_unbal,lumpy
+x00333,Claude eye: not a photo,cows_fmd,healthy
+x02050,Claude eye: not a photo,zenodo_fmd,0
+x02031,Claude eye: not a photo,zenodo_fmd,0
+img01834,Claude eye: not a photo,internal,Healthy
+img02394,Claude eye: not a photo,internal,Healthy
+x02059,Claude eye: not a photo,zenodo_fmd,0
+x00013,Claude eye: not a photo,cows_fmd,healthy
+x01023,Claude eye: not a photo,cows_fmd,lumpy

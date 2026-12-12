@@ -1,0 +1,383 @@
+id,action,black_corners,grey,w,h,angle,x0,y0,x1,y1,solid,kept,black_corners_after,grey_after,why,source,label,drop
+img00576,turned upright and cut,4,0.0005,300,300,-19.75,49,151,334,227,0.865,0.835,0,0.0019,black corners,internal,FMD,
+img00271,turned upright and cut,4,0.002,256,256,-8.0,42,66,261,228,0.847,0.85,0,0.0031,black corners,internal,FMD,
+img00130,cut,0,0.3664,640,640,0.0,4,4,636,398,0.93,0.962,0,0.0031,grey block,internal,FMD,
+img00144,cut,3,0.0006,640,640,0.0,68,30,508,420,0.713,0.549,0,0.0011,black corners,internal,FMD,
+img00527,cut,4,0.0,300,300,0.0,35,44,270,264,0.982,0.663,0,0.0,black corners,internal,FMD,
+img00428,cut,4,0.0001,300,300,0.0,106,11,183,262,0.725,0.802,0,0.0,black corners,internal,FMD,
+img00200,cut,4,0.0003,640,800,0.0,138,35,555,640,0.864,0.584,0,0.0001,black corners,internal,FMD,
+img00592,cut,4,0.0001,300,300,0.0,43,41,259,258,0.711,0.628,0,0.0001,black corners,internal,FMD,
+img00624,cut,4,0.0019,300,300,0.0,34,36,266,266,0.944,0.677,0,0.0004,black corners,internal,FMD,
+img00476,cut,4,0.0043,300,300,0.0,22,23,278,277,0.986,0.777,0,0.0051,black corners,internal,FMD,
+img00622,cut,4,0.0004,300,300,0.0,39,44,261,257,0.99,0.625,0,0.0007,black corners,internal,FMD,
+img00588,cut,4,0.0002,300,300,0.0,43,41,259,257,0.711,0.619,0,0.0001,black corners,internal,FMD,
+img00522,turned upright and cut,4,0.0005,300,300,-10.0,139,42,221,318,0.931,0.791,0,0.0012,black corners,internal,FMD,
+img00688,turned upright and cut,4,0.0,300,300,-29.75,177,68,246,343,0.876,0.881,0,0.0,black corners,internal,FMD,
+img00066,cut,3,0.0001,640,800,0.0,48,5,435,525,0.739,0.649,0,0.0,black corners,internal,FMD,
+img00540,turned upright and cut,4,0.0003,300,300,-32.75,99,103,320,285,0.674,0.659,0,0.0007,black corners,internal,FMD,
+img00016,cut,4,0.0,300,300,0.0,22,23,278,276,0.986,0.775,0,0.0,black corners,internal,FMD,
+img00578,turned upright and cut,4,0.0003,300,300,-19.75,150,73,254,330,0.941,0.788,0,0.0005,black corners,internal,FMD,
+img00687,turned upright and cut,4,0.0002,300,300,-30.0,147,74,275,343,0.969,0.869,0,0.0001,black corners,internal,FMD,
+img00681,cut,4,0.0044,300,300,0.0,34,34,266,266,0.985,0.679,0,0.0056,black corners,internal,FMD,
+img00014,cut,4,0.0019,300,300,0.0,22,23,278,277,0.986,0.778,0,0.0011,black corners,internal,FMD,
+img00597,cut,4,0.0014,300,300,0.0,34,34,266,265,0.986,0.678,0,0.002,black corners,internal,FMD,
+img00026,cut,3,0.0018,300,300,0.0,23,22,277,276,0.919,0.789,0,0.0017,black corners,internal,FMD,
+img00017,cut,4,0.0001,300,300,0.0,22,23,278,277,0.986,0.778,0,0.0001,black corners,internal,FMD,
+img00600,turned upright and cut,4,0.0001,300,300,-20.5,80,75,230,310,0.923,0.697,0,0.0,black corners,internal,FMD,
+img00690,turned upright and cut,4,0.0045,300,300,-30.0,138,80,285,338,0.895,0.851,0,0.0097,black corners,internal,FMD,
+img00006,cut,4,0.003,300,300,0.0,22,23,278,277,0.963,0.778,0,0.003,black corners,internal,FMD,
+img00248,turned upright and cut,4,0.0008,256,256,-26.0,79,111,279,241,0.801,0.734,0,0.0012,black corners,internal,FMD,
+img00601,cut,4,0.0001,300,300,0.0,45,39,257,255,0.72,0.613,0,0.0001,black corners,internal,FMD,
+img00685,turned upright and cut,4,0.0005,300,300,-29.5,163,83,269,349,0.814,0.825,0,0.0003,black corners,internal,FMD,
+img00673,cut,4,0.0006,300,300,0.0,40,83,262,256,0.813,0.586,1,0.001,black corners,internal,FMD,
+img00503,turned upright and cut,4,0.0012,300,300,-9.75,33,139,316,221,0.879,0.888,0,0.0035,black corners,internal,FMD,
+img00621,cut,4,0.0,300,300,0.0,42,41,258,259,0.944,0.629,0,0.0,black corners,internal,FMD,
+img00273,cut,4,0.0021,640,800,0.0,5,140,580,652,0.872,0.887,0,0.0032,black corners,internal,FMD,
+img00569,turned upright and cut,4,0.0007,300,300,-23.75,79,99,308,308,0.902,0.659,0,0.0015,black corners,internal,FMD,
+img00470,cut,3,0.0001,300,300,0.0,35,20,277,276,0.973,0.75,0,0.0,black corners,internal,FMD,
+img00493,cut,4,0.0002,300,300,0.0,23,23,278,277,0.759,0.782,0,0.0002,black corners,internal,FMD,
+img00270,turned upright and cut,4,0.0018,256,256,12.75,42,72,260,232,0.858,0.843,0,0.0034,black corners,internal,FMD,
+img00311,cut,4,0.0,256,256,0.0,20,19,236,236,0.953,0.772,0,0.0,black corners,internal,FMD,
+img00009,cut,3,0.0001,300,300,0.0,22,23,278,277,0.986,0.777,0,0.0,black corners,internal,FMD,
+img00238,cut,4,0.0001,256,256,0.0,2,57,250,209,0.99,0.886,0,0.0001,black corners,internal,FMD,
+img00452,cut,4,0.0127,300,300,0.0,22,23,278,277,0.938,0.778,0,0.0166,black corners,internal,FMD,
+img00091,cut,3,0.0,640,800,0.0,75,35,557,585,0.948,0.633,0,0.0,black corners,internal,FMD,
+img00672,cut,4,0.0014,300,300,0.0,40,43,257,259,0.93,0.627,0,0.0014,black corners,internal,FMD,
+img00604,cut,4,0.0002,300,300,0.0,40,111,262,256,0.829,0.54,0,0.0003,black corners,internal,FMD,
+img00545,cut,4,0.0,300,300,0.0,41,41,259,258,0.991,0.625,0,0.0,black corners,internal,FMD,
+img00274,turned upright and cut,4,0.0,256,256,7.75,30,53,260,237,0.893,0.893,0,0.0,black corners,internal,FMD,
+img00602,cut,4,0.0,300,300,0.0,42,42,258,259,0.988,0.625,0,0.0,black corners,internal,FMD,
+img00023,cut,4,0.0005,300,300,0.0,25,24,278,277,0.899,0.77,0,0.0007,black corners,internal,FMD,
+img00448,cut,4,0.0009,300,300,0.0,22,23,278,277,0.987,0.778,0,0.0007,black corners,internal,FMD,
+img00487,cut,4,0.0002,300,300,0.0,22,23,278,277,0.986,0.778,0,0.0003,black corners,internal,FMD,
+img00511,turned upright and cut,4,0.0004,300,300,-12.5,57,122,303,304,0.666,0.679,0,0.0006,black corners,internal,FMD,
+img00430,cut,4,0.0,300,300,0.0,109,14,179,288,0.879,0.906,0,0.0,black corners,internal,FMD,
+img00058,cut,3,0.0001,300,300,0.0,22,23,278,277,0.986,0.778,0,0.0001,black corners,internal,FMD,
+img00521,turned upright and cut,4,0.0009,300,300,-10.0,133,29,202,317,0.966,0.889,0,0.0035,black corners,internal,FMD,
+img00679,cut,4,0.0054,300,300,0.0,41,42,258,258,0.993,0.622,0,0.0082,black corners,internal,FMD,
+img00289,cut,4,0.0,256,256,0.0,45,23,231,231,0.957,0.675,0,0.0,black corners,internal,FMD,
+img00254,turned upright and cut,4,0.002,256,256,11.5,31,110,271,194,0.937,0.879,0,0.0044,black corners,internal,FMD,
+img00582,turned upright and cut,4,0.0,300,300,-20.0,164,55,234,331,0.876,0.898,0,0.0,black corners,internal,FMD,
+img00325,cut,4,0.0001,256,256,0.0,150,81,254,172,0.871,0.687,0,0.0001,black corners,internal,FMD,
+img00025,cut,4,0.0002,300,300,0.0,25,13,216,240,0.806,0.585,1,0.0003,black corners,internal,FMD,
+img00318,turned upright and cut,4,0.0009,256,256,8.75,32,53,259,237,0.984,0.891,0,0.0008,black corners,internal,FMD,
+img00652,cut,4,0.0009,300,300,0.0,42,42,258,259,0.992,0.621,0,0.0004,black corners,internal,FMD,
+img00474,cut,4,0.0002,300,300,0.0,22,33,280,277,0.983,0.758,0,0.0002,black corners,internal,FMD,
+img00647,turned upright and cut,4,0.0002,300,300,-9.75,56,111,312,217,0.945,0.803,0,0.0003,black corners,internal,FMD,
+img00490,cut,4,0.0002,300,300,0.0,8,120,295,192,0.967,0.888,0,0.0004,black corners,internal,FMD,
+img00303,turned upright and cut,4,0.0005,256,256,12.0,37,85,228,220,0.832,0.774,0,0.0008,black corners,internal,FMD,
+img00313,cut,4,0.0,640,800,0.0,8,160,635,435,0.863,0.685,0,0.0,black corners,internal,FMD,
+img00657,cut,4,0.0002,300,300,0.0,41,42,258,257,0.973,0.621,0,0.0006,black corners,internal,FMD,
+img00307,cut,4,0.0005,640,800,0.0,5,80,635,717,0.969,0.968,0,0.0005,black corners,internal,FMD,
+img00684,turned upright and cut,4,0.0003,300,300,-29.75,64,163,348,235,0.968,0.881,0,0.0006,black corners,internal,FMD,
+img00646,cut,4,0.0058,300,300,0.0,34,35,266,265,0.99,0.679,0,0.0077,black corners,internal,FMD,
+img00272,turned upright and cut,4,0.0021,256,256,5.75,38,62,260,223,0.866,0.858,0,0.0035,black corners,internal,FMD,
+img00639,cut,4,0.0002,300,300,0.0,89,18,260,267,0.805,0.604,0,0.0003,black corners,internal,FMD,
+img00471,cut,4,0.0001,300,300,0.0,43,19,277,209,0.813,0.6,1,0.0002,black corners,internal,FMD,
+img00489,cut,4,0.0001,300,300,0.0,14,87,287,225,0.977,0.886,0,0.0002,black corners,internal,FMD,
+img00583,turned upright and cut,4,0.0004,300,300,-20.25,158,52,240,308,0.887,0.811,0,0.002,black corners,internal,FMD,
+img00269,turned upright and cut,4,0.0012,256,256,-9.0,34,55,260,238,0.991,0.877,0,0.0014,black corners,internal,FMD,
+img00556,cut,4,0.0001,300,300,0.0,36,69,273,249,0.803,0.63,0,0.0002,black corners,internal,FMD,
+img00610,turned upright and cut,4,0.0007,300,300,-10.75,70,58,292,291,0.827,0.743,0,0.001,black corners,internal,FMD,
+img00316,cut,4,0.0026,640,800,0.0,5,108,635,690,0.979,0.967,0,0.0034,black corners,internal,FMD,
+img00229,cut,4,0.0,256,256,0.0,2,57,254,200,0.978,0.934,0,0.0,black corners,internal,FMD,
+img00280,turned upright and cut,4,0.0006,256,256,-9.0,32,68,262,224,0.964,0.881,0,0.0012,black corners,internal,FMD,
+img00435,cut,4,0.0003,300,300,0.0,107,29,197,290,0.956,0.809,0,0.0009,black corners,internal,FMD,
+img00507,cut,3,0.0007,300,300,0.0,22,23,278,277,0.986,0.777,0,0.0005,black corners,internal,FMD,
+img00302,turned upright and cut,4,0.0003,256,256,-12.0,37,86,227,221,0.833,0.773,0,0.0009,black corners,internal,FMD,
+img00594,cut,4,0.0001,300,300,0.0,34,34,266,266,0.985,0.68,0,0.0001,black corners,internal,FMD,
+img00247,turned upright and cut,4,0.0006,256,256,15.0,50,100,254,229,0.795,0.738,1,0.0013,black corners,internal,FMD,
+img00586,turned upright and cut,4,0.0004,300,300,-20.0,145,57,232,319,0.927,0.797,0,0.0013,black corners,internal,FMD,
+img00509,cut,3,0.0009,300,300,0.0,22,23,278,277,0.986,0.777,0,0.001,black corners,internal,FMD,
+img00682,turned upright and cut,4,0.0,300,300,-30.0,77,130,340,269,0.971,0.857,0,0.0002,black corners,internal,FMD,
+img00609,cut,4,0.0037,300,300,0.0,41,42,259,258,0.991,0.623,0,0.0049,black corners,internal,FMD,
+img00611,cut,4,0.0007,300,300,0.0,40,43,260,258,0.991,0.625,0,0.0007,black corners,internal,FMD,
+img00552,cut,4,0.0057,300,300,0.0,38,57,267,253,0.918,0.604,0,0.0059,black corners,internal,FMD,
+img00078,cut,3,0.0,640,640,0.0,4,72,526,636,0.965,0.85,0,0.0,black corners,internal,FMD,
+img00297,cut,4,0.0002,640,800,0.0,8,88,635,707,0.994,0.959,0,0.0002,black corners,internal,FMD,
+img00664,cut,4,0.0002,300,300,0.0,41,42,259,258,0.988,0.623,0,0.0003,black corners,internal,FMD,
+img00266,turned upright and cut,4,0.0012,256,256,4.0,17,47,250,229,0.989,0.892,0,0.0015,black corners,internal,FMD,
+img00056,turned upright and cut,4,0.0009,300,300,9.5,30,146,319,214,0.971,0.883,0,0.0041,black corners,internal,FMD,
+img00614,cut,4,0.0007,300,300,0.0,42,42,259,258,0.992,0.621,0,0.0012,black corners,internal,FMD,
+img00533,cut,4,0.0007,300,300,0.0,41,42,259,258,0.992,0.623,0,0.0006,black corners,internal,FMD,
+img00661,cut,4,0.0003,300,300,0.0,43,46,258,257,0.798,0.667,0,0.0003,black corners,internal,FMD,
+img00292,turned upright and cut,4,0.0002,256,256,-6.0,32,62,260,219,0.91,0.855,0,0.0001,black corners,internal,FMD,
+img00405,turned upright and cut,4,0.0022,640,800,13.25,153,118,645,640,0.865,0.653,0,0.0033,black corners,internal,FMD,
+img00267,cut,4,0.0009,640,800,0.0,18,118,610,677,0.989,0.884,0,0.0009,black corners,internal,FMD,
+img00575,turned upright and cut,4,0.0001,300,300,-20.25,63,118,328,255,0.978,0.869,0,0.0002,black corners,internal,FMD,
+img00283,turned upright and cut,4,0.0002,640,800,-6.0,68,274,652,662,0.819,0.719,0,0.0006,black corners,internal,FMD,
+img00053,turned upright and cut,4,0.0006,300,300,9.5,82,139,317,219,0.899,0.746,0,0.0019,black corners,internal,FMD,
+img00517,turned upright and cut,4,0.0,300,300,-10.25,135,37,204,310,0.884,0.89,0,0.0,black corners,internal,FMD,
+img00605,cut,4,0.0002,300,300,0.0,41,42,258,258,0.72,0.629,0,0.0,black corners,internal,FMD,
+img00671,cut,4,0.0,300,300,0.0,41,41,259,258,0.99,0.625,0,0.0,black corners,internal,FMD,
+img00434,cut,4,0.0009,300,300,0.0,103,8,186,290,0.851,0.882,0,0.0034,black corners,internal,FMD,
+img00431,cut,4,0.0004,300,300,0.0,103,60,185,293,0.902,0.75,0,0.002,black corners,internal,FMD,
+img00132,cut,3,0.0003,640,640,0.0,32,94,526,636,0.987,0.767,0,0.0003,black corners,internal,FMD,
+img00301,cut,4,0.0003,256,256,0.0,2,62,204,195,0.84,0.793,0,0.0006,black corners,internal,FMD,
+img00514,turned upright and cut,4,0.0004,300,300,-9.75,111,31,217,293,0.948,0.818,0,0.0003,black corners,internal,FMD,
+img00314,turned upright and cut,4,0.0,256,256,14.5,45,143,278,230,0.852,0.644,0,0.0,black corners,internal,FMD,
+img00268,turned upright and cut,4,0.001,256,256,-2.5,12,44,256,226,0.994,0.929,0,0.0012,black corners,internal,FMD,
+img00251,cut,4,0.002,640,800,0.0,5,160,630,717,0.958,0.85,0,0.0024,black corners,internal,FMD,
+img00309,turned upright and cut,4,0.0004,256,256,14.5,52,56,260,259,0.949,0.818,0,0.0005,black corners,internal,FMD,
+img00515,turned upright and cut,4,0.0001,300,300,-10.25,132,34,207,288,0.732,0.799,0,0.0002,black corners,internal,FMD,
+img00683,turned upright and cut,4,0.0011,300,300,-30.75,65,163,349,240,0.865,0.841,0,0.0036,black corners,internal,FMD,
+img00256,turned upright and cut,4,0.0016,256,256,-15.0,37,116,276,201,0.937,0.886,0,0.0038,black corners,internal,FMD,
+img00678,cut,4,0.0,300,300,0.0,72,81,276,248,0.894,0.573,0,0.0,black corners,internal,FMD,
+img00536,cut,4,0.0009,300,300,0.0,42,42,259,258,0.992,0.621,0,0.0013,black corners,internal,FMD,
+img00049,turned upright and cut,4,0.0003,300,300,9.75,34,133,295,236,0.957,0.799,0,0.0004,black corners,internal,FMD,
+img00426,cut,4,0.0016,300,300,0.0,22,23,278,277,0.986,0.778,0,0.0013,black corners,internal,FMD,
+img00233,turned upright and cut,4,0.0001,256,256,-6.0,21,72,185,222,0.71,0.675,0,0.0003,black corners,internal,FMD,
+img00243,turned upright and cut,4,0.0003,256,256,14.0,52,52,260,251,0.681,0.77,0,0.0,black corners,internal,FMD,
+img00591,none: too little would stay,4,0.0003,300,300,0.0,49,116,235,272,0.843,0.493,4,0.0003,black corners,internal,FMD,
+img00686,turned upright and cut,4,0.0001,300,300,-30.0,173,91,247,348,0.736,0.795,0,0.0001,black corners,internal,FMD,
+img00651,cut,4,0.0051,300,300,0.0,34,34,266,266,0.985,0.68,0,0.0078,black corners,internal,FMD,
+img00057,turned upright and cut,4,0.0005,300,300,9.5,54,126,315,216,0.929,0.814,0,0.0016,black corners,internal,FMD,
+img00528,cut,4,0.0008,300,300,0.0,34,34,266,266,0.985,0.68,0,0.0008,black corners,internal,FMD,
+img00340,cut,3,0.0005,300,300,0.0,28,102,298,192,0.959,0.838,0,0.0015,black corners,internal,FMD,
+img00675,turned upright and cut,4,0.0007,300,300,-19.5,76,76,308,308,0.905,0.737,0,0.0011,black corners,internal,FMD,
+img00491,cut,4,0.0003,300,300,0.0,87,12,191,272,0.947,0.793,0,0.0003,black corners,internal,FMD,
+img00433,cut,4,0.0008,300,300,0.0,109,9,178,295,0.967,0.882,0,0.003,black corners,internal,FMD,
+img00255,turned upright and cut,4,0.0019,256,256,8.75,25,105,267,189,0.968,0.887,0,0.0044,black corners,internal,FMD,
+img00577,turned upright and cut,4,0.0002,300,300,-19.75,50,150,333,222,0.958,0.872,0,0.0006,black corners,internal,FMD,
+img00295,turned upright and cut,4,0.0002,256,256,14.0,46,76,266,236,0.904,0.849,0,0.0006,black corners,internal,FMD,
+img00655,cut,4,0.0001,300,300,0.0,42,42,258,258,0.993,0.62,0,0.0002,black corners,internal,FMD,
+img00074,cut,4,0.0001,640,800,0.0,165,28,570,550,0.803,0.688,0,0.0,black corners,internal,FMD,
+img00620,cut,4,0.0001,300,300,0.0,40,43,259,258,0.991,0.623,0,0.0002,black corners,internal,FMD,
+img00461,cut,4,0.0015,300,300,0.0,22,23,278,277,0.985,0.777,0,0.0014,black corners,internal,FMD,
+img00632,cut,4,0.0001,300,300,0.0,34,34,264,265,0.715,0.683,0,0.0,black corners,internal,FMD,
+img00649,turned upright and cut,4,0.0006,300,300,-10.25,39,135,299,221,0.933,0.787,0,0.0018,black corners,internal,FMD,
+img00510,turned upright and cut,4,0.0003,300,300,-10.0,29,144,317,216,0.96,0.888,0,0.0007,black corners,internal,FMD,
+img00324,cut,4,0.0001,640,800,0.0,363,260,635,532,0.875,0.68,0,0.0005,black corners,internal,FMD,
+img00623,cut,4,0.0,300,300,0.0,41,42,259,258,0.991,0.623,0,0.0,black corners,internal,FMD,
+img00315,cut,4,0.0005,640,800,0.0,5,138,632,615,0.928,0.89,0,0.0005,black corners,internal,FMD,
+img02006,cut,4,0.0002,640,640,0.0,48,68,582,560,0.985,0.719,0,0.0003,black corners,internal,Healthy,
+img01284,cut,3,0.0004,640,640,0.0,14,80,564,622,0.951,0.853,0,0.0005,black corners,internal,Healthy,
+img01447,turned upright and cut,4,0.0,256,256,-12.25,47,47,259,259,0.978,0.795,0,0.0,black corners,internal,Healthy,
+img01232,cut,3,0.0002,640,640,0.0,114,60,584,636,0.99,0.775,0,0.0003,black corners,internal,Healthy,
+img01450,cut,4,0.0001,256,256,0.0,31,22,226,234,0.979,0.712,0,0.0,black corners,internal,Healthy,
+img01186,cut,3,0.0,640,640,0.0,72,70,636,586,0.994,0.81,0,0.0,black corners,internal,Healthy,
+img01276,cut,4,0.0003,640,640,0.0,216,68,596,576,0.816,0.647,1,0.0005,black corners,internal,Healthy,
+img01449,cut,3,0.0012,256,256,0.0,8,31,249,225,0.981,0.876,0,0.0014,black corners,internal,Healthy,
+img01367,cut,4,0.0029,256,256,0.0,23,24,233,232,0.983,0.732,0,0.0038,black corners,internal,Healthy,
+img01332,cut,3,0.0001,640,640,0.0,78,6,588,572,0.926,0.799,0,0.0003,black corners,internal,Healthy,
+img01269,cut,4,0.0002,640,640,0.0,50,78,544,592,0.976,0.717,0,0.0003,black corners,internal,Healthy,
+img01051,cut,4,0.0001,300,300,0.0,41,44,259,259,0.914,0.952,0,0.0001,black corners,internal,Healthy,
+img01099,cut,4,0.0,300,300,0.0,2,40,298,260,0.991,0.969,0,0.0,black corners,internal,Healthy,
+img01301,cut,4,0.0001,256,256,0.0,24,24,234,233,0.967,0.737,0,0.0002,black corners,internal,Healthy,
+img01167,cut,3,0.0,640,640,0.0,80,40,600,564,0.983,0.75,0,0.0,black corners,internal,Healthy,
+img01292,cut,4,0.0,256,256,0.0,19,19,237,236,0.972,0.775,0,0.0001,black corners,internal,Healthy,
+img03665,cut,4,0.0001,256,256,0.0,19,19,236,236,0.977,0.772,0,0.0,black corners,internal,LSD,
+img02753,cut,4,0.0005,259,194,0.0,55,2,195,192,0.99,0.952,0,0.0012,black corners,internal,LSD,
+img03246,turned upright and cut,4,0.0002,640,640,-13.0,124,102,560,648,0.953,0.707,0,0.0002,black corners,internal,LSD,
+img04103,none: too little would stay,4,0.0,640,640,0.0,30,172,358,568,0.458,0.488,4,0.0,black corners,internal,LSD,not a real photo (student: drawing page)
+img03381,none: too little would stay,4,0.0003,640,640,0.0,114,16,426,326,0.621,0.421,4,0.0003,black corners,internal,LSD,
+img03620,cut,4,0.0,256,256,0.0,20,30,210,220,0.874,0.637,0,0.0,black corners,internal,LSD,
+img03478,cut,3,0.0,640,640,0.0,52,76,600,592,0.858,0.77,0,0.0,black corners,internal,LSD,
+img00636,cut,4,0.0018,300,300,0.0,34,35,266,265,0.99,0.679,0,0.0013,black corners,internal,FMD,
+img00004,cut,4,0.0011,300,300,0.0,22,23,278,277,0.969,0.777,0,0.0012,black corners,internal,FMD,
+img00692,turned upright and cut,4,0.0007,300,300,-30.0,157,69,244,332,0.924,0.794,0,0.0011,black corners,internal,FMD,
+img00581,turned upright and cut,4,0.0001,300,300,-19.75,133,60,263,324,0.971,0.877,0,0.0,black corners,internal,FMD,
+img00067,turned upright and cut,4,0.0001,640,800,19.0,289,157,654,637,0.773,0.609,0,0.0,black corners,internal,FMD,
+img00518,turned upright and cut,4,0.0005,300,300,-10.0,127,83,209,316,0.909,0.761,0,0.0019,black corners,internal,FMD,
+img00691,turned upright and cut,4,0.0009,300,300,-29.75,177,64,245,349,0.975,0.872,0,0.0035,black corners,internal,FMD,
+img00689,turned upright and cut,4,0.0007,300,300,-29.75,169,62,253,296,0.896,0.776,0,0.0019,black corners,internal,FMD,
+img00451,cut,3,0.0009,300,300,0.0,22,23,278,277,0.968,0.777,0,0.0013,black corners,internal,FMD,
+img00282,cut,4,0.0003,256,256,0.0,2,54,252,204,0.977,0.91,0,0.0006,black corners,internal,FMD,
+img00231,turned upright and cut,4,0.0,256,256,6.5,23,70,261,214,0.967,0.896,0,0.0,black corners,internal,FMD,
+img00585,turned upright and cut,4,0.0008,300,300,-20.5,166,51,234,336,0.96,0.862,0,0.0031,black corners,internal,FMD,
+img00560,cut,4,0.0,300,300,0.0,24,49,206,229,0.902,0.55,0,0.0,black corners,internal,FMD,
+img00676,cut,4,0.0036,300,300,0.0,34,46,255,245,0.961,0.595,0,0.0058,black corners,internal,FMD,
+img00075,cut,3,0.0031,640,800,0.0,78,50,560,752,0.986,0.726,0,0.0028,black corners,internal,FMD,
+img00281,turned upright and cut,4,0.0008,256,256,15.0,48,80,267,236,0.97,0.849,0,0.0012,black corners,internal,FMD,
+img01433,turned upright and cut,4,0.0004,256,256,-15.25,50,84,260,254,0.952,0.754,0,0.0007,black corners,internal,Healthy,
+img00665,cut,4,0.0,300,300,0.0,27,49,211,233,0.884,0.562,0,0.0,black corners,internal,FMD,
+img00048,turned upright and cut,4,0.0002,300,300,9.75,144,29,217,317,0.957,0.899,0,0.0004,black corners,internal,FMD,
+img00658,cut,4,0.0052,300,300,0.0,50,51,264,255,0.932,0.594,1,0.0059,black corners,internal,FMD,
+img00580,turned upright and cut,4,0.0002,300,300,-20.25,160,79,237,330,0.725,0.799,0,0.0001,black corners,internal,FMD,
+img00618,turned upright and cut,4,0.0005,300,300,-30.5,94,103,322,262,0.693,0.607,0,0.0009,black corners,internal,FMD,
+img00232,turned upright and cut,4,0.0001,256,256,-8.5,87,94,252,227,0.711,0.628,1,0.0006,black corners,internal,FMD,
+img00589,turned upright and cut,4,0.0004,300,300,-21.25,83,73,250,311,0.673,0.63,0,0.0008,black corners,internal,FMD,
+img00230,turned upright and cut,4,0.0,256,256,11.75,38,80,266,225,0.94,0.872,0,0.0,black corners,internal,FMD,
+img01661,cut,4,0.0001,300,168,0.0,26,2,274,166,0.99,0.959,0,0.0001,black corners,internal,Healthy,
+x00134,turned upright and cut,4,0.0,256,256,10.5,40,55,261,246,0.986,0.859,0,0.0,black corners,cows_fmd,Healthy,
+x00135,cut,4,0.0,256,256,0.0,5,35,251,220,0.995,0.907,0,0.0,black corners,cows_fmd,Healthy,
+x00140,turned upright and cut,4,0.0003,256,256,10.5,46,56,261,221,0.963,0.755,0,0.0005,black corners,cows_fmd,Healthy,
+x00141,turned upright and cut,4,0.0,256,256,-15.75,56,56,260,260,0.974,0.773,0,0.0,black corners,cows_fmd,Healthy,
+x00144,cut,3,0.0001,256,256,0.0,27,2,231,254,0.992,0.945,0,0.0001,black corners,cows_fmd,Healthy,
+x00146,turned upright and cut,4,0.0,256,256,5.5,22,50,258,232,0.99,0.903,0,0.0,black corners,cows_fmd,Healthy,
+x00151,turned upright and cut,4,0.0003,256,256,-13.25,49,49,259,259,0.975,0.792,0,0.0002,black corners,cows_fmd,Healthy,
+x00301,cut,4,0.0,300,168,0.0,40,2,260,166,0.989,0.957,0,0.0,black corners,cows_fmd,Healthy,
+x00386,cut,4,0.001,259,194,0.0,2,27,257,167,0.986,0.957,0,0.0019,black corners,cows_fmd,Healthy,
+x00432,cut,4,0.0015,259,194,0.0,2,27,257,167,0.986,0.957,0,0.002,black corners,cows_fmd,Healthy,
+x00475,cut,4,0.0107,258,195,0.0,12,36,201,165,0.962,0.633,0,0.0019,black corners,cows_fmd,Healthy,
+x00634,cut,3,0.0001,336,336,0.0,17,51,282,333,0.975,0.771,0,0.0001,black corners,cows_fmd,Healthy,
+x00639,cut,4,0.0001,256,256,0.0,25,26,232,232,0.896,0.72,0,0.0,black corners,cows_fmd,Healthy,
+x00651,cut,4,0.0002,256,256,0.0,23,22,235,235,0.982,0.749,0,0.0002,black corners,cows_fmd,Healthy,
+x00653,cut,4,0.0001,256,256,0.0,23,20,235,228,0.934,0.735,0,0.0001,black corners,cows_fmd,Healthy,
+x00674,cut,4,0.001,336,336,0.0,30,24,283,311,0.987,0.723,0,0.0013,black corners,cows_fmd,Healthy,
+x00906,cut,4,0.0,336,336,0.0,33,25,266,151,0.762,0.609,1,0.0002,black corners,cows_fmd,LSD,
+x00987,cut,4,0.0002,300,168,0.0,56,2,244,166,0.99,0.956,0,0.0002,black corners,cows_fmd,LSD,
+x00992,cut,3,0.0002,336,336,0.0,3,35,303,317,0.937,0.852,0,0.0001,black corners,cows_fmd,LSD,
+x00994,cut,4,0.0,259,194,0.0,2,29,257,165,0.969,0.956,0,0.0,black corners,cows_fmd,LSD,
+x00996,cut,3,0.0002,259,194,0.0,2,29,257,162,0.934,0.951,0,0.0003,black corners,cows_fmd,LSD,
+x01157,turned upright and cut,4,0.0,336,336,-14.0,67,68,344,242,0.761,0.571,0,0.0,black corners,cows_fmd,LSD,
+x01234,cut,4,0.0056,336,336,0.0,35,15,240,236,0.875,0.53,0,0.0066,black corners,cows_fmd,LSD,
+x01240,cut,4,0.0002,336,336,0.0,29,29,308,308,0.987,0.75,0,0.0002,black corners,cows_fmd,LSD,
+x01290,cut,3,0.0013,336,336,0.0,35,31,331,298,0.994,0.799,0,0.0007,black corners,cows_fmd,LSD,
+x01311,cut,4,0.0008,256,256,0.0,20,19,237,236,0.961,0.772,0,0.0,black corners,cows_fmd,LSD,
+x01321,cut,3,0.0,336,336,0.0,3,32,308,304,0.992,0.805,0,0.0001,black corners,cows_fmd,LSD,
+x01331,cut,4,0.001,256,256,0.0,22,23,235,235,0.984,0.749,0,0.0006,black corners,cows_fmd,LSD,
+x01413,cut,0,0.5016,256,256,0.0,73,91,217,231,0.734,0.52,0,0.085,grey block,lumpy_unbal,LSD,not a real photo (student: drawing page)
+x01440,cut,4,0.0013,256,256,0.0,2,50,254,205,0.988,0.96,0,0.0022,black corners,lumpy_unbal,LSD,
+x01448,cut,4,0.0002,256,256,0.0,2,35,254,221,0.947,0.964,0,0.0002,black corners,lumpy_unbal,LSD,
+x01530,cut,4,0.0023,256,256,0.0,2,39,254,218,0.989,0.963,0,0.0032,black corners,lumpy_unbal,LSD,
+x01628,none: too little would stay,4,0.0005,256,256,0.0,104,71,170,146,0.808,0.477,4,0.0005,black corners,lumpy_unbal,LSD,not a real photo (student: drawing page)
+x01709,cut,4,0.003,256,256,0.0,40,52,206,234,0.789,0.724,0,0.0026,black corners,lumpy_unbal,LSD,not a real photo (Claude eye: not a photo)
+x01754,turned upright and cut,4,0.0,256,256,6.75,108,103,163,237,0.639,0.574,0,0.0,black corners,lumpy_unbal,LSD,
+x01904,cut,0,0.4689,256,256,0.0,91,44,232,234,0.604,0.549,0,0.1979,grey block,lumpy_unbal,LSD,not a real photo (student: drawing page)
+x01969,cut,0,0.8142,336,336,0.0,3,3,333,56,0.966,0.858,0,0.0,grey block,zenodo_fmd,Healthy,not a real photo (student: drawing page)
+x01988,cut,0,0.7128,336,336,0.0,3,3,333,92,0.994,0.925,0,0.0,grey block,zenodo_fmd,Healthy,not a real photo (student: drawing page)
+x01998,cut,0,0.7851,336,336,0.0,3,3,97,64,0.885,0.586,0,0.0007,grey block,zenodo_fmd,Healthy,not a real photo (student: drawing page)
+x02010,cut,0,0.9498,336,336,0.0,3,3,333,12,0.977,0.601,0,0.0,grey block,zenodo_fmd,Healthy,not a real photo (Claude eye: not a photo)
+x02013,cut,0,0.7795,336,336,0.0,116,20,224,69,0.888,0.508,0,0.0,grey block,zenodo_fmd,Healthy,not a real photo (student: drawing page)
+x02014,cut,0,0.395,336,336,0.0,3,3,333,198,0.991,0.95,0,0.0003,grey block,zenodo_fmd,Healthy,
+x02016,cut,0,0.7849,336,336,0.0,3,3,333,64,0.963,0.878,0,0.0,grey block,zenodo_fmd,Healthy,not a real photo (student: drawing page)
+x02017,cut,0,0.4735,336,336,0.0,3,3,333,173,0.996,0.952,0,0.0,grey block,zenodo_fmd,Healthy,
+x02020,cut,0,0.2127,336,336,0.0,3,3,333,259,0.958,0.959,0,0.0001,grey block,zenodo_fmd,Healthy,
+x02022,cut,0,0.5294,336,336,0.0,93,3,333,153,0.953,0.844,0,0.0,grey block,zenodo_fmd,Healthy,not a real photo (student: drawing page)
+x02025,cut,0,0.3917,336,336,0.0,3,3,333,196,0.99,0.94,0,0.0,grey block,zenodo_fmd,Healthy,
+x02027,cut,0,0.6589,336,336,0.0,3,3,239,110,0.839,0.832,0,0.0001,grey block,zenodo_fmd,Healthy,not a real photo (student: drawing page)
+x02031,cut,0,0.8756,336,336,0.0,42,3,228,36,0.876,0.704,0,0.0,grey block,zenodo_fmd,Healthy,not a real photo (Claude eye: not a photo)
+x02041,cut,0,0.25,336,336,0.0,3,9,197,247,0.874,0.644,0,0.0011,grey block,zenodo_fmd,Healthy,
+x02044,cut,0,0.7003,336,336,0.0,3,3,333,93,0.982,0.9,0,0.0,grey block,zenodo_fmd,Healthy,not a real photo (student: drawing page)
+x02050,cut,0,0.8023,336,336,0.0,189,3,333,60,0.961,0.821,0,0.0001,grey block,zenodo_fmd,Healthy,not a real photo (Claude eye: not a photo)
+x02057,cut,0,0.2867,336,336,0.0,3,3,333,236,0.995,0.96,0,0.0004,grey block,zenodo_fmd,Healthy,
+x02058,cut,0,0.2973,336,336,0.0,3,3,323,228,0.994,0.916,0,0.0005,grey block,zenodo_fmd,Healthy,
+x02059,cut,0,0.5818,336,336,0.0,3,3,333,134,0.981,0.928,0,0.0,grey block,zenodo_fmd,Healthy,not a real photo (Claude eye: not a photo)
+x02062,cut,0,0.295,336,336,0.0,3,3,333,234,0.984,0.956,0,0.0005,grey block,zenodo_fmd,Healthy,
+x02066,cut,0,0.6171,336,336,0.0,3,3,333,124,0.998,0.935,0,0.0003,grey block,zenodo_fmd,Healthy,
+x02067,cut,0,0.2125,336,336,0.0,3,3,333,257,0.986,0.952,0,0.0005,grey block,zenodo_fmd,Healthy,
+x02090,cut,0,0.87,336,336,0.0,3,3,333,39,0.959,0.839,0,0.0003,grey block,zenodo_fmd,FMD,not a real photo (student: drawing page)
+x02091,cut,0,0.3118,336,336,0.0,3,3,333,227,0.99,0.957,0,0.0009,grey block,zenodo_fmd,FMD,
+x02094,cut,0,0.7883,336,336,0.0,3,3,330,66,0.967,0.899,0,0.0004,grey block,zenodo_fmd,FMD,not a real photo (student: drawing page)
+x02097,none: too little would stay,0,0.9807,336,336,0.0,3,3,55,4,0.715,0.083,0,0.9807,grey block,zenodo_fmd,FMD,not a real photo (Claude eye: not a photo)
+x02102,cut,0,0.4543,336,336,0.0,3,3,333,178,0.991,0.948,0,0.0005,grey block,zenodo_fmd,FMD,not a real photo (student: drawing page)
+x02104,none: too little would stay,0,0.9672,336,336,0.0,103,3,320,6,0.781,0.237,0,0.9672,grey block,zenodo_fmd,FMD,not a real photo (Claude eye: not a photo)
+x02109,none: too little would stay,0,0.6187,336,336,0.0,223,57,333,122,0.708,0.467,0,0.6187,grey block,zenodo_fmd,FMD,not a real photo (student: drawing page)
+x02112,cut,0,0.4948,336,336,0.0,84,3,307,163,0.797,0.833,0,0.0005,grey block,zenodo_fmd,FMD,
+x02113,cut,0,0.4615,336,336,0.0,3,3,333,176,0.881,0.945,0,0.0041,grey block,zenodo_fmd,FMD,
+x02120,cut,0,0.5846,336,336,0.0,3,3,333,134,0.956,0.935,0,0.0007,grey block,zenodo_fmd,FMD,not a real photo (student: drawing page)
+x02124,cut,0,0.5226,336,336,0.0,3,3,333,156,0.994,0.948,0,0.0007,grey block,zenodo_fmd,FMD,
+x02149,cut,0,0.2763,336,336,0.0,3,3,333,238,0.993,0.956,0,0.0018,grey block,zenodo_fmd,FMD,
+x02155,cut,0,0.8034,336,336,0.0,3,3,333,61,0.978,0.881,0,0.0,grey block,zenodo_fmd,FMD,not a real photo (student: drawing page)
+x02160,cut,0,0.2342,336,336,0.0,3,3,333,254,0.996,0.962,0,0.0,grey block,zenodo_fmd,FMD,
+rf_fmd_moaz_00262,turned upright and cut,4,0.0001,300,300,-19.75,129,62,268,327,0.973,0.879,0,0.0002,black corners,rf_fmd_moaz,FMD,
+rf_fmd_moaz_00286,cut,4,0.0001,300,300,0.0,116,61,276,262,0.831,0.515,0,0.0002,black corners,rf_fmd_moaz,FMD,
+rf_fmd_moaz_00307,turned upright and cut,4,0.0003,300,300,-20.0,151,47,224,336,0.952,0.896,0,0.0005,black corners,rf_fmd_moaz,FMD,
+rf_fmd_moaz_00310,turned upright and cut,4,0.0004,300,300,-19.75,68,130,335,232,0.95,0.805,0,0.0006,black corners,rf_fmd_moaz,FMD,
+rf_fmd_moaz_00311,turned upright and cut,4,0.0001,300,300,-20.25,77,150,332,225,0.725,0.793,0,0.0003,black corners,rf_fmd_moaz,FMD,
+rf_fmd_moaz_00318,turned upright and cut,4,0.0005,300,300,-20.25,53,154,318,239,0.928,0.785,0,0.001,black corners,rf_fmd_moaz,FMD,
+rf_fmd_moaz_00331,turned upright and cut,4,0.0004,300,300,-20.25,76,82,266,308,0.654,0.66,0,0.0006,black corners,rf_fmd_moaz,FMD,
+rf_fmd_moaz_00332,cut,4,0.0001,300,300,0.0,34,34,265,265,0.99,0.678,0,0.0002,black corners,rf_fmd_moaz,FMD,
+rf_fmd_moaz_00359,turned upright and cut,4,0.0,300,300,-10.25,37,134,311,204,0.872,0.893,0,0.0,black corners,rf_fmd_moaz,FMD,
+rf_fmd_moaz_00363,turned upright and cut,4,0.001,300,300,-10.0,31,133,315,203,0.96,0.886,0,0.0036,black corners,rf_fmd_moaz,FMD,
+rf_fmd_moaz_00398,turned upright and cut,4,0.0001,300,300,-30.0,141,77,281,340,0.976,0.868,0,0.0005,black corners,rf_fmd_moaz,FMD,
+rf_fmd_moaz_00483,cut,4,0.0009,300,300,0.0,34,35,266,265,0.99,0.678,0,0.0005,black corners,rf_fmd_moaz,FMD,
+rf_fmd_moaz_00496,turned upright and cut,4,0.0002,300,300,-10.0,132,32,204,317,0.952,0.875,0,0.0005,black corners,rf_fmd_moaz,FMD,
+rf_lsdv_00223,cut,4,0.0001,416,416,0.0,38,38,377,377,0.986,0.731,0,0.0,black corners,rf_lsdv,LSD,
+rf_lsdv_00227,cut,4,0.0,416,416,0.0,38,37,379,379,0.987,0.738,0,0.0,black corners,rf_lsdv,LSD,
+rf_lsdv_00236,cut,3,0.0,416,416,0.0,30,32,387,384,0.986,0.779,0,0.0,black corners,rf_lsdv,LSD,
+rf_lsdv_00239,cut,4,0.001,416,416,0.0,33,34,384,383,0.986,0.765,0,0.0008,black corners,rf_lsdv,LSD,
+rf_lsdv_00247,cut,4,0.0003,416,416,0.0,34,33,384,382,0.987,0.763,0,0.0,black corners,rf_lsdv,LSD,
+rf_lsdv_00251,cut,4,0.0386,416,416,0.0,38,37,379,377,0.986,0.736,0,0.0455,black corners,rf_lsdv,LSD,
+rf_lsdv_00259,cut,4,0.0001,416,416,0.0,33,34,384,383,0.987,0.765,0,0.0,black corners,rf_lsdv,LSD,
+rf_lsdv_00272,cut,3,0.0001,416,416,0.0,32,32,386,384,0.987,0.774,0,0.0,black corners,rf_lsdv,LSD,
+rf_lsdv_00274,cut,4,0.0508,416,416,0.0,38,39,377,377,0.986,0.729,0,0.0555,black corners,rf_lsdv,LSD,
+rf_lsdv_00283,cut,4,0.076,416,416,0.0,36,36,382,380,0.987,0.748,0,0.0852,black corners,rf_lsdv,LSD,
+rf_lsdv_00285,cut,4,0.0005,416,416,0.0,37,37,379,379,0.985,0.74,0,0.0008,black corners,rf_lsdv,LSD,
+rf_lsdv_00288,cut,4,0.0002,416,416,0.0,41,41,377,375,0.987,0.718,0,0.0001,black corners,rf_lsdv,LSD,
+rf_lsdv_00291,cut,4,0.026,416,416,0.0,38,38,377,377,0.987,0.73,0,0.0374,black corners,rf_lsdv,LSD,
+rf_lsdv_00297,cut,4,0.0056,416,416,0.0,38,39,375,377,0.988,0.727,0,0.0061,black corners,rf_lsdv,LSD,
+rf_lsdv_00308,cut,4,0.0455,416,416,0.0,36,36,382,380,0.987,0.748,0,0.0436,black corners,rf_lsdv,LSD,
+rf_lsdv_00310,cut,4,0.0002,416,416,0.0,34,34,384,383,0.987,0.763,0,0.0001,black corners,rf_lsdv,LSD,
+rf_lsdv_00318,cut,3,0.0547,416,416,0.0,33,32,386,386,0.987,0.775,0,0.0623,black corners,rf_lsdv,LSD,
+rf_lsdv_00341,cut,4,0.0002,416,416,0.0,37,37,379,379,0.987,0.74,0,0.0002,black corners,rf_lsdv,LSD,
+rf_lsdv_00345,cut,4,0.0,416,416,0.0,38,38,377,377,0.987,0.731,0,0.0,black corners,rf_lsdv,LSD,
+rf_lsdv_00353,cut,4,0.0009,416,416,0.0,38,38,377,377,0.986,0.731,0,0.0006,black corners,rf_lsdv,LSD,
+rf_lsdv_00359,cut,4,0.002,416,416,0.0,36,36,382,382,0.987,0.752,0,0.0023,black corners,rf_lsdv,LSD,not a real photo (student: drawing page)
+rf_lsdv_00366,cut,4,0.0,416,416,0.0,38,38,377,377,0.987,0.73,0,0.0,black corners,rf_lsdv,LSD,
+rf_lsdv_00368,cut,3,0.0003,416,416,0.0,32,33,386,386,0.984,0.776,0,0.0002,black corners,rf_lsdv,LSD,
+rf_lsdv_00375,cut,4,0.0042,416,416,0.0,72,28,379,380,0.976,0.697,0,0.0056,black corners,rf_lsdv,LSD,
+rf_lsdv_00382,cut,4,0.0001,416,416,0.0,41,41,377,375,0.987,0.718,0,0.0,black corners,rf_lsdv,LSD,
+rf_lsdv_00383,cut,4,0.0033,416,416,0.0,45,37,270,397,0.84,0.63,0,0.0044,black corners,rf_lsdv,LSD,
+rf_lsdv_00384,cut,4,0.0031,416,416,0.0,36,36,382,382,0.986,0.752,0,0.004,black corners,rf_lsdv,LSD,
+rf_lsdv_00386,cut,3,0.0004,416,416,0.0,32,32,384,384,0.987,0.77,0,0.0002,black corners,rf_lsdv,LSD,
+rf_lsdv_00391,cut,4,0.0367,416,416,0.0,38,38,377,377,0.985,0.731,0,0.0412,black corners,rf_lsdv,LSD,
+rf_lsdv_00394,cut,4,0.0002,416,416,0.0,38,38,377,377,0.986,0.731,0,0.0,black corners,rf_lsdv,LSD,
+rf_lsdv_00398,cut,4,0.0001,416,416,0.0,37,36,382,382,0.987,0.751,0,0.0001,black corners,rf_lsdv,LSD,
+rf_lsdv_00409,cut,4,0.01,416,416,0.0,30,33,386,384,0.964,0.776,0,0.0079,black corners,rf_lsdv,LSD,
+rf_lsdv_00411,cut,4,0.0004,416,416,0.0,39,38,378,377,0.986,0.731,0,0.0001,black corners,rf_lsdv,LSD,
+rf_lsdv_00416,cut,4,0.0002,416,416,0.0,38,39,377,378,0.983,0.732,0,0.0003,black corners,rf_lsdv,LSD,
+rf_lsdv_00426,cut,4,0.0024,416,416,0.0,34,33,379,382,0.987,0.755,0,0.0025,black corners,rf_lsdv,LSD,
+rf_lsdv_00449,cut,4,0.0,416,416,0.0,36,36,380,380,0.987,0.744,0,0.0,black corners,rf_lsdv,LSD,
+rf_lsdv_00451,turned upright and cut,4,0.0016,416,416,14.75,86,162,442,418,0.827,0.662,0,0.0019,black corners,rf_lsdv,LSD,
+rf_lsdv_00452,cut,4,0.0005,416,416,0.0,33,34,383,383,0.987,0.763,0,0.0004,black corners,rf_lsdv,LSD,
+rf_lsdv_00457,cut,4,0.0448,416,416,0.0,38,38,377,377,0.985,0.731,0,0.048,black corners,rf_lsdv,LSD,
+rf_lsdv_00462,cut,4,0.0004,416,416,0.0,41,41,377,375,0.987,0.718,0,0.0,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00465,cut,4,0.0515,416,416,0.0,38,39,378,377,0.987,0.732,0,0.056,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00489,cut,4,0.0006,416,416,0.0,34,34,384,383,0.987,0.763,0,0.0005,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00499,cut,4,0.0,416,416,0.0,33,33,386,386,0.987,0.774,0,0.0,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00501,cut,4,0.0001,416,416,0.0,39,38,378,377,0.986,0.731,0,0.0,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00512,cut,4,0.0364,416,416,0.0,33,34,383,383,0.986,0.763,0,0.0378,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00518,cut,4,0.0,416,416,0.0,37,38,379,379,0.987,0.738,0,0.0,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00520,cut,4,0.0481,416,416,0.0,37,38,379,379,0.988,0.739,0,0.0539,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00523,cut,4,0.0,416,416,0.0,41,41,377,375,0.987,0.718,0,0.0,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00532,cut,4,0.0,416,416,0.0,34,34,383,383,0.987,0.761,0,0.0,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00541,cut,4,0.0002,416,416,0.0,36,36,382,382,0.986,0.752,0,0.0,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00543,cut,4,0.043,416,416,0.0,36,36,380,382,0.983,0.748,0,0.0436,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00544,cut,4,0.0001,416,416,0.0,38,38,377,377,0.986,0.731,0,0.0,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00578,cut,4,0.0514,416,416,0.0,38,38,377,377,0.985,0.731,0,0.0545,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00585,cut,3,0.0511,416,416,0.0,32,32,386,384,0.986,0.774,0,0.0562,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00594,cut,4,0.0426,416,416,0.0,33,36,384,382,0.95,0.763,0,0.0463,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00610,cut,4,0.0,416,416,0.0,36,36,382,380,0.987,0.748,0,0.0,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00622,cut,4,0.0,416,416,0.0,37,37,379,379,0.986,0.74,0,0.0,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00629,cut,4,0.0005,416,416,0.0,37,37,379,378,0.987,0.738,0,0.0003,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00638,cut,4,0.0009,416,416,0.0,39,38,378,377,0.986,0.731,0,0.0004,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00640,cut,4,0.0527,416,416,0.0,36,36,380,380,0.987,0.744,0,0.0569,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00645,cut,3,0.0008,416,416,0.0,33,32,386,386,0.986,0.775,0,0.0005,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00650,cut,4,0.0001,416,416,0.0,41,41,375,377,0.987,0.718,0,0.0,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00656,cut,4,0.0006,416,416,0.0,39,38,378,377,0.987,0.731,0,0.0004,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00661,cut,4,0.0,416,416,0.0,42,42,377,377,0.985,0.72,0,0.0,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00663,cut,4,0.0006,416,416,0.0,34,34,384,383,0.987,0.763,0,0.0002,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00666,cut,4,0.0,416,416,0.0,33,34,384,383,0.986,0.765,0,0.0,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00672,cut,4,0.0003,416,416,0.0,34,33,384,382,0.986,0.762,0,0.0002,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00673,cut,4,0.0002,416,416,0.0,39,38,378,377,0.986,0.73,0,0.0002,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00676,cut,4,0.0007,416,416,0.0,39,38,378,377,0.986,0.73,0,0.0002,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00681,cut,3,0.0002,416,416,0.0,32,32,387,384,0.983,0.775,0,0.0003,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00690,cut,4,0.0004,416,416,0.0,41,41,375,377,0.987,0.718,0,0.0004,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00713,cut,4,0.0003,416,416,0.0,33,36,384,383,0.987,0.761,0,0.0005,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00725,cut,4,0.0415,416,416,0.0,36,36,382,380,0.985,0.748,0,0.0443,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00731,cut,3,0.0001,416,416,0.0,32,32,387,384,0.986,0.775,0,0.0001,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00732,cut,4,0.0,416,416,0.0,36,36,380,382,0.968,0.748,0,0.0,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00736,cut,4,0.0467,416,416,0.0,36,36,382,380,0.986,0.748,0,0.0515,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00737,cut,4,0.031,416,416,0.0,41,41,375,377,0.987,0.719,0,0.0332,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00743,cut,4,0.0003,416,416,0.0,38,38,377,377,0.986,0.731,0,0.0002,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00764,cut,4,0.0,416,416,0.0,33,34,383,383,0.987,0.763,0,0.0,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00766,cut,4,0.0002,416,416,0.0,41,41,377,375,0.987,0.718,0,0.0003,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00772,cut,4,0.0391,416,416,0.0,41,41,377,375,0.987,0.718,0,0.0456,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00774,cut,4,0.0001,416,416,0.0,37,37,379,379,0.987,0.74,0,0.0,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00776,cut,4,0.0,416,416,0.0,38,38,379,379,0.988,0.738,0,0.0,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00785,cut,4,0.0005,416,416,0.0,37,37,379,379,0.987,0.739,0,0.0004,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00795,cut,4,0.0337,416,416,0.0,34,34,384,383,0.985,0.763,0,0.0353,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00798,cut,4,0.0005,416,416,0.0,38,38,377,377,0.986,0.731,0,0.0002,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00814,cut,4,0.0007,416,416,0.0,37,37,379,379,0.987,0.74,0,0.0006,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00876,cut,4,0.0001,416,416,0.0,39,38,378,377,0.987,0.731,0,0.0,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00889,cut,3,0.0001,416,416,0.0,30,32,387,384,0.986,0.779,0,0.0,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00893,cut,4,0.0533,416,416,0.0,37,36,382,379,0.987,0.745,0,0.0598,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00899,cut,4,0.0007,416,416,0.0,37,37,379,379,0.987,0.74,0,0.0002,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00907,cut,4,0.0011,416,416,0.0,37,37,379,379,0.987,0.74,0,0.001,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00947,cut,4,0.0002,416,416,0.0,37,37,379,379,0.987,0.74,0,0.0,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00950,cut,4,0.0441,416,416,0.0,34,33,384,382,0.987,0.764,0,0.0491,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00951,cut,4,0.0345,416,416,0.0,33,34,384,382,0.986,0.764,0,0.0344,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00958,cut,4,0.0553,416,416,0.0,32,32,386,384,0.986,0.774,0,0.0638,black corners,rf_lsdv,no class (video frame),"video frame, no class"
+rf_lsdv_00961,cut,4,0.0008,416,416,0.0,36,36,380,382,0.987,0.748,0,0.001,black corners,rf_lsdv,no class (video frame),"video frame, no class"

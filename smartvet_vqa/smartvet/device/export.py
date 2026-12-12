@@ -1,7 +1,7 @@
 """ONNX export, INT8 quantisation, and a CPU reference latency that cannot hang.
 
 Latency runs in a separate process with a time limit. Kaggle CPU numbers are a reference only;
-target-device numbers must be measured on the device itself (docs/v2/device_protocol.md).
+target-device numbers must be measured on the device itself (docs/design/device_protocol.md).
 """
 import json, os, subprocess, sys, textwrap
 import numpy as np, torch

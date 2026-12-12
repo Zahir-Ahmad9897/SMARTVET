@@ -1,0 +1,31 @@
+{
+ "paper": "Valerio and Ticona 2026, Vet. Sci. 13(9):962, doi 10.3390/vetsci13090962",
+ "encoders_timm_our_choice": {
+  "ConvNeXt-Base": "convnext_base.fb_in22k_ft_in1k",
+  "ResNet50-BiT": "resnetv2_50x1_bit.goog_in21k_ft_in1k",
+  "EfficientNetV2-M": "tf_efficientnetv2_m.in21k_ft_in1k",
+  "ViT-B/16 AugReg": "vit_base_patch16_224.augreg_in21k_ft_in1k",
+  "CLIP ViT-B/16": "vit_base_patch16_clip_224.openai",
+  "MAE ViT-B/16": "vit_base_patch16_224.mae"
+ },
+ "head": {
+  "lr": 0.001,
+  "wd": 0.01,
+  "bs": 64,
+  "epochs": 100,
+  "patience": 10,
+  "inner_val": 0.143,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "not_as_in_paper": [
+  "encoder checkpoints not named in the paper",
+  "data: our photos and public sets, not their cleaned 1,277 photos",
+  "no temperature scaling"
+ ]
+}

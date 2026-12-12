@@ -1,0 +1,47 @@
+{
+ "photos_in": 2317,
+ "photos_not_found_on_hf": 0,
+ "kept": 1591,
+ "dropped_as_copies": 722,
+ "left_out_two_labels": 4,
+ "seed": 42,
+ "preferred_ids_given": 41,
+ "kept_already_answered": 40,
+ "dropped_already_answered": 1,
+ "copy_rule": "notebook 08 dup_group, similarity >= 0.93",
+ "kept_per_class": {
+  "FMD": 474,
+  "Healthy": 534,
+  "LSD": 583
+ },
+ "in_per_class": {
+  "FMD": 745,
+  "Healthy": 772,
+  "LSD": 800
+ },
+ "kept_per_split_and_class": {
+  "test": {
+   "FMD": 47,
+   "Healthy": 53,
+   "LSD": 58
+  },
+  "train": {
+   "FMD": 379,
+   "Healthy": 427,
+   "LSD": 466
+  },
+  "validation": {
+   "FMD": 48,
+   "Healthy": 54,
+   "LSD": 59
+  }
+ },
+ "kept_per_view": {
+  "mouth/head": 712,
+  "body/skin": 649,
+  "foot/leg": 168,
+  "other/unknown": 39,
+  "udder/teat": 23
+ },
+ "note": "Copies only. Toys, collages, non-cattle and watermarked photos are not removed by this script."
+}

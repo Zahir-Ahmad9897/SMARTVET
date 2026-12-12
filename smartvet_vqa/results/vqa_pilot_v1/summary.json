@@ -1,0 +1,81 @@
+{
+ "photos": 50,
+ "image_qa": 249,
+ "judged": 249,
+ "missing": 0,
+ "bad_rows": 0,
+ "total": {
+  "contradicted": 53,
+  "supported": 112,
+  "not_visible": 67,
+  "needs_label": 17
+ },
+ "share": {
+  "supported": 0.45,
+  "contradicted": 0.213,
+  "not_visible": 0.269,
+  "needs_label": 0.068
+ },
+ "by_type": {
+  "body_region": {
+   "contradicted": 2,
+   "supported": 15
+  },
+  "diagnosis": {
+   "contradicted": 8,
+   "needs_label": 16,
+   "supported": 25,
+   "not_visible": 1
+  },
+  "image_quality": {
+   "contradicted": 4,
+   "supported": 13
+  },
+  "lesion_check": {
+   "supported": 15,
+   "not_visible": 2
+  },
+  "location": {
+   "contradicted": 7,
+   "not_visible": 12,
+   "supported": 14
+  },
+  "morphology": {
+   "supported": 13,
+   "contradicted": 8,
+   "not_visible": 11
+  },
+  "severity": {
+   "not_visible": 23,
+   "contradicted": 8,
+   "supported": 2
+  },
+  "visible_signs": {
+   "contradicted": 16,
+   "supported": 15,
+   "not_visible": 18,
+   "needs_label": 1
+  }
+ },
+ "by_class": {
+  "FMD": {
+   "contradicted": 24,
+   "supported": 27,
+   "not_visible": 26,
+   "needs_label": 7
+  },
+  "Healthy": {
+   "contradicted": 10,
+   "supported": 63,
+   "not_visible": 11,
+   "needs_label": 1
+  },
+  "LSD": {
+   "supported": 22,
+   "not_visible": 30,
+   "contradicted": 19,
+   "needs_label": 9
+  }
+ },
+ "note": "Judge = Claude, blind to class and file name. Model judgement, not a vet check."
+}

@@ -1,0 +1,69 @@
+{
+ "tag": "v1",
+ "models": [
+  "efficientnet_b0",
+  "resnet50",
+  "convnext_tiny",
+  "mobilenetv4_m",
+  "deit_small"
+ ],
+ "seeds": [
+  42,
+  43,
+  44
+ ],
+ "folds": 5,
+ "train": {
+  "epochs": 12,
+  "bs": 32,
+  "size": 224,
+  "wd": 0.05,
+  "label_smoothing": 0.1,
+  "n_cls": 3,
+  "models": [
+   "efficientnet_b0",
+   "resnet50",
+   "convnext_tiny",
+   "mobilenetv4_m",
+   "deit_small"
+  ],
+  "cache_px": 256,
+  "hash_thr": 6,
+  "sim_thr": 0.93,
+  "lr": {
+   "efficientnet_b0": 0.0005,
+   "resnet50": 0.0003,
+   "convnext_tiny": 0.0001,
+   "mobilenetv4_m": 0.0005,
+   "deit_small": 5e-05
+  },
+  "timm": {
+   "efficientnet_b0": "efficientnet_b0.ra_in1k",
+   "resnet50": "resnet50.a1_in1k",
+   "convnext_tiny": "convnext_tiny.fb_in1k",
+   "mobilenetv4_m": "mobilenetv4_conv_medium.e500_r256_in1k",
+   "deit_small": "deit_small_patch16_224.fb_in1k"
+  }
+ },
+ "gpus": 2,
+ "jobs_total": 300,
+ "jobs_done": 300,
+ "jobs_failed": 0,
+ "internal_photos": 2317,
+ "external_test_photos": 232,
+ "sources": {
+  "internal": 2317,
+  "zenodo_7779246": 341
+ },
+ "hours": 3.454576398068004,
+ "labels": "internal = dataset labels; public sets = folder names (UNVERIFIED); vet table = AI-assisted vet diagnosis",
+ "selection": "fixed recipe and epochs, last weights; nothing chosen on test photos",
+ "speed": "measured on the Kaggle machine, not on a phone",
+ "inflation_points": {
+  "efficientnet_b0": 3.29,
+  "resnet50": 3.6,
+  "convnext_tiny": 3.18,
+  "mobilenetv4_m": 5.5,
+  "deit_small": 3.63
+ }
+}

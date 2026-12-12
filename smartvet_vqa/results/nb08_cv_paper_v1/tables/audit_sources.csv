@@ -1,0 +1,3 @@
+source,images,n_FMD,n_Healthy,n_LSD,copy_groups,images_in_copy_groups,share_in_copy_groups,largest_group,pairs_exact,pairs_near,pairs_similar,groups_with_two_labels,images_linked_to_another_source
+internal,2317,745,772,800,462,1187,0.5123003884333189,20,350,36,647,1,120
+zenodo_7779246,341,341,0,0,12,24,0.07038123167155426,2,5,3,4,0,109

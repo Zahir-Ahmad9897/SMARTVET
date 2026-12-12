@@ -1,0 +1,5 @@
+similarity_threshold,pairs,internal_images,internal_groups,internal_groups_with_copies,internal_images_in_copy_groups,internal_share_in_copy_groups,internal_largest_group,all_images,all_groups,all_groups_with_copies,all_images_in_copy_groups,all_share_in_copy_groups,all_largest_group
+0.9,13318.0,2317,1386,477,1408,0.6076823478636167,22,7862.0,3146.0,1931.0,6647.0,0.8454591706944797,79.0
+0.93,9361.0,2317,1557,469,1229,0.5304272766508416,20,7862.0,3481.0,2127.0,6508.0,0.8277791910455354,41.0
+0.96,6555.0,2317,1805,433,945,0.4078549848942598,10,7862.0,3902.0,2397.0,6357.0,0.8085728822182651,20.0
+"old groups (first baseline notebook), internal only",,2317,1921,384,780,0.3366422097539922,4,,,,,,

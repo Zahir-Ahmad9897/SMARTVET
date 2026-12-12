@@ -1,0 +1,5 @@
+source,images,n_FMD,n_Healthy,n_LSD,copy_groups,images_in_copy_groups,share_in_copy_groups,largest_group,pairs_exact,pairs_near,pairs_similar,groups_with_two_labels,images_linked_to_another_source
+internal,2317,745,772,800,469,1229,0.5304272766508416,20,350,36,647,1,2317
+cowhealth6k_full,4180,746,1806,1628,983,2454,0.5870813397129186,20,748,75,1113,8,2799
+kaggle_lumpy_1024,1024,0,700,324,116,258,0.251953125,7,5,121,28,8,414
+zenodo_7779246,341,341,0,0,12,24,0.07038123167155426,2,5,3,4,0,128

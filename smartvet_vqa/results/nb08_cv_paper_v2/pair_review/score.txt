@@ -1,0 +1,6 @@
+                band  answered  copy  same_scene  different  share_copy  share_copy_or_same_scene     lo    hi
+control (not linked)        20     0           0         20         0.0                       0.0 -0.000 0.161
+   near (image hash)        20    20           0          0         1.0                       1.0  0.839 1.000
+   similar 0.93-0.95        20    20           0          0         1.0                       1.0  0.839 1.000
+   similar 0.95-0.97        20    20           0          0         1.0                       1.0  0.839 1.000
+   similar 0.97-1.00        20    20           0          0         1.0                       1.0  0.839 1.000

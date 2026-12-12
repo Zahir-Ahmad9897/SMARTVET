@@ -1,0 +1,6 @@
+source_a,source_b,near,similar
+cowhealth6k_full,internal,3104,1576
+cowhealth6k_full,kaggle_lumpy_1024,556,258
+cowhealth6k_full,zenodo_7779246,126,83
+internal,kaggle_lumpy_1024,259,136
+internal,zenodo_7779246,89,39

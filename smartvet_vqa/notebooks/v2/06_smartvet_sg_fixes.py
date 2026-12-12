@@ -9,6 +9,7 @@ subprocess.run('pip install -q timm imagehash onnx onnxruntime', shell=True)
 from kaggle_secrets import UserSecretsClient
 secrets = UserSecretsClient()
 os.environ['HF_TOKEN'] = secrets.get_secret('HF_TOKEN')
+subprocess.run('rm -rf /kaggle/working/SMARTVET', shell=True)   # always fetch the latest code
 if not os.path.exists('/kaggle/working/SMARTVET'):
     try:
         gh = secrets.get_secret('GITHUB_TOKEN')   # needed only while the repo is private

@@ -1,0 +1,312 @@
+{
+ "species": "cattle",
+ "version": "draft 2 (2026-12-13), after a wording trial on 9 pilot photos (results/vqa_gen_v1/chat_trial.md)",
+ "states": [
+  "present",
+  "absent",
+  "not_assessable"
+ ],
+ "note": "VQA format of stage 2, three layers (docs/design/03_frozen_architecture.md A1, A2, A4, A10, D1). Layer 1 = the region and sign questions below: one fixed closed question each, asked without the class name and without the file name. A sign is not_assessable when every region in its 'region' list is answered 'no' (rule A4); the teacher is not asked the sign question then. Layer 2 = the 'why' text built from the layer 1 states with the templates below, then reworded; it never names a disease and never gives advice. Layer 3 = farmer action cards, fixed text chosen by the decision: phone_app/app/src/main/assets/cards.json, sources in configs/cattle/action_sources.json. The regions here are finer than the three of the visibility head [V] (mouth, feet, skin): muzzle -> mouth, eye and whole_body are extra; to be settled before stage 1 training. normal_appearance of signs.json has no question: it is derived (all asked signs absent).",
+ "regions": {
+  "mouth": {
+   "question": "Is the mouth open so that the tongue, the gums or the inner side of the lips can be seen?",
+   "answers": [
+    "yes",
+    "no"
+   ]
+  },
+  "muzzle": {
+   "question": "Are the nose and the outer side of the lips visible?",
+   "answers": [
+    "yes",
+    "no"
+   ]
+  },
+  "eye": {
+   "question": "Is at least one eye visible clearly enough to see discharge?",
+   "answers": [
+    "yes",
+    "no"
+   ]
+  },
+  "foot": {
+   "question": "Is at least one foot visible, with the hoof and the skin above or between the claws?",
+   "answers": [
+    "yes",
+    "no"
+   ]
+  },
+  "skin": {
+   "question": "Is a large area of the skin of the body, neck or legs visible?",
+   "answers": [
+    "yes",
+    "no"
+   ]
+  },
+  "whole_body": {
+   "question": "Is the whole animal visible, standing, from head to feet?",
+   "answers": [
+    "yes",
+    "no"
+   ]
+  }
+ },
+ "signs": {
+  "skin_nodules": {
+   "region": [
+    "skin"
+   ],
+   "question": "Are there raised round lumps (nodules) on the skin (not coat colour spots)?",
+   "answers": [
+    "yes",
+    "no",
+    "cannot tell"
+   ],
+   "map": {
+    "yes": "present",
+    "no": "absent",
+    "cannot tell": "not_assessable"
+   }
+  },
+  "skin_crusts_scabs": {
+   "region": [
+    "skin"
+   ],
+   "question": "Are there crusts or scabs on the skin?",
+   "answers": [
+    "yes",
+    "no",
+    "cannot tell"
+   ],
+   "map": {
+    "yes": "present",
+    "no": "absent",
+    "cannot tell": "not_assessable"
+   }
+  },
+  "skin_ulcer_necrosis": {
+   "region": [
+    "skin"
+   ],
+   "question": "Are there open sores or dead dark patches on the skin?",
+   "answers": [
+    "yes",
+    "no",
+    "cannot tell"
+   ],
+   "map": {
+    "yes": "present",
+    "no": "absent",
+    "cannot tell": "not_assessable"
+   }
+  },
+  "hair_loss": {
+   "region": [
+    "skin"
+   ],
+   "question": "Are there patches of skin with the hair lost?",
+   "answers": [
+    "yes",
+    "no",
+    "cannot tell"
+   ],
+   "map": {
+    "yes": "present",
+    "no": "absent",
+    "cannot tell": "not_assessable"
+   }
+  },
+  "mouth_vesicles": {
+   "region": [
+    "mouth",
+    "muzzle"
+   ],
+   "question": "Is there an unbroken fluid-filled blister on the tongue, gums, lips or muzzle?",
+   "answers": [
+    "yes",
+    "no",
+    "cannot tell"
+   ],
+   "map": {
+    "yes": "present",
+    "no": "absent",
+    "cannot tell": "not_assessable"
+   }
+  },
+  "mouth_erosions": {
+   "region": [
+    "mouth",
+    "muzzle"
+   ],
+   "question": "Are there red raw areas where the surface is lost on the tongue, gums, lips or muzzle?",
+   "answers": [
+    "yes",
+    "no",
+    "cannot tell"
+   ],
+   "map": {
+    "yes": "present",
+    "no": "absent",
+    "cannot tell": "not_assessable"
+   }
+  },
+  "drooling_saliva": {
+   "region": [
+    "muzzle"
+   ],
+   "question": "Are strings or foam of saliva hanging from the mouth (not water, not medicine)?",
+   "answers": [
+    "yes",
+    "no",
+    "cannot tell"
+   ],
+   "map": {
+    "yes": "present",
+    "no": "absent",
+    "cannot tell": "not_assessable"
+   }
+  },
+  "nasal_discharge": {
+   "region": [
+    "muzzle"
+   ],
+   "question": "Is there discharge from the nostrils?",
+   "answers": [
+    "yes",
+    "no",
+    "cannot tell"
+   ],
+   "map": {
+    "yes": "present",
+    "no": "absent",
+    "cannot tell": "not_assessable"
+   }
+  },
+  "hoof_lesions": {
+   "region": [
+    "foot"
+   ],
+   "question": "Are there blisters, raw areas or sores on the foot, between the claws or along the top of the hoof?",
+   "answers": [
+    "yes",
+    "no",
+    "cannot tell"
+   ],
+   "map": {
+    "yes": "present",
+    "no": "absent",
+    "cannot tell": "not_assessable"
+   }
+  },
+  "lameness_posture": {
+   "region": [
+    "whole_body"
+   ],
+   "question": "Is the standing animal holding one foot off the ground or clearly keeping weight off one leg?",
+   "answers": [
+    "yes",
+    "no",
+    "cannot tell"
+   ],
+   "map": {
+    "yes": "present",
+    "no": "absent",
+    "cannot tell": "not_assessable"
+   }
+  },
+  "eye_discharge": {
+   "region": [
+    "eye"
+   ],
+   "question": "Is there discharge from the eye?",
+   "answers": [
+    "yes",
+    "no",
+    "cannot tell"
+   ],
+   "map": {
+    "yes": "present",
+    "no": "absent",
+    "cannot tell": "not_assessable"
+   }
+  },
+  "swollen_lymph_nodes": {
+   "region": [
+    "whole_body"
+   ],
+   "question": "Is there a clear swelling in front of the shoulder or in front of the hind leg (not the hump, not the dewlap)?",
+   "answers": [
+    "yes",
+    "no",
+    "cannot tell"
+   ],
+   "map": {
+    "yes": "present",
+    "no": "absent",
+    "cannot tell": "not_assessable"
+   }
+  }
+ },
+ "follow_up": {
+  "asked_when": "the sign is present",
+  "where": {
+   "question": "Where on the animal is it? Name the body part.",
+   "answer": "short free text"
+  },
+  "extent": {
+   "question": "How many are visible?",
+   "answers": [
+    "one",
+    "a few (2 to 5)",
+    "many (more than 5)"
+   ],
+   "signs": [
+    "skin_nodules",
+    "skin_crusts_scabs",
+    "skin_ulcer_necrosis",
+    "mouth_vesicles",
+    "mouth_erosions",
+    "hoof_lesions"
+   ]
+  }
+ },
+ "why_templates": {
+  "present": "{sign_text} on the {where}.",
+  "absent_visible": "No {sign_text} in the visible {region}.",
+  "not_assessable": "The {region} is not in the photo, so {sign_text} cannot be checked.",
+  "rule": "One sentence per present sign, one sentence for the absent signs of each visible region, one sentence per region that is not visible. No disease name, no advice, no drug."
+ },
+ "checks": {
+  "2.1": "a second model and a human sample judge the sign answers",
+  "2.2": "the teacher never sees the class or the file name",
+  "2.3": "a text-only model answers the same questions without the photo; must be near the majority-answer rate",
+  "2.4": "share of each answer per sign and class; variety of the why text"
+ },
+ "rules": [
+  "Answer for the animal that fills most of the photo. Other animals are ignored.",
+  "A coat colour pattern (spots, patches of another colour) is not a skin lesion.",
+  "If the body part is too small, too dark or too blurred to see a lesion the size of a coin, the answer is 'cannot tell', not 'no'.",
+  "Something put on the animal (coloured spray, medicine, mud, rope) is not a sign. Say 'cannot tell' for the area it covers.",
+  "An animal lying down gives 'cannot tell' for the posture question."
+ ],
+ "context": {
+  "animals": {
+   "question": "How many animals are in the photo?",
+   "answers": [
+    "one",
+    "several"
+   ]
+  },
+  "applied_substance": {
+   "question": "Is something put on the animal that covers skin, muzzle or feet (coloured spray, medicine, mud)?",
+   "answers": [
+    "yes",
+    "no"
+   ]
+  },
+  "other_abnormal": {
+   "question": "Is anything else abnormal visible that no question above covers? One short phrase, or 'no'.",
+   "answer": "short free text"
+  }
+ }
+}

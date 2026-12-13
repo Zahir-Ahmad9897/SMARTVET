@@ -1,0 +1,32 @@
+{
+ "note": "judged by the student by eye, blind to class and model; not a vet check",
+ "models": {
+  "claude-sonnet-5-5": {
+   "photos": 50,
+   "judged": 50,
+   "answers": {
+    "right": 40,
+    "wrong_missed": 8,
+    "cannot_tell": 2
+   },
+   "answers_by_class": {
+    "FMD": {
+     "right": 11,
+     "wrong_missed": 5,
+     "cannot_tell": 1
+    },
+    "Healthy": {
+     "right": 16
+    },
+    "LSD": {
+     "right": 13,
+     "wrong_missed": 3,
+     "cannot_tell": 1
+    }
+   },
+   "answers_when_ai_found_a_problem": {
+    "right": 16
+   }
+  }
+ }
+}

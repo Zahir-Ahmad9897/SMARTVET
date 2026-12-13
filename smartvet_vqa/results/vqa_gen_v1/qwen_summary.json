@@ -1,0 +1,109 @@
+{
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "precision": "float16, two GPUs",
+ "photos": 50,
+ "valid_json": 50,
+ "cut_off": 0,
+ "seconds_per_photo": 21.1,
+ "in_tokens_mean": 1083,
+ "out_tokens_mean": 189,
+ "hours_for_3988_photos": 23.4,
+ "sign_answers": {
+  "skin_nodules": {
+   "no": 27,
+   "nan": 18,
+   "yes": 5
+  },
+  "skin_crusts_scabs": {
+   "no": 28,
+   "nan": 19,
+   "yes": 3
+  },
+  "skin_ulcer_necrosis": {
+   "no": 27,
+   "nan": 18,
+   "yes": 4,
+   "true": 1
+  },
+  "hair_loss": {
+   "no": 29,
+   "nan": 19,
+   "yes": 2
+  },
+  "mouth_vesicles": {
+   "no": 31,
+   "nan": 19
+  },
+  "mouth_erosions": {
+   "no": 28,
+   "nan": 18,
+   "yes": 4
+  },
+  "drooling_saliva": {
+   "no": 29,
+   "nan": 19,
+   "yes": 2
+  },
+  "nasal_discharge": {
+   "no": 30,
+   "nan": 19,
+   "yes": 1
+  },
+  "hoof_lesions": {
+   "no": 31,
+   "nan": 15,
+   "yes": 4
+  },
+  "lameness_posture": {
+   "no": 30,
+   "nan": 19,
+   "yes": 1
+  },
+  "eye_discharge": {
+   "no": 31,
+   "nan": 19
+  },
+  "swollen_lymph_nodes": {
+   "no": 31,
+   "nan": 19
+  },
+  "mouth": {
+   "nan": 41,
+   "no": 9
+  },
+  "muzzle": {
+   "nan": 41,
+   "yes": 8,
+   "no": 1
+  },
+  "eye": {
+   "nan": 41,
+   "yes": 6,
+   "no": 3
+  },
+  "foot": {
+   "nan": 40,
+   "yes": 4,
+   "no": 4,
+   "cannot tell": 1,
+   "hoof_lesions": 1
+  },
+  "skin": {
+   "nan": 41,
+   "yes": 7,
+   "no": 1,
+   "cannot tell": 1
+  },
+  "whole_body": {
+   "nan": 41,
+   "no": 5,
+   "yes": 4
+  }
+ },
+ "gpu_memory_GiB": [
+  9.3,
+  8.9
+ ],
+ "transformers": "5.27.1",
+ "minutes": 20.1
+}

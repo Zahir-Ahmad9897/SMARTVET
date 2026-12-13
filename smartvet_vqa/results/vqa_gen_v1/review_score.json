@@ -1,0 +1,61 @@
+{
+ "note": "judged by the student by eye, blind to class and model; not a vet check",
+ "models": {
+  "claude-sonnet-5-5": {
+   "photos": 50,
+   "judged": 50,
+   "answers": {
+    "right": 41,
+    "wrong_missed": 7,
+    "cannot_tell": 2
+   },
+   "answers_by_class": {
+    "FMD": {
+     "right": 11,
+     "wrong_missed": 4,
+     "cannot_tell": 2
+    },
+    "Healthy": {
+     "right": 16
+    },
+    "LSD": {
+     "right": 14,
+     "wrong_missed": 3
+    }
+   },
+   "answers_when_ai_found_a_problem": {
+    "right": 16
+   }
+  },
+  "qwen": {
+   "photos": 38,
+   "judged": 38,
+   "answers": {
+    "right": 27,
+    "wrong_missed": 7,
+    "wrong_extra": 3,
+    "cannot_tell": 1
+   },
+   "answers_by_class": {
+    "FMD": {
+     "right": 8,
+     "wrong_missed": 5,
+     "wrong_extra": 2,
+     "cannot_tell": 1
+    },
+    "Healthy": {
+     "right": 10
+    },
+    "LSD": {
+     "right": 9,
+     "wrong_missed": 2,
+     "wrong_extra": 1
+    }
+   },
+   "answers_when_ai_found_a_problem": {
+    "right": 12,
+    "wrong_extra": 3
+   }
+  }
+ }
+}

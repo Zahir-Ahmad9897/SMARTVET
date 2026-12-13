@@ -1,0 +1,1267 @@
+pilot_id,stop,in_tokens,out_tokens,seconds,raw
+p00,end_turn,1891,1001,8.2,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""yes"",
+    ""eye"": ""no"",
+    ""foot"": ""no"",
+    ""skin"": ""no"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""mouth_vesicles"": ""no"",
+    ""mouth_erosions"": ""cannot tell"",
+    ""drooling_saliva"": ""cannot tell"",
+    ""nasal_discharge"": ""cannot tell""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""several"",
+    ""applied_substance"": ""yes"",
+    ""other_abnormal"": ""no""
+  }
+}
+```"
+p01,end_turn,1332,712,7.2,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""no"",
+    ""eye"": ""no"",
+    ""foot"": ""yes"",
+    ""skin"": ""yes"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""skin_nodules"": ""no"",
+    ""skin_crusts_scabs"": ""no"",
+    ""skin_ulcer_necrosis"": ""no"",
+    ""hair_loss"": ""no"",
+    ""hoof_lesions"": ""cannot tell""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""several"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```"
+p02,end_turn,1332,773,6.8,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""no"",
+    ""eye"": ""no"",
+    ""foot"": ""yes"",
+    ""skin"": ""no"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""hoof_lesions"": ""cannot tell""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""one"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""hooves look dark and uneven, and the skin at the top of the hoof is reddish-orange and rough, but it is unclear whether this is staining or a lesion""
+  }
+}
+```"
+p03,end_turn,1324,873,7.2,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""yes"",
+    ""eye"": ""yes"",
+    ""foot"": ""yes"",
+    ""skin"": ""yes"",
+    ""whole_body"": ""yes""
+  },
+  ""signs"": {
+    ""skin_nodules"": ""no"",
+    ""skin_crusts_scabs"": ""no"",
+    ""skin_ulcer_necrosis"": ""no"",
+    ""hair_loss"": ""no"",
+    ""mouth_vesicles"": ""no"",
+    ""mouth_erosions"": ""no"",
+    ""drooling_saliva"": ""no"",
+    ""nasal_discharge"": ""no"",
+    ""hoof_lesions"": ""cannot tell"",
+    ""lameness_posture"": ""no"",
+    ""eye_discharge"": ""no"",
+    ""swollen_lymph_nodes"": ""no""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""one"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```"
+p04,end_turn,1345,882,6.8,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""yes"",
+    ""eye"": ""no"",
+    ""foot"": ""no"",
+    ""skin"": ""yes"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""skin_nodules"": ""no"",
+    ""skin_crusts_scabs"": ""no"",
+    ""skin_ulcer_necrosis"": ""no"",
+    ""hair_loss"": ""no"",
+    ""mouth_vesicles"": ""no"",
+    ""mouth_erosions"": ""no"",
+    ""drooling_saliva"": ""no"",
+    ""nasal_discharge"": ""no"",
+    ""hoof_lesions"": ""skipped"",
+    ""lameness_posture"": ""skipped"",
+    ""eye_discharge"": ""skipped"",
+    ""swollen_lymph_nodes"": ""skipped""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""one"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```"
+p05,end_turn,1320,970,8.2,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""no"",
+    ""eye"": ""yes"",
+    ""foot"": ""yes"",
+    ""skin"": ""yes"",
+    ""whole_body"": ""yes""
+  },
+  ""signs"": {
+    ""skin_nodules"": ""no"",
+    ""skin_crusts_scabs"": ""no"",
+    ""skin_ulcer_necrosis"": ""no"",
+    ""hair_loss"": ""no"",
+    ""mouth_vesicles"": ""skipped"",
+    ""mouth_erosions"": ""skipped"",
+    ""drooling_saliva"": ""skipped"",
+    ""nasal_discharge"": ""skipped"",
+    ""hoof_lesions"": ""no"",
+    ""lameness_posture"": ""no"",
+    ""eye_discharge"": ""no"",
+    ""swollen_lymph_nodes"": ""no""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""one"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""lean body with ribs and hip bones visible""
+  }
+}
+```"
+p06,end_turn,1345,997,7.7,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""yes"",
+    ""eye"": ""no"",
+    ""foot"": ""no"",
+    ""skin"": ""no"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""mouth_vesicles"": ""no"",
+    ""mouth_erosions"": ""yes"",
+    ""drooling_saliva"": ""yes"",
+    ""nasal_discharge"": ""cannot tell""
+  },
+  ""where"": {
+    ""mouth_erosions"": ""muzzle (around the nose and upper lip)"",
+    ""drooling_saliva"": ""hanging from the muzzle and lower lip""
+  },
+  ""extent"": {
+    ""mouth_erosions"": ""a few""
+  },
+  ""context"": {
+    ""animals"": ""one"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""a hand is gripping the nose with a cord or rope, and there are dark brown spots on the muzzle""
+  }
+}
+```"
+p07,end_turn,1324,443,3.5,"{""regions"": {""mouth"": ""no"", ""muzzle"": ""yes"", ""eye"": ""yes"", ""foot"": ""no"", ""skin"": ""no"", ""whole_body"": ""no""}, ""signs"": {""mouth_vesicles"": ""no"", ""mouth_erosions"": ""no"", ""drooling_saliva"": ""no"", ""nasal_discharge"": ""no"", ""eye_discharge"": ""no""}, ""where"": {}, ""extent"": {}, ""context"": {""animals"": ""several"", ""applied_substance"": ""no"", ""other_abnormal"": ""no""}}"
+p08,end_turn,1332,1092,9.8,"```json
+{
+  ""regions"": {
+    ""mouth"": ""yes"",
+    ""muzzle"": ""yes"",
+    ""eye"": ""no"",
+    ""foot"": ""no"",
+    ""skin"": ""yes"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""skin_nodules"": ""no"",
+    ""skin_crusts_scabs"": ""no"",
+    ""skin_ulcer_necrosis"": ""no"",
+    ""hair_loss"": ""no"",
+    ""mouth_vesicles"": ""cannot tell"",
+    ""mouth_erosions"": ""cannot tell"",
+    ""drooling_saliva"": ""no"",
+    ""nasal_discharge"": ""cannot tell""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""one"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```"
+p09,end_turn,1260,757,6.2,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""no"",
+    ""eye"": ""yes"",
+    ""foot"": ""no"",
+    ""skin"": ""no"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""eye_discharge"": ""cannot tell""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""several"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```"
+p10,end_turn,1332,790,6.9,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""yes"",
+    ""eye"": ""no"",
+    ""foot"": ""no"",
+    ""skin"": ""no"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""mouth_vesicles"": ""no"",
+    ""mouth_erosions"": ""yes"",
+    ""drooling_saliva"": ""yes"",
+    ""nasal_discharge"": ""yes""
+  },
+  ""where"": {
+    ""mouth_erosions"": ""muzzle, at the lower edge of the nostril"",
+    ""drooling_saliva"": ""lower lip and mouth edge of the muzzle"",
+    ""nasal_discharge"": ""nostril""
+  },
+  ""extent"": {
+    ""mouth_erosions"": ""one""
+  },
+  ""context"": {
+    ""animals"": ""one"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```"
+p11,end_turn,1332,1123,9.6,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""yes"",
+    ""eye"": ""yes"",
+    ""foot"": ""yes"",
+    ""skin"": ""yes"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""skin_nodules"": ""no"",
+    ""skin_crusts_scabs"": ""cannot tell"",
+    ""skin_ulcer_necrosis"": ""no"",
+    ""hair_loss"": ""no"",
+    ""mouth_vesicles"": ""no"",
+    ""mouth_erosions"": ""cannot tell"",
+    ""drooling_saliva"": ""no"",
+    ""nasal_discharge"": ""cannot tell"",
+    ""hoof_lesions"": ""cannot tell"",
+    ""eye_discharge"": ""no""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""several"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""coat on head and neck looks rough, matted and wet""
+  }
+}
+```"
+p12,end_turn,1294,496,4.6,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""yes"",
+    ""eye"": ""no"",
+    ""foot"": ""no"",
+    ""skin"": ""no"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""mouth_vesicles"": ""no"",
+    ""mouth_erosions"": ""no"",
+    ""drooling_saliva"": ""no"",
+    ""nasal_discharge"": ""no""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""several"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```"
+p13,end_turn,1368,907,7.4,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""no"",
+    ""eye"": ""no"",
+    ""foot"": ""no"",
+    ""skin"": ""yes"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""skin_nodules"": ""yes"",
+    ""skin_crusts_scabs"": ""yes"",
+    ""skin_ulcer_necrosis"": ""cannot tell"",
+    ""hair_loss"": ""no""
+  },
+  ""where"": {
+    ""skin_nodules"": ""skin of the flank and side of the body"",
+    ""skin_crusts_scabs"": ""skin of the flank and side of the body""
+  },
+  ""extent"": {
+    ""skin_nodules"": ""many"",
+    ""skin_crusts_scabs"": ""many""
+  },
+  ""context"": {
+    ""animals"": ""several"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""thin body condition with prominent hips and ribs""
+  }
+}
+```
+
+The image is a four-panel collage, so I answered mainly from the close-up skin panel at bottom left. It shows many small raised lumps, some with dark scabs."
+p14,end_turn,1294,945,7.5,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""yes"",
+    ""eye"": ""yes"",
+    ""foot"": ""no"",
+    ""skin"": ""yes"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""skin_nodules"": ""yes"",
+    ""skin_crusts_scabs"": ""cannot tell"",
+    ""skin_ulcer_necrosis"": ""no"",
+    ""hair_loss"": ""no"",
+    ""mouth_vesicles"": ""no"",
+    ""mouth_erosions"": ""no"",
+    ""drooling_saliva"": ""no"",
+    ""nasal_discharge"": ""no"",
+    ""hoof_lesions"": ""skipped"",
+    ""lameness_posture"": ""skipped"",
+    ""eye_discharge"": ""no"",
+    ""swollen_lymph_nodes"": ""skipped""
+  },
+  ""where"": {
+    ""skin_nodules"": ""trunk (flank and back), extending to the neck and shoulder""
+  },
+  ""extent"": {
+    ""skin_nodules"": ""many""
+  },
+  ""context"": {
+    ""animals"": ""one"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```"
+p15,end_turn,1324,653,5.4,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""yes"",
+    ""eye"": ""no"",
+    ""foot"": ""no"",
+    ""skin"": ""no"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""mouth_vesicles"": ""cannot tell"",
+    ""mouth_erosions"": ""cannot tell"",
+    ""drooling_saliva"": ""no"",
+    ""nasal_discharge"": ""cannot tell""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""several"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```"
+p16,end_turn,1324,614,4.9,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""no"",
+    ""eye"": ""no"",
+    ""foot"": ""no"",
+    ""skin"": ""no"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""skin_nodules"": ""skipped"",
+    ""skin_crusts_scabs"": ""skipped"",
+    ""skin_ulcer_necrosis"": ""skipped"",
+    ""hair_loss"": ""skipped"",
+    ""mouth_vesicles"": ""skipped"",
+    ""mouth_erosions"": ""skipped"",
+    ""drooling_saliva"": ""skipped"",
+    ""nasal_discharge"": ""skipped"",
+    ""hoof_lesions"": ""skipped"",
+    ""lameness_posture"": ""skipped"",
+    ""eye_discharge"": ""skipped"",
+    ""swollen_lymph_nodes"": ""skipped""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""several"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```"
+p17,end_turn,1368,960,8.6,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""yes"",
+    ""eye"": ""no"",
+    ""foot"": ""yes"",
+    ""skin"": ""yes"",
+    ""whole_body"": ""yes""
+  },
+  ""signs"": {
+    ""skin_nodules"": ""no"",
+    ""skin_crusts_scabs"": ""no"",
+    ""skin_ulcer_necrosis"": ""no"",
+    ""hair_loss"": ""no"",
+    ""mouth_vesicles"": ""cannot tell"",
+    ""mouth_erosions"": ""cannot tell"",
+    ""drooling_saliva"": ""no"",
+    ""nasal_discharge"": ""cannot tell"",
+    ""hoof_lesions"": ""cannot tell"",
+    ""lameness_posture"": ""no"",
+    ""eye_discharge"": null,
+    ""swollen_lymph_nodes"": ""no""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""several"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""thin body condition with prominent hip bones and ribs""
+  }
+}
+```"
+p18,end_turn,1296,812,6.3,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""no"",
+    ""eye"": ""no"",
+    ""foot"": ""no"",
+    ""skin"": ""yes"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""skin_nodules"": ""cannot tell"",
+    ""skin_crusts_scabs"": ""cannot tell"",
+    ""skin_ulcer_necrosis"": ""cannot tell"",
+    ""hair_loss"": ""cannot tell"",
+    ""mouth_vesicles"": null,
+    ""mouth_erosions"": null,
+    ""drooling_saliva"": null,
+    ""nasal_discharge"": null,
+    ""hoof_lesions"": null,
+    ""lameness_posture"": null,
+    ""eye_discharge"": null,
+    ""swollen_lymph_nodes"": null
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""several"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```"
+p19,end_turn,1294,533,4.2,"Two cattle are grazing far away in a field. The photo has no single animal filling most of the frame, so I assessed the larger or closer one, the animal on the right. Its head is down in the grass and it is small and distant.
+
+- **Mouth, muzzle, eye:** The head is down and too small to see any of these.
+- **Foot:** The legs are hidden by the grass or too small to see the hooves.
+- **Skin:** The body is visible but small. A coin-sized lesion could not be seen at this distance, so skin signs are ""cannot tell"".
+- **Whole body:** The animal is standing but its feet are hidden in the grass, so ""no"".
+- **Lameness posture:** The feet are not visible, so ""cannot tell"".
+- **Swollen lymph nodes:** The animal is too small and too far away, so ""cannot tell"".
+
+```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""no"",
+    ""eye"": ""no"",
+    ""foot"": ""no"",
+    ""skin"": ""yes"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""skin_nodules"": ""cannot tell"",
+    ""skin_crusts_scabs"": ""cannot tell"",
+    ""skin_ulcer_necrosis"": ""cannot tell"",
+    ""hair_loss"": ""cannot tell"",
+    ""lameness_posture"": ""cannot tell"",
+    ""swollen_lymph_nodes"": ""cannot tell""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""several"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```"
+p20,end_turn,1290,674,5.8,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""yes"",
+    ""eye"": ""no"",
+    ""foot"": ""no"",
+    ""skin"": ""no"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""mouth_vesicles"": ""cannot tell"",
+    ""mouth_erosions"": ""cannot tell"",
+    ""drooling_saliva"": ""no"",
+    ""nasal_discharge"": ""cannot tell""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""several"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```"
+p21,end_turn,1332,648,5.4,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""no"",
+    ""eye"": ""no"",
+    ""foot"": ""yes"",
+    ""skin"": ""no"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""hoof_lesions"": ""yes""
+  },
+  ""where"": {
+    ""hoof_lesions"": ""hoof wall near the top of the hoof (coronary area), on the side of the claw""
+  },
+  ""extent"": {
+    ""hoof_lesions"": ""one""
+  },
+  ""context"": {
+    ""animals"": ""one"",
+    ""applied_substance"": ""yes"",
+    ""other_abnormal"": ""dark, tar-like coating on the hoof wall, with a person's finger pointing at the hoof""
+  }
+}
+```"
+p22,end_turn,1308,765,6.4,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""no"",
+    ""eye"": ""no"",
+    ""foot"": ""no"",
+    ""skin"": ""yes"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""skin_nodules"": ""no"",
+    ""skin_crusts_scabs"": ""no"",
+    ""skin_ulcer_necrosis"": ""no"",
+    ""hair_loss"": ""no"",
+    ""mouth_vesicles"": ""skip"",
+    ""mouth_erosions"": ""skip"",
+    ""drooling_saliva"": ""skip"",
+    ""nasal_discharge"": ""skip"",
+    ""hoof_lesions"": ""skip"",
+    ""lameness_posture"": ""skip"",
+    ""eye_discharge"": ""skip"",
+    ""swollen_lymph_nodes"": ""skip""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""several"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```"
+p23,end_turn,1290,442,3.7,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""no"",
+    ""eye"": ""yes"",
+    ""foot"": ""no"",
+    ""skin"": ""no"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""eye_discharge"": ""no""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""several"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```"
+p24,end_turn,1891,692,5.6,"```json
+{
+  ""regions"": {
+    ""mouth"": ""yes"",
+    ""muzzle"": ""no"",
+    ""eye"": ""no"",
+    ""foot"": ""no"",
+    ""skin"": ""no"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""mouth_vesicles"": ""no"",
+    ""mouth_erosions"": ""yes""
+  },
+  ""where"": {
+    ""mouth_erosions"": ""tongue (pulled out to the side) and the inner side of the lip/cheek""
+  },
+  ""extent"": {
+    ""mouth_erosions"": ""many""
+  },
+  ""context"": {
+    ""animals"": ""one"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""thick yellow-green coating or material on the tongue and inner lip""
+  }
+}
+```
+
+The questions for parts that are not visible were skipped: skin, foot, eye, whole body, and the muzzle-only questions."
+p25,end_turn,1332,334,2.8,"{""regions"": {""mouth"": ""no"", ""muzzle"": ""no"", ""eye"": ""no"", ""foot"": ""no"", ""skin"": ""yes"", ""whole_body"": ""no""}, ""signs"": {""skin_nodules"": ""no"", ""skin_crusts_scabs"": ""yes"", ""skin_ulcer_necrosis"": ""yes"", ""hair_loss"": ""yes""}, ""where"": {""skin_crusts_scabs"": ""skin around the open sore, on the area of the body or leg shown in the close-up"", ""skin_ulcer_necrosis"": ""centre of the close-up skin area, a red raw open sore with a dark, dry edge"", ""hair_loss"": ""skin around the sore, where the hair is missing and the grey skin is bare""}, ""extent"": {""skin_crusts_scabs"": ""one"", ""skin_ulcer_necrosis"": ""one""}, ""context"": {""animals"": ""one"", ""applied_substance"": ""no"", ""other_abnormal"": ""a white cloth or bandage lies over the upper edge of the sore area""}}"
+p26,end_turn,1332,902,8.2,"```json
+{
+  ""regions"": {
+    ""mouth"": ""yes"",
+    ""muzzle"": ""no"",
+    ""eye"": ""yes"",
+    ""foot"": ""no"",
+    ""skin"": ""no"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""mouth_vesicles"": ""no"",
+    ""mouth_erosions"": ""no"",
+    ""drooling_saliva"": ""cannot tell"",
+    ""eye_discharge"": ""no""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""one"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```"
+p27,end_turn,1301,683,5.3,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""yes"",
+    ""eye"": ""yes"",
+    ""foot"": ""no"",
+    ""skin"": ""no"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""skin_nodules"": ""skipped"",
+    ""skin_crusts_scabs"": ""skipped"",
+    ""skin_ulcer_necrosis"": ""skipped"",
+    ""hair_loss"": ""skipped"",
+    ""mouth_vesicles"": ""no"",
+    ""mouth_erosions"": ""no"",
+    ""drooling_saliva"": ""no"",
+    ""nasal_discharge"": ""no"",
+    ""hoof_lesions"": ""skipped"",
+    ""lameness_posture"": ""skipped"",
+    ""eye_discharge"": ""no"",
+    ""swollen_lymph_nodes"": ""skipped""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""several"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```"
+p28,end_turn,1368,664,5.5,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""no"",
+    ""eye"": ""no"",
+    ""foot"": ""no"",
+    ""skin"": ""yes"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""skin_nodules"": ""no"",
+    ""skin_crusts_scabs"": ""no"",
+    ""skin_ulcer_necrosis"": ""no"",
+    ""hair_loss"": ""no""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""several"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""thin body with prominent bones""
+  }
+}
+```"
+p29,end_turn,1296,740,6.2,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""no"",
+    ""eye"": ""no"",
+    ""foot"": ""no"",
+    ""skin"": ""yes"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""skin_nodules"": ""no"",
+    ""skin_crusts_scabs"": ""no"",
+    ""skin_ulcer_necrosis"": ""no"",
+    ""hair_loss"": ""no"",
+    ""mouth_vesicles"": ""skipped"",
+    ""mouth_erosions"": ""skipped"",
+    ""drooling_saliva"": ""skipped"",
+    ""nasal_discharge"": ""skipped"",
+    ""hoof_lesions"": ""skipped"",
+    ""lameness_posture"": ""skipped"",
+    ""eye_discharge"": ""skipped"",
+    ""swollen_lymph_nodes"": ""skipped""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""several"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```"
+p30,end_turn,1296,696,5.4,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""yes"",
+    ""eye"": ""no"",
+    ""foot"": ""no"",
+    ""skin"": ""no"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""mouth_vesicles"": ""no"",
+    ""mouth_erosions"": ""yes"",
+    ""drooling_saliva"": ""no"",
+    ""nasal_discharge"": ""no""
+  },
+  ""where"": {
+    ""mouth_erosions"": ""muzzle, on the nose around and beside the nostril""
+  },
+  ""extent"": {
+    ""mouth_erosions"": ""a few (2 to 5)""
+  },
+  ""context"": {
+    ""animals"": ""one"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""reddish-brown crusty patches on the nose near the nostril""
+  }
+}
+```"
+p31,end_turn,1345,858,7.2,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""yes"",
+    ""eye"": ""yes"",
+    ""foot"": ""no"",
+    ""skin"": ""yes"",
+    ""whole_body"": ""yes""
+  },
+  ""signs"": {
+    ""skin_nodules"": ""no"",
+    ""skin_crusts_scabs"": ""no"",
+    ""skin_ulcer_necrosis"": ""no"",
+    ""hair_loss"": ""no"",
+    ""mouth_vesicles"": ""no"",
+    ""mouth_erosions"": ""no"",
+    ""drooling_saliva"": ""no"",
+    ""nasal_discharge"": ""no"",
+    ""eye_discharge"": ""no"",
+    ""lameness_posture"": ""no"",
+    ""swollen_lymph_nodes"": ""no""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""one"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```
+
+I left out `hoof_lesions` because the hooves are hidden in the grass, so the foot question does not apply."
+p32,end_turn,1332,225,2.6,"{""regions"": {""mouth"": ""no"", ""muzzle"": ""no"", ""eye"": ""no"", ""foot"": ""yes"", ""skin"": ""no"", ""whole_body"": ""no""}, ""signs"": {""hoof_lesions"": ""yes""}, ""where"": {""hoof_lesions"": ""Skin just above the hoof at the coronary band, next to the claws of the foot (a red raw spot on the front of the pastern/coronet)""}, ""extent"": {""hoof_lesions"": ""a few""}, ""context"": {""animals"": ""one"", ""applied_substance"": ""no"", ""other_abnormal"": ""Dark crusty or scabby skin on the lower leg above the hoof, with a small red raw wound""}}"
+p33,end_turn,1304,567,5.3,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""no"",
+    ""eye"": ""no"",
+    ""foot"": ""no"",
+    ""skin"": ""no"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {},
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""several"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```
+
+The cow's head is turned away and held by the woman. Its muzzle, eyes and feet are not visible, and only a small part of the neck and body shows. The part 2 questions are therefore skipped."
+p34,end_turn,1287,532,4.3,"```json
+{
+  ""regions"": {
+    ""mouth"": ""yes"",
+    ""muzzle"": ""no"",
+    ""eye"": ""no"",
+    ""foot"": ""no"",
+    ""skin"": ""no"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""mouth_vesicles"": ""no"",
+    ""mouth_erosions"": ""yes""
+  },
+  ""where"": {
+    ""mouth_erosions"": ""inner side of the lower lip and gum""
+  },
+  ""extent"": {
+    ""mouth_erosions"": ""a few (2 to 5)""
+  },
+  ""context"": {
+    ""animals"": ""one"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```"
+p35,end_turn,1294,272,1.9,"{""regions"": {""mouth"": ""no"", ""muzzle"": ""yes"", ""eye"": ""yes"", ""foot"": ""no"", ""skin"": ""no"", ""whole_body"": ""no""}, ""signs"": {""skin_nodules"": ""skip"", ""skin_crusts_scabs"": ""skip"", ""skin_ulcer_necrosis"": ""skip"", ""hair_loss"": ""skip"", ""mouth_vesicles"": ""no"", ""mouth_erosions"": ""no"", ""drooling_saliva"": ""no"", ""nasal_discharge"": ""no"", ""hoof_lesions"": ""skip"", ""lameness_posture"": ""skip"", ""eye_discharge"": ""no"", ""swollen_lymph_nodes"": ""skip""}, ""where"": {}, ""extent"": {}, ""context"": {""animals"": ""several"", ""applied_substance"": ""no"", ""other_abnormal"": ""no""}}"
+p36,end_turn,1324,863,7.1,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""yes"",
+    ""eye"": ""no"",
+    ""foot"": ""no"",
+    ""skin"": ""yes"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""skin_nodules"": ""no"",
+    ""skin_crusts_scabs"": ""no"",
+    ""skin_ulcer_necrosis"": ""no"",
+    ""hair_loss"": ""no"",
+    ""mouth_vesicles"": ""cannot tell"",
+    ""mouth_erosions"": ""cannot tell"",
+    ""drooling_saliva"": ""no"",
+    ""nasal_discharge"": ""cannot tell""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""several"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```"
+p37,end_turn,1332,807,6.6,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""no"",
+    ""eye"": ""no"",
+    ""foot"": ""yes"",
+    ""skin"": ""yes"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""skin_nodules"": ""no"",
+    ""skin_crusts_scabs"": ""no"",
+    ""skin_ulcer_necrosis"": ""no"",
+    ""hair_loss"": ""no"",
+    ""hoof_lesions"": ""cannot tell""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""several"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```"
+p38,end_turn,1368,802,6.1,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""no"",
+    ""eye"": ""no"",
+    ""foot"": ""no"",
+    ""skin"": ""yes"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""skin_nodules"": ""no"",
+    ""skin_crusts_scabs"": ""cannot tell"",
+    ""skin_ulcer_necrosis"": ""no"",
+    ""hair_loss"": ""cannot tell"",
+    ""lameness_posture"": ""cannot tell"",
+    ""swollen_lymph_nodes"": ""cannot tell""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""one"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```"
+p39,end_turn,1332,389,3.3,"{""regions"": {""mouth"": ""no"", ""muzzle"": ""no"", ""eye"": ""no"", ""foot"": ""no"", ""skin"": ""yes"", ""whole_body"": ""no""}, ""signs"": {""skin_nodules"": ""no"", ""skin_crusts_scabs"": ""no"", ""skin_ulcer_necrosis"": ""no"", ""hair_loss"": ""no""}, ""where"": {}, ""extent"": {}, ""context"": {""animals"": ""one"", ""applied_substance"": ""no"", ""other_abnormal"": ""no""}}"
+p40,end_turn,1891,213,2.5,"{""regions"": {""mouth"": ""no"", ""muzzle"": ""no"", ""eye"": ""no"", ""foot"": ""yes"", ""skin"": ""no"", ""whole_body"": ""no""}, ""signs"": {""hoof_lesions"": ""yes""}, ""where"": {""hoof_lesions"": ""Skin at the top of the hoof, where the two claws meet at the front of the pastern (coronary band and interdigital area)""}, ""extent"": {""hoof_lesions"": ""one""}, ""context"": {""animals"": ""one"", ""applied_substance"": ""no"", ""other_abnormal"": ""Yellow pus-like discharge and swelling at the top of the cleft between the claws""}}"
+p41,end_turn,1332,919,7.7,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""no"",
+    ""eye"": ""no"",
+    ""foot"": ""yes"",
+    ""skin"": ""yes"",
+    ""whole_body"": ""yes""
+  },
+  ""signs"": {
+    ""skin_nodules"": ""no"",
+    ""skin_crusts_scabs"": ""no"",
+    ""skin_ulcer_necrosis"": ""no"",
+    ""hair_loss"": ""no"",
+    ""hoof_lesions"": ""cannot tell"",
+    ""lameness_posture"": ""no"",
+    ""swollen_lymph_nodes"": ""no""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""several"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```"
+p42,end_turn,1332,1044,8.6,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""no"",
+    ""eye"": ""no"",
+    ""foot"": ""no"",
+    ""skin"": ""yes"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""skin_nodules"": ""yes"",
+    ""skin_crusts_scabs"": ""cannot tell"",
+    ""skin_ulcer_necrosis"": ""no"",
+    ""hair_loss"": ""no"",
+    ""mouth_vesicles"": ""skipped"",
+    ""mouth_erosions"": ""skipped"",
+    ""drooling_saliva"": ""skipped"",
+    ""nasal_discharge"": ""skipped"",
+    ""hoof_lesions"": ""skipped"",
+    ""lameness_posture"": ""skipped"",
+    ""eye_discharge"": ""skipped"",
+    ""swollen_lymph_nodes"": ""skipped""
+  },
+  ""where"": {
+    ""skin_nodules"": ""neck, shoulder, side of the body (flank) and upper hind leg""
+  },
+  ""extent"": {
+    ""skin_nodules"": ""many""
+  },
+  ""context"": {
+    ""animals"": ""one"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""red patch on the lower head/throat area at the left edge of the photo""
+  }
+}
+```"
+p43,end_turn,1332,1197,9.3,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""yes"",
+    ""eye"": ""yes"",
+    ""foot"": ""yes"",
+    ""skin"": ""yes"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""skin_nodules"": ""no"",
+    ""skin_crusts_scabs"": ""no"",
+    ""skin_ulcer_necrosis"": ""no"",
+    ""hair_loss"": ""no"",
+    ""mouth_vesicles"": ""cannot tell"",
+    ""mouth_erosions"": ""cannot tell"",
+    ""drooling_saliva"": ""no"",
+    ""nasal_discharge"": ""cannot tell"",
+    ""hoof_lesions"": ""cannot tell"",
+    ""lameness_posture"": null,
+    ""eye_discharge"": ""no"",
+    ""swollen_lymph_nodes"": null
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""several"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```"
+p44,end_turn,1753,927,7.8,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""no"",
+    ""eye"": ""yes"",
+    ""foot"": ""no"",
+    ""skin"": ""yes"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""skin_nodules"": ""no"",
+    ""skin_crusts_scabs"": ""yes"",
+    ""skin_ulcer_necrosis"": ""no"",
+    ""hair_loss"": ""no"",
+    ""eye_discharge"": ""no""
+  },
+  ""where"": {
+    ""skin_crusts_scabs"": ""neck and shoulder/back skin""
+  },
+  ""extent"": {
+    ""skin_crusts_scabs"": ""many""
+  },
+  ""context"": {
+    ""animals"": ""several"",
+    ""applied_substance"": ""yes"",
+    ""other_abnormal"": ""thin body with prominent backbone and ribs""
+  }
+}
+```"
+p45,end_turn,1332,588,4.8,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""no"",
+    ""eye"": ""no"",
+    ""foot"": ""yes"",
+    ""skin"": ""no"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""hoof_lesions"": ""yes""
+  },
+  ""where"": {
+    ""hoof_lesions"": ""Foot: the heel/bulb area at the back of the foot, between the two claws, just above the hoof""
+  },
+  ""extent"": {
+    ""hoof_lesions"": ""one""
+  },
+  ""context"": {
+    ""animals"": ""one"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""Pink-red swollen-looking tissue between the claws at the back of the foot""
+  }
+}
+```"
+p46,end_turn,2260,598,5.2,"```json
+{
+  ""regions"": {
+    ""mouth"": ""yes"",
+    ""muzzle"": ""no"",
+    ""eye"": ""no"",
+    ""foot"": ""no"",
+    ""skin"": ""no"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""mouth_vesicles"": ""no"",
+    ""mouth_erosions"": ""yes""
+  },
+  ""where"": {
+    ""mouth_erosions"": ""Lower gum and inner side of the lip/cheek, next to the lower front teeth""
+  },
+  ""extent"": {
+    ""mouth_erosions"": ""one""
+  },
+  ""context"": {
+    ""animals"": ""one"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```"
+p47,end_turn,1753,337,2.6,"{""regions"": {""mouth"": ""no"", ""muzzle"": ""no"", ""eye"": ""no"", ""foot"": ""no"", ""skin"": ""yes"", ""whole_body"": ""no""}, ""signs"": {""skin_nodules"": ""yes"", ""skin_crusts_scabs"": ""yes"", ""skin_ulcer_necrosis"": ""yes"", ""hair_loss"": ""cannot tell""}, ""where"": {""skin_nodules"": ""flank, ribs, shoulder and brisket/dewlap area of the body"", ""skin_crusts_scabs"": ""flank, ribs, shoulder and brisket/dewlap area of the body"", ""skin_ulcer_necrosis"": ""brisket/dewlap, shoulder and flank of the body""}, ""extent"": {""skin_nodules"": ""many"", ""skin_crusts_scabs"": ""many"", ""skin_ulcer_necrosis"": ""many""}, ""context"": {""animals"": ""one"", ""applied_substance"": ""no"", ""other_abnormal"": ""thin body condition with visible ribs and hip bones""}}"
+p48,end_turn,1490,524,3.9,"The photo is very blurry and heavily pixelated, so little can be made out. It shows dark shapes, reddish-orange areas and pale or yellowish areas. There is no clear animal anatomy. Nothing in it can be identified as a mouth, muzzle, eye, foot, whole body or a large area of skin. Because no body part is visible, the Part 2 questions are skipped and Part 3 is empty.
+
+```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""no"",
+    ""eye"": ""no"",
+    ""foot"": ""no"",
+    ""skin"": ""no"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""skin_nodules"": ""skipped"",
+    ""skin_crusts_scabs"": ""skipped"",
+    ""skin_ulcer_necrosis"": ""skipped"",
+    ""hair_loss"": ""skipped"",
+    ""mouth_vesicles"": ""skipped"",
+    ""mouth_erosions"": ""skipped"",
+    ""drooling_saliva"": ""skipped"",
+    ""nasal_discharge"": ""skipped"",
+    ""hoof_lesions"": ""skipped"",
+    ""lameness_posture"": ""skipped"",
+    ""eye_discharge"": ""skipped"",
+    ""swollen_lymph_nodes"": ""skipped""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""one"",
+    ""applied_substance"": ""no"",
+    ""other_abnormal"": ""no""
+  }
+}
+```
+
+For `animals`, I answered ""one"" only because the question needs an answer. The image is too unclear to confirm that an animal is present at all."
+p49,end_turn,1332,862,7.2,"```json
+{
+  ""regions"": {
+    ""mouth"": ""no"",
+    ""muzzle"": ""no"",
+    ""eye"": ""no"",
+    ""foot"": ""yes"",
+    ""skin"": ""yes"",
+    ""whole_body"": ""no""
+  },
+  ""signs"": {
+    ""skin_nodules"": ""no"",
+    ""skin_crusts_scabs"": ""cannot tell"",
+    ""skin_ulcer_necrosis"": ""cannot tell"",
+    ""hair_loss"": ""no"",
+    ""hoof_lesions"": ""no""
+  },
+  ""where"": {},
+  ""extent"": {},
+  ""context"": {
+    ""animals"": ""one"",
+    ""applied_substance"": ""yes"",
+    ""other_abnormal"": ""yellow-orange patch on the front leg near the knee, possibly medicine covering the skin""
+  }
+}
+```"

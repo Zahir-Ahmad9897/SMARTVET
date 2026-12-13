@@ -1,0 +1,89 @@
+item,model,pilot_id,said_yes,answer,label,source
+v000,qwen,p05,,right,Healthy,mendeley_field
+v001,claude-sonnet-5-5,p05,,right,Healthy,mendeley_field
+v002,claude-sonnet-5-5,p25,skin_crusts_scabs skin_ulcer_necrosis hair_loss,right,FMD,mendeley_field
+v003,qwen,p25,skin_ulcer_necrosis,right,FMD,mendeley_field
+v004,claude-sonnet-5-5,p20,,right,Healthy,cows_fmd
+v005,claude-sonnet-5-5,p49,,right,LSD,mendeley_field
+v006,qwen,p49,lameness_posture,wrong_extra,LSD,mendeley_field
+v007,qwen,p39,skin_nodules,right,LSD,mendeley_field
+v008,claude-sonnet-5-5,p39,,wrong_missed,LSD,mendeley_field
+v009,claude-sonnet-5-5,p27,,right,LSD,internal
+v010,qwen,p47,skin_nodules,right,LSD,internal
+v011,claude-sonnet-5-5,p47,skin_nodules skin_crusts_scabs skin_ulcer_necrosis,right,LSD,internal
+v012,claude-sonnet-5-5,p45,hoof_lesions,right,FMD,mendeley_field
+v013,qwen,p45,,wrong_missed,FMD,mendeley_field
+v014,qwen,p46,skin_nodules mouth_erosions,wrong_extra,FMD,internal
+v015,claude-sonnet-5-5,p46,mouth_erosions,right,FMD,internal
+v016,qwen,p17,,right,LSD,cows_fmd
+v017,claude-sonnet-5-5,p17,,right,LSD,cows_fmd
+v018,claude-sonnet-5-5,p37,,right,Healthy,mendeley_field
+v019,qwen,p37,,right,Healthy,mendeley_field
+v020,claude-sonnet-5-5,p31,,right,Healthy,internal
+v021,claude-sonnet-5-5,p40,hoof_lesions,right,FMD,internal
+v022,qwen,p40,hoof_lesions,right,FMD,internal
+v023,claude-sonnet-5-5,p23,,right,Healthy,internal
+v024,claude-sonnet-5-5,p18,,right,Healthy,internal
+v025,claude-sonnet-5-5,p07,,right,LSD,lumpy_unbal
+v026,qwen,p07,,right,LSD,lumpy_unbal
+v027,claude-sonnet-5-5,p04,,right,Healthy,cows_fmd
+v028,claude-sonnet-5-5,p38,,wrong_missed,LSD,cows_fmd
+v029,qwen,p29,,right,Healthy,cows_fmd
+v030,claude-sonnet-5-5,p29,,right,Healthy,cows_fmd
+v031,qwen,p24,skin_crusts_scabs skin_ulcer_necrosis hair_loss mouth_erosions,wrong_extra,FMD,internal
+v032,claude-sonnet-5-5,p24,mouth_erosions,right,FMD,internal
+v033,claude-sonnet-5-5,p34,mouth_erosions,right,FMD,internal
+v034,qwen,p34,mouth_erosions,right,FMD,internal
+v035,qwen,p09,,cannot_tell,FMD,internal
+v036,claude-sonnet-5-5,p09,,cannot_tell,FMD,internal
+v037,claude-sonnet-5-5,p28,,wrong_missed,LSD,cows_fmd
+v038,qwen,p28,,wrong_missed,LSD,cows_fmd
+v039,claude-sonnet-5-5,p21,hoof_lesions,right,FMD,mendeley_field
+v040,qwen,p21,hoof_lesions,right,FMD,mendeley_field
+v041,claude-sonnet-5-5,p26,,wrong_missed,FMD,mendeley_field
+v042,qwen,p26,,wrong_missed,FMD,mendeley_field
+v043,claude-sonnet-5-5,p41,,right,Healthy,mendeley_field
+v044,qwen,p41,,right,Healthy,mendeley_field
+v045,claude-sonnet-5-5,p16,,right,LSD,lumpy_unbal
+v046,claude-sonnet-5-5,p42,skin_nodules,right,LSD,mendeley_field
+v047,qwen,p42,skin_nodules skin_crusts_scabs skin_ulcer_necrosis hair_loss,right,LSD,mendeley_field
+v048,claude-sonnet-5-5,p32,hoof_lesions,right,FMD,mendeley_field
+v049,qwen,p32,hoof_lesions,right,FMD,mendeley_field
+v050,claude-sonnet-5-5,p15,,right,LSD,lumpy_unbal
+v051,qwen,p15,,right,LSD,lumpy_unbal
+v052,claude-sonnet-5-5,p03,,right,LSD,lumpy_unbal
+v053,qwen,p44,,wrong_missed,LSD,internal
+v054,claude-sonnet-5-5,p44,skin_crusts_scabs,right,LSD,internal
+v055,qwen,p30,skin_crusts_scabs skin_ulcer_necrosis mouth_erosions,right,FMD,internal
+v056,claude-sonnet-5-5,p30,mouth_erosions,right,FMD,internal
+v057,qwen,p10,skin_ulcer_necrosis nasal_discharge,right,FMD,mendeley_field
+v058,claude-sonnet-5-5,p10,mouth_erosions nasal_discharge,right,FMD,mendeley_field
+v059,qwen,p43,,right,Healthy,mendeley_field
+v060,claude-sonnet-5-5,p43,,right,Healthy,mendeley_field
+v061,qwen,p06,,wrong_missed,FMD,internal
+v062,claude-sonnet-5-5,p06,mouth_erosions,right,FMD,internal
+v063,claude-sonnet-5-5,p11,,right,LSD,mendeley_field
+v064,qwen,p11,,right,LSD,mendeley_field
+v065,claude-sonnet-5-5,p22,,right,Healthy,mendeley_field
+v066,qwen,p22,,right,Healthy,mendeley_field
+v067,claude-sonnet-5-5,p19,,right,Healthy,internal
+v068,qwen,p19,,right,Healthy,internal
+v069,qwen,p35,,right,Healthy,internal
+v070,claude-sonnet-5-5,p35,,right,Healthy,internal
+v071,claude-sonnet-5-5,p00,,wrong_missed,FMD,internal
+v072,qwen,p00,,wrong_missed,FMD,internal
+v073,claude-sonnet-5-5,p12,,right,Healthy,cows_fmd
+v074,claude-sonnet-5-5,p14,skin_nodules,right,LSD,internal
+v075,claude-sonnet-5-5,p48,,cannot_tell,FMD,internal
+v076,qwen,p02,hoof_lesions,right,FMD,mendeley_field
+v077,claude-sonnet-5-5,p02,,wrong_missed,FMD,mendeley_field
+v078,qwen,p36,,right,LSD,lumpy_unbal
+v079,claude-sonnet-5-5,p36,,right,LSD,lumpy_unbal
+v080,claude-sonnet-5-5,p33,,right,Healthy,cows_fmd
+v081,qwen,p33,,right,Healthy,cows_fmd
+v082,qwen,p01,,right,Healthy,mendeley_field
+v083,claude-sonnet-5-5,p01,,right,Healthy,mendeley_field
+v084,claude-sonnet-5-5,p13,skin_nodules skin_crusts_scabs,right,LSD,cows_fmd
+v085,qwen,p13,skin_nodules,right,LSD,cows_fmd
+v086,qwen,p08,,wrong_missed,FMD,mendeley_field
+v087,claude-sonnet-5-5,p08,,wrong_missed,FMD,mendeley_field

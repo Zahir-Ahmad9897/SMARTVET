@@ -1,0 +1,65 @@
+{
+ "model": "claude-sonnet-5-5",
+ "date": "2026-12-13",
+ "photos": 50,
+ "valid_json": 50,
+ "stop_end_turn": 50,
+ "in_tokens": 69792,
+ "out_tokens": 36097,
+ "price_per_million_in_out": [
+  2,
+  10
+ ],
+ "cost_usd": 0.501,
+ "cost_per_photo_usd": 0.01,
+ "estimate_3988_photos_usd": 40.0,
+ "seconds_per_photo": 6.0,
+ "photos_with_any_sign_present": {
+  "FMD": 11,
+  "Healthy": 0,
+  "LSD": 5
+ },
+ "photos_per_class": {
+  "FMD": 17,
+  "LSD": 17,
+  "Healthy": 16
+ },
+ "photos_with_no_region_visible": {
+  "FMD": 1,
+  "Healthy": 1,
+  "LSD": 1
+ },
+ "sign_present_per_class": {
+  "mouth_vesicles": {},
+  "mouth_erosions": {
+   "FMD": 6
+  },
+  "drooling_saliva": {
+   "FMD": 2
+  },
+  "nasal_discharge": {
+   "FMD": 1
+  },
+  "skin_nodules": {
+   "LSD": 4
+  },
+  "skin_crusts_scabs": {
+   "FMD": 1,
+   "LSD": 3
+  },
+  "skin_ulcer_necrosis": {
+   "FMD": 1,
+   "LSD": 1
+  },
+  "hair_loss": {
+   "FMD": 1
+  },
+  "hoof_lesions": {
+   "FMD": 4
+  },
+  "lameness_posture": {},
+  "eye_discharge": {},
+  "swollen_lymph_nodes": {}
+ },
+ "note": "Model output, not vet labels and not yet checked by a human. Class names are folder names (unverified) and were never sent to the model. Cost from the token counts of the API and the price table of 2026-11-03; the invoice was not checked. out_tokens include the model's thinking."
+}

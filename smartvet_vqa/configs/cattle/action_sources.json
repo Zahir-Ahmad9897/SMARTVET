@@ -1,0 +1,239 @@
+{
+ "note": "Sources of the farmer action cards (layer 3 of the VQA format, rule A10: fixed vet-checked text chosen by the decision, never written by the decoder). The card text itself is in phone_app/app/src/main/assets/cards.json (ids fmd_now, lsd_now, refer_now, retake_tips, healthy_meaning); nothing was changed there. Every quote below was copied from the document text on 2026-12-12 (PDF text read with PyMuPDF; web pages read through a fetch tool). 'facts_behind_no_prescription': the supportive-treatment line of the LSD leaflet stands in a list addressed to the Veterinary Services, not to farmers, so it is not farmer advice. Not read: FAO LSD field manual 2017 and the FAO FMD alert (the server refused the download). All cards stay vet_checked: false.",
+ "documents": {
+  "fao_fmd_faq": {
+   "title": "FAO, Foot-and-mouth disease: frequently asked questions (PDF, file date 2012-07-12, 2 pages)",
+   "url": "https://www.fao.org/4/an384e/an384e00.pdf",
+   "read": "full text, 2026-12-12"
+  },
+  "woah_fmd_page": {
+   "title": "WOAH, Foot and mouth disease (web page)",
+   "url": "https://www.woah.org/en/disease/foot-and-mouth-disease/",
+   "read": "first 39,936 of 51,090 characters word for word, 2026-12-12"
+  },
+  "woah_fmd_leaflet": {
+   "title": "WOAH, Foot and mouth disease: how to recognise the disease in your cattle or other farm animals (leaflet, 2 pages)",
+   "url": "https://www.woah.org/app/uploads/2023/02/how-to-recognise-fmd-in-cattle-or-other-farm-animals-woah.pdf",
+   "read": "full text, 2026-12-12"
+  },
+  "woah_lsd_leaflet": {
+   "title": "OIE (WOAH) Asia and the Pacific, Lumpy skin disease: a threat to the region (leaflet, file date 2021-03-05, 2 pages)",
+   "url": "https://rr-asia.woah.org/app/uploads/2021/05/oie-leaflet-lumpy-skin-disease-web.pdf",
+   "read": "full text, 2026-12-12"
+  },
+  "woah_lsd_faq": {
+   "title": "WOAH, Frequently asked questions on lumpy skin disease (PDF, file date June 2022, 9 pages)",
+   "url": "https://www.woah.org/app/uploads/2022/06/faq-lsd-faired-v2-4forpublication.pdf",
+   "read": "pages 2, 3 and 5 word for word, 2026-12-12"
+  },
+  "woah_lsd_page": {
+   "title": "WOAH, Lumpy skin disease (web page, last updated 9 July 2026)",
+   "url": "https://www.woah.org/en/disease/lumpy-skin-disease/",
+   "read": "full text, 2026-12-12"
+  }
+ },
+ "cards": {
+  "fmd_now": [
+   {
+    "line": "Keep this animal away from other animals.",
+    "support": [
+     {
+      "doc": "woah_fmd_page",
+      "where": "Prevention and control",
+      "quote": "strict quarantine and controls on movement of livestock, equipment, vehicles"
+     },
+     {
+      "doc": "fao_fmd_faq",
+      "where": "p.1",
+      "quote": "The most common way the virus is spread is by animal movements that bring healthy animals into contact with animals infected with FMD."
+     }
+    ]
+   },
+   {
+    "line": "Do not sell, buy or move animals from your farm.",
+    "support": [
+     {
+      "doc": "fao_fmd_faq",
+      "where": "p.2",
+      "quote": "Families often sell their sick animals at reduced prices, thereby adding to the risk of disease spread."
+     },
+     {
+      "doc": "woah_fmd_page",
+      "where": "Prevention and control",
+      "quote": "controlled introduction of animals in herds free of the disease"
+     }
+    ]
+   },
+   {
+    "line": "Call a vet or the livestock department today and tell them you suspect FMD.",
+    "support": [
+     {
+      "doc": "woah_fmd_page",
+      "where": "Prevention and control",
+      "quote": "monitoring and reporting of illness"
+     },
+     {
+      "doc": "woah_fmd_page",
+      "where": "Diagnostic",
+      "quote": "Confirmation of any suspected FMD case through laboratory tests is therefore a matter of urgency."
+     }
+    ],
+    "note": "The page gives no time limit and does not say whom a farmer calls; 'today' and 'livestock department' are our words. For the vet to check."
+   },
+   {
+    "line": "Do not let visitors or other farmers' animals come in.",
+    "support": [
+     {
+      "doc": "woah_fmd_page",
+      "where": "Prevention and control",
+      "quote": "control over people's access to livestock and equipment"
+     }
+    ]
+   },
+   {
+    "line": "Clean and disinfect the shed, tools, vehicles, clothes and shoes.",
+    "support": [
+     {
+      "doc": "woah_fmd_page",
+      "where": "Prevention and control",
+      "quote": "regular cleaning and disinfection of livestock pens, buildings, vehicles and equipment"
+     },
+     {
+      "doc": "fao_fmd_faq",
+      "where": "p.1",
+      "quote": "People can also transport the virus via their hands, clothing and the bottoms of their shoes."
+     }
+    ]
+   },
+   {
+    "line": "Do not feed raw meat or kitchen waste with meat to animals.",
+    "support": [
+     {
+      "doc": "woah_fmd_page",
+      "where": "Transmission and spread",
+      "quote": "virus-infected meat or other contaminated animal products (if fed to animals when raw or improperly cooked)"
+     }
+    ],
+    "note": "FAO names this risk for pigs (p.2), not for cattle."
+   }
+  ],
+  "lsd_now": [
+   {
+    "line": "Keep this animal away from other animals.",
+    "support": [
+     {
+      "doc": "woah_lsd_leaflet",
+      "where": "p.2, What to do in case of LSD suspicion?",
+      "quote": "Separate the suspected case(s) from the rest of the herd."
+     }
+    ]
+   },
+   {
+    "line": "Do not sell, buy or move animals.",
+    "support": [
+     {
+      "doc": "woah_lsd_leaflet",
+      "where": "p.2",
+      "quote": "Stop cattle movement from/to the farm"
+     },
+     {
+      "doc": "woah_lsd_page",
+      "where": "How is LSD transmitted?",
+      "quote": "The movement and trade of infected livestock is the primary way LSDV spreads over long distances."
+     }
+    ]
+   },
+   {
+    "line": "Call a vet or the livestock department today and tell them you suspect lumpy skin disease.",
+    "support": [
+     {
+      "doc": "woah_lsd_leaflet",
+      "where": "p.2",
+      "quote": "Contact the Veterinary Services"
+     }
+    ],
+    "note": "'today' is our word."
+   },
+   {
+    "line": "Keep flies, mosquitoes and ticks away from your animals as much as you can - they carry this disease.",
+    "support": [
+     {
+      "doc": "woah_lsd_leaflet",
+      "where": "p.1",
+      "quote": "Mainly by blood-feeding arthropod vectors (mosquitoes, biting flies and ticks)"
+     }
+    ],
+    "against": [
+     {
+      "doc": "woah_lsd_faq",
+      "where": "p.5",
+      "quote": "There is currently no evidence of the efficacy of vector control in preventing disease."
+     }
+    ],
+    "note": "The sources support 'insects carry it' but not that keeping insects away prevents the disease. The vet decides whether this line stays."
+   },
+   {
+    "line": "Ask your vet about vaccinating the other animals.",
+    "support": [
+     {
+      "doc": "woah_lsd_leaflet",
+      "where": "p.2",
+      "quote": "A vaccine exists to protect the cattle. Contact the Veterinary Services for more information on the vaccine."
+     }
+    ]
+   }
+  ],
+  "not_in_cards_yet": [
+   {
+    "line": "Do not graze with the animals of other herds.",
+    "support": [
+     {
+      "doc": "woah_lsd_leaflet",
+      "where": "p.2",
+      "quote": "Separate the rest of the animals from neighbouring herd(s) by avoiding communal grazing"
+     }
+    ],
+    "note": "LSD; could be added to lsd_now after the vet check."
+   },
+   {
+    "line": "Only essential visitors.",
+    "support": [
+     {
+      "doc": "woah_lsd_leaflet",
+      "where": "p.2",
+      "quote": "Limit visitors to essential services"
+     }
+    ],
+    "note": "LSD."
+   }
+  ],
+  "facts_behind_no_prescription": [
+   {
+    "doc": "fao_fmd_faq",
+    "where": "p.2",
+    "quote": "There is no treatment for FMD."
+   },
+   {
+    "doc": "woah_fmd_page",
+    "where": "Diagnostic",
+    "quote": "FMD cannot be differentiated clinically from other vesicular diseases"
+   },
+   {
+    "doc": "woah_lsd_leaflet",
+    "where": "p.2",
+    "quote": "Provide supportive treatment to affected animals to reduce the fever, maintain hydration and prevent secondary bacterial infections."
+   },
+   {
+    "doc": "woah_fmd_page",
+    "where": "Public health risk",
+    "quote": "FMD is not readily transmissible to humans and is not a public health risk."
+   },
+   {
+    "doc": "woah_lsd_page",
+    "where": "Zoonotic potential: are humans at risk?",
+    "quote": "LSD is not a zoonotic disease, so, humans are not at risk of infection from the disease."
+   }
+  ],
+  "refer_now / retake_tips / healthy_meaning": "App rules, not from WOAH or FAO; no source line."
+ }
+}

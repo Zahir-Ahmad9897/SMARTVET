@@ -1,9 +1,10 @@
 # Copy of SMARTVET/.github/workflows/vet_page.yml (GitHub runs workflows only from the repo root).
-# Publishes the vet labelling page (no photos, no labels, no key inside) to GitHub Pages at <pages url>/vet/.
+# Publishes the vet labelling page (no photos, no labels, no key inside) to GitHub Pages at <pages url>/vet/
+# and the blind sign-check pages of the VQA pilot v2 (tools/vet_site, photos inside) at <pages url>/vet2/.
 name: vet-page
 on:
   push:
-    paths: ['smartvet_vqa/tools/vet_app/**', '.github/workflows/vet_page.yml']
+    paths: ['smartvet_vqa/tools/vet_app/**', 'smartvet_vqa/tools/vet_site/**', '.github/workflows/vet_page.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,6 +27,9 @@ jobs:
           cd smartvet_vqa/tools/vet_app
           cp index.html manifest.webmanifest sw.js icon.svg "$GITHUB_WORKSPACE/_site/vet/"
           touch "$GITHUB_WORKSPACE/_site/.nojekyll"
+          # blind sign-check pages of the VQA pilot v2 (photos inside, class and model hidden) -> <pages url>/vet2/
+          mkdir -p "$GITHUB_WORKSPACE/_site/vet2"
+          cp "$GITHUB_WORKSPACE"/smartvet_vqa/tools/vet_site/*.html "$GITHUB_WORKSPACE/_site/vet2/"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }

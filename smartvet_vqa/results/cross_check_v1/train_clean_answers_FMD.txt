@@ -1,0 +1,11 @@
+train_clean FMD 01: bad 0 of 100
+
+train_clean FMD 02: bad 1 of 100
+x02348
+train_clean FMD 03: bad 0 of 100
+
+train_clean FMD 04: bad 1 of 100
+img00594
+train_clean FMD 05: bad 2 of 100
+img00074,img00102
+train_clean FMD 06: bad 0 of 65

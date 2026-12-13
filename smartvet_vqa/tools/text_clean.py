@@ -242,7 +242,18 @@ def apply_recheck(answers):
     return R, n, b
 
 
+def prune():
+    """Removes the blur rows of photos that left the list (no new decoys are drawn); prints the blurred share per split and class."""
+    M = pd.read_csv(os.path.join(RES, "mask_plan.csv"), keep_default_na=False); L = frozen()
+    gone = M[~M.id.isin(L.id)]; M = M[M.id.isin(L.id)]
+    M.to_csv(os.path.join(RES, "mask_plan.csv"), index=False)
+    n = L.groupby(["split", "label"]).size(); b = L[L.id.isin(M.id)].groupby(["split", "label"]).size().reindex(n.index, fill_value=0)
+    return gone.kind.value_counts().to_dict(), len(M), (100 * b / n).round(1).unstack()
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["prune"]:
+        g, k, s = prune(); print("removed:", g, "| rows left:", k); print("blurred % per split and class:\n", s); sys.exit()
     if sys.argv[1:2] == ["apply-recheck"]:
         R, n, b = apply_recheck(sys.argv[3:]); print(R[["id", "label", "student", "blur_area", "final"]].to_string())
         print("photos:"); print(n.unstack().to_string()); print("share blurred:"); print((b / n).unstack().round(4).to_string()); sys.exit()

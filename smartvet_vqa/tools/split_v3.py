@@ -12,7 +12,14 @@
 - Blur: text blurs stay; decoys drawn again so in each part every class has the same blurred share (as text_clean.py).
 -> results/cross_check_v1/final_list.csv (split; old splits in split_v1, split_v2), mask_plan.csv, split_v3.json
 
-  python tools/split_v3.py
+- Frozen split (2026-12-13): `freeze` writes the split of every kept photo to split_frozen.csv. While this file exists the
+  script draws nothing: each photo keeps its frozen split, also when its label or label_by changes (vet check of val or
+  train). A rejected photo just leaves; a photo not in the file stops the script. A new draw needs `--redraw` and is a new
+  dataset version: write the frozen file again after it.
+
+  python tools/split_v3.py            (uses split_frozen.csv when it exists)
+  python tools/split_v3.py freeze     (writes split_frozen.csv from final_list.csv, changes nothing else)
+  python tools/split_v3.py check      (final_list.csv against split_frozen.csv, changes nothing)
 """
 import json, os, sys
 
@@ -91,6 +98,39 @@ def plan_blur(L, M):
     return M2
 
 
+FROZEN = os.path.join(RES, "split_frozen.csv")
+
+
+def freeze():
+    F = pd.read_csv(os.path.join(RES, "final_list.csv"), keep_default_na=False)
+    L = F[F["drop"].eq("")]
+    assert L.split.isin(["train", "val", "test", "external"]).all(), "a kept photo has no split"
+    assert L.groupby("split_group").split.nunique().max() == 1, "a group crosses two parts"
+    assert not os.path.exists(FROZEN) or "--force" in sys.argv, "split_frozen.csv exists (use --force for a new dataset version)"
+    Z = L[["id", "split_group", "split"]].assign(version="v3", frozen=pd.Timestamp.now().strftime("%Y-%m-%d"))
+    Z.to_csv(FROZEN, index=False)
+    print("frozen:", len(Z), "photos", Z.split.value_counts().to_dict())
+
+
+def frozen_split(L):
+    """Split of each kept photo from split_frozen.csv; stops when a photo is new or its copy group changed."""
+    Z = pd.read_csv(FROZEN, keep_default_na=False).set_index("id")
+    new = L.id[~L.id.isin(Z.index)]
+    assert new.empty, f"{len(new)} kept photos are not in split_frozen.csv, e.g. {new.tolist()[:5]}: give them a split by hand or make a new version"
+    moved = L.id[L.split_group.values != Z.split_group.reindex(L.id).values]
+    assert moved.empty, f"{len(moved)} photos changed copy group since the freeze, e.g. {moved.tolist()[:5]}"
+    return Z.split.reindex(L.id).values
+
+
+def check():
+    F = pd.read_csv(os.path.join(RES, "final_list.csv"), keep_default_na=False)
+    L = F[F["drop"].eq("")]
+    bad = int((frozen_split(L) != L.split.values).sum())
+    Z = pd.read_csv(FROZEN)
+    print("kept photos:", len(L), "| frozen:", len(Z), "| left the list since the freeze:", int((~Z.id.isin(L.id)).sum()), "| split differs:", bad)
+    assert bad == 0, "final_list.csv does not follow split_frozen.csv"
+
+
 def main():
     path = os.path.join(RES, "final_list.csv")
     F = pd.read_csv(path, keep_default_na=False)
@@ -103,6 +143,7 @@ def main():
     F.loc[m, "drop"] = WHY_EXT
     L = F[F["drop"].eq("")].copy()
     assert L.groupby("split_group").label.nunique().max() == 1, "a group holds two labels"
+    use_frozen = os.path.exists(FROZEN) and "--redraw" not in sys.argv
     L["split"] = np.where(L.source.isin(EXTERNAL), "external", "train")
     I = L[L.split.eq("train")]
     size = I.groupby("split_group").id.transform("size")
@@ -118,6 +159,8 @@ def main():
         val_g |= set(take(free, target, rng))
     L.loc[L.split.eq("train") & L.split_group.isin(test_g), "split"] = "test"
     L.loc[L.split.eq("train") & L.split_group.isin(val_g), "split"] = "val"
+    if use_frozen:
+        L["split"] = frozen_split(L)
     assert L.groupby("split_group").split.nunique().max() == 1, "a group crosses two parts"
     F["split"] = ""; F.loc[L.index, "split"] = L.split
     F.to_csv(path, index=False)
@@ -134,6 +177,7 @@ def main():
          "blurred_share": L.groupby(["split", "label"]).blur.mean().round(4).unstack().to_dict("index"),
          "blur_rows": M2.kind.value_counts().to_dict(),
          "decoy_rule": M2.attrs["decoy_rule"],
+         "frozen_split_used": bool(use_frozen),
          "note": "test photos with label_by = folder are copies in the group of a vet-kept photo. Notebook 11 must run again with this mask plan."}
     json.dump(S, open(os.path.join(RES, "split_v3.json"), "w"), indent=1)
     print(pd.crosstab(L.split, L.label, margins=True).to_string())
@@ -143,4 +187,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    {"freeze": freeze, "check": check}.get(sys.argv[1] if len(sys.argv) > 1 else "", main)()

@@ -1,11 +1,11 @@
 {
- "photos": 3988,
+ "photos": 3279,
  "with_text": 0,
  "with_class_word": 0,
  "per_class": [
   {
    "label": "FMD",
-   "photos": 718,
+   "photos": 714,
    "with_text": 0,
    "class_word": 0,
    "text_frac_mean": 0.0,
@@ -13,7 +13,7 @@
   },
   {
    "label": "Healthy",
-   "photos": 1567,
+   "photos": 1359,
    "with_text": 0,
    "class_word": 0,
    "text_frac_mean": 0.0,
@@ -21,7 +21,7 @@
   },
   {
    "label": "LSD",
-   "photos": 1703,
+   "photos": 1206,
    "with_text": 0,
    "class_word": 0,
    "text_frac_mean": 0.0,
@@ -39,35 +39,35 @@
   {
    "source": "cows_fmd",
    "label": "Healthy",
-   "photos": 433,
+   "photos": 338,
    "with_text": 0,
    "class_word": 0
   },
   {
    "source": "cows_fmd",
    "label": "LSD",
-   "photos": 412,
+   "photos": 384,
    "with_text": 0,
    "class_word": 0
   },
   {
    "source": "internal",
    "label": "FMD",
-   "photos": 385,
+   "photos": 382,
    "with_text": 0,
    "class_word": 0
   },
   {
    "source": "internal",
    "label": "Healthy",
-   "photos": 361,
+   "photos": 283,
    "with_text": 0,
    "class_word": 0
   },
   {
    "source": "internal",
    "label": "LSD",
-   "photos": 484,
+   "photos": 449,
    "with_text": 0,
    "class_word": 0
   },
@@ -81,35 +81,28 @@
   {
    "source": "lumpy_unbal",
    "label": "LSD",
-   "photos": 382,
+   "photos": 16,
    "with_text": 0,
    "class_word": 0
   },
   {
    "source": "mendeley_field",
    "label": "FMD",
-   "photos": 236,
+   "photos": 235,
    "with_text": 0,
    "class_word": 0
   },
   {
    "source": "mendeley_field",
    "label": "Healthy",
-   "photos": 751,
+   "photos": 716,
    "with_text": 0,
    "class_word": 0
   },
   {
    "source": "mendeley_field",
    "label": "LSD",
-   "photos": 402,
-   "with_text": 0,
-   "class_word": 0
-  },
-  {
-   "source": "mendeley_lumpy",
-   "label": "LSD",
-   "photos": 1,
+   "photos": 335,
    "with_text": 0,
    "class_word": 0
   },
@@ -152,7 +145,7 @@
  "shortcut_test": {
   "model": "logistic regression on has_text, text_frac, n_boxes, class_word, blurred",
   "cv": "5-fold grouped by split_group, seed 42",
-  "balanced_accuracy": 0.3342,
+  "balanced_accuracy": 0.3365,
   "chance": 0.3333
  },
  "class_words_seen": []
